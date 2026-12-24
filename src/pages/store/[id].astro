@@ -1,24 +1,26 @@
 ---
 import Base from '../../layouts/Base.astro'; import Tile from '../../components/Tile.astro'; import Record from '../../components/Record.astro'; import Screen from '../../components/Screen.astro'; import DemoJobs from '../../components/DemoJobs.astro'; import DemoAnswers from '../../components/DemoAnswers.astro'; import T from '../../components/T.astro';
-import { products, shelves, how, engagements } from '../../data/site';
+import { products, shelves, how, engagements, cases } from '../../data/site';
 export const getStaticPaths = () => products.map((p) => ({ params: { id: p.id }, props: { p } }));
 const { p } = Astro.props; const d = p.data; const sh = shelves.find((s) => s.id === d.shelf)!;
 const rel = d.related.map((r) => products.find((x) => x.id === r.id)!);
 const eng = engagements.filter((e) => e.data.leaves.some((l) => l.id === p.id)); const dark = d.shelf === 'build';
+const users = cases.filter((c) => c.data.product?.id === p.id);
 const demo = ['control', 'jobs', 'answers'].includes(p.id);
-const facts = [['Price', `${d.price} ${d.unit}`], ['Includes', '[[Number of users, set-up and training]]'], ['Contract', '[[Twelve months, then monthly]]'], ['Hosting', 'By us, in your own cloud or on your own machines'], ['G-Cloud 15', `Lot ${d.lot}, service ID [[to be added]]`], ['Support', '[[Hours and response times]]']];
+const facts = [...(d.price ? [['Price', d.price]] : []), ['Comes with', 'Set-up and training from our people'], ['Hosting', 'In the UK on Microsoft Azure, in your own cloud or on your own machines'], ['Data', 'Encrypted, kept apart from other customers’ and yours to export'], ['Access', 'Set for each person, with an audit trail'], ['G-Cloud 15', `Lot ${d.lot}, service ID [[to be added]]`], ['Support', '[[Hours and response times]]']];
 ---
-<Base title={`Amplified ${d.name}`} description={d.line}>
+<Base title={`Amplified ${d.name}`} description={d.line} share={`/share/${p.id}.jpg`}>
 <section class:list={['top', { dark }]} style={`background:${sh.bg}`}>
   <div class="tx"><p class="nm"><img src={`/media/g-${p.id}-450.webp`} alt="" width="64" height="64" style={`view-transition-name:p-${p.id}`}><span><b>Amplified {d.name}</b>{!d.available && <> (coming soon)</>}</span></p><h1 class="xl">{d.headline}</h1></div>
-  <div class="sd"><p class="lead">{d.intro}</p><p class="go"><a class:list={['btn', { coral: dark }]} href={`/contact/?about=${encodeURIComponent('Amplified ' + d.name)}`}>{d.available ? 'Arrange a demonstration' : 'Tell me when it’s ready'}</a><a class="btn line" href="#buy">Price and buying</a></p></div>
+  <div class="sd"><p class="lead">{d.intro}</p><p class="go"><a class:list={['btn', { coral: dark }]} href={`/contact/?about=${encodeURIComponent('Amplified ' + d.name)}`}>{d.available ? 'Arrange a demonstration' : 'Tell me when it’s ready'}</a><a class="btn line" href="#buy">How to buy it</a></p></div>
 </section>
 <section class="sc" style={`--bg:${sh.bg}`}><div><Screen id={p.id} /></div></section>
 <section class="sec on-white"><dl class="does">{d.does.map((x) => <div><dt class="m">{x.title}</dt><dd class="lead">{x.text}</dd></div>)}</dl></section>
 {demo && <section class="sec on-ink"><h2 class="l mb">{p.id === 'control' ? 'One change, start to finish' : p.id === 'jobs' ? 'Try it: find the money' : 'Try it: ask a question'}</h2>{p.id === 'control' ? <Record /> : p.id === 'jobs' ? <DemoJobs /> : <DemoAnswers />}</section>}
 <section class="sec on-pale"><h2 class="l">Our people set it up with you</h2><ol class="set">{how.steps.map((s) => <li><h3 class="s">{s.title}</h3><p>{s.text}</p></li>)}</ol>
 {eng.length > 0 && <p class="also lead">You can also get it as part of {eng.map((e, i) => <><a href={`/how-we-work/${e.id}/`}>{e.data.name}</a>{i < eng.length - 1 ? ' or ' : ''}</>)}, which leaves it running when we go.</p>}</section>
-<section class="buy" id="buy"><div class="l1"><h2 class="l">Price and buying</h2><p class="lead"><T t="The price on this page is the price in our G-Cloud listing." /></p><a class="btn" href="/public-sector/">How to buy through G-Cloud 15</a></div><dl>{facts.map(([k, v]) => <div><dt>{k}</dt><dd><T t={v} /></dd></div>)}</dl></section>
+<section class="buy" id="buy"><div class="l1"><h2 class="l">How to buy it</h2><p class="lead"><T t="Talk to us directly, or buy it through G-Cloud 15 if you are in the public sector." /></p><a class="btn" href="/public-sector/">Buying through G-Cloud 15</a></div><dl>{facts.map(([k, v]) => <div><dt>{k}</dt><dd><T t={v} /></dd></div>)}</dl></section>
+{users.length > 0 && <section class="us on-purple"><h2 class="m">Who runs on {d.name}</h2><ul>{users.map((c) => <li><a href={`/work/${c.id}/`}><b class="l">{c.data.client}</b><span>{c.data.summary}</span></a></li>)}</ul></section>}
 <section class="sec on-white fit"><h2 class="m">Made for</h2><ul>{d.fits.map((f) => <li class="s">{f}</li>)}</ul></section>
 <section class="sec rel on-white"><h2 class="m">Works well with</h2><div class="g">{rel.map((r) => <Tile p={r} sizes="(max-width:700px) 50vw, 33vw" />)}</div></section>
 </Base>
@@ -28,8 +30,9 @@ const facts = [['Price', `${d.price} ${d.unit}`], ['Includes', '[[Number of user
 .sc{background:linear-gradient(var(--bg) 62%,var(--white) 62%);padding:0 var(--pad)}.sc>div{max-width:1280px;margin:auto}.sc :global(.scr){box-shadow:0 1px 0 #E3D9E7,0 34px 70px -34px rgba(42,16,48,.42)}
 .does{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,80px) clamp(40px,6vw,104px)}dd.lead{margin-top:12px;max-width:26em;color:var(--muted)}.mb{margin-bottom:clamp(40px,5vw,72px)}
 .set{margin-top:clamp(36px,4.4vw,68px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.set li{background:var(--plaster);padding:26px 26px 34px;border-top:8px solid var(--purple)}.set li:nth-child(2){border-color:#A8476F}.set li:nth-child(3){border-color:var(--coral)}.set p{margin-top:8px}.also{margin-top:32px;max-width:40em}
-.buy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);background:var(--plaster);scroll-margin-top:84px}.l1{padding:clamp(56px,6vw,104px) 32px clamp(56px,6vw,104px) var(--pad)}.l1 p{margin:20px 0 28px;max-width:22em}.buy dl{background:#E6D5EA;padding:clamp(40px,4.6vw,80px) var(--pad) clamp(40px,4.6vw,80px) clamp(28px,4vw,64px);display:grid;align-content:center}.buy dl div{display:grid;grid-template-columns:8em 1fr;gap:16px;padding:16px 0;border-top:1px solid #C3AECB}.buy dl div:first-child{border:0}.buy dl div:first-child dd{font-size:var(--t-s);line-height:1.1;letter-spacing:-.035em}.buy dt{color:var(--muted);color:#54405C}.buy dd{font-weight:500}
+.buy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);background:var(--plaster);scroll-margin-top:84px}.l1{padding:clamp(56px,6vw,104px) 32px clamp(56px,6vw,104px) var(--pad)}.l1 p{margin:20px 0 28px;max-width:22em}.buy dl{background:#E6D5EA;padding:clamp(40px,4.6vw,80px) var(--pad) clamp(40px,4.6vw,80px) clamp(28px,4vw,64px);display:grid;align-content:center}.buy dl div{display:grid;grid-template-columns:8em 1fr;gap:16px;padding:16px 0;border-top:1px solid #C3AECB}.buy dl div:first-child{border:0}.buy dt{color:var(--muted);color:#54405C}.buy dd{font-weight:500}
 .fit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px clamp(40px,6vw,104px)}.fit li{padding:8px 0;max-width:22em}.rel{padding-top:0}.g{margin-top:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(14px,1.8vw,30px)}
+.us{background:var(--purple);color:#fff;padding:clamp(56px,6vw,104px) var(--pad)}.us ul{margin-top:clamp(28px,3.4vw,52px);display:grid;grid-template-columns:1fr 1fr;gap:4px}.us a{display:block;height:100%;background:#5E2369;padding:clamp(22px,2.8vw,44px);text-decoration:none}.us b{display:block;font-weight:400;font-size:clamp(2rem,3.7vw,4rem);margin-bottom:16px}.us span{display:block;max-width:27em}@media (hover:hover){.us a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em}}@media (max-width:760px){.us ul{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:899px){.top,.buy,.fit{grid-template-columns:minmax(0,1fr)}.l1{padding-right:var(--pad);padding-bottom:36px}.buy dl{padding-left:var(--pad)}.buy{scroll-margin-top:72px}.set{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:620px){.does{grid-template-columns:minmax(0,1fr)}.g{grid-template-columns:repeat(2,minmax(0,1fr))}.buy dl div{grid-template-columns:minmax(0,1fr);gap:2px}}
 </style>

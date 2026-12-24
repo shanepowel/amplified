@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro'; import Hero from '../components/Hero.astro'; import Sectors from '../components/Sectors.astro'; import Record from '../components/Record.astro'; import DemoJobs from '../components/DemoJobs.astro'; import DemoAnswers from '../components/DemoAnswers.astro'; import Weeks from '../components/Weeks.astro'; import T from '../components/T.astro'; import People from '../components/People.astro';
 import { home, products, shelves, engagements, cases, articles, buying, nameOf, people, after } from '../data/site';
-const [lead, ...rest] = cases;
+const [lead, ...rest] = cases.filter((c) => !c.data.product); const users = cases.filter((c) => c.data.product);
 ---
 <Base overlay close="full">
 <Hero />
@@ -10,7 +10,7 @@ const [lead, ...rest] = cases;
   <h2 id="work-h" class="vh">{home.work.title}</h2>
   <a class="big" href={`/work/${lead.id}/`}><span class="fig">{lead.data.figure}</span><span class="s">less time to delivery on a central government programme</span><span>{lead.data.summary}</span></a>
   <div class="rest">{rest.map((c) => <a href={`/work/${c.id}/`}><span class="f2">{c.data.figure}</span><span><b>{c.data.client}</b>{after(c.data)}</span></a>)}
-  <div class="lg"><p>Some of the organisations we have worked with</p><ul>{Array.from({ length: 6 }, () => <li><mark class="ph">Client logo</mark></li>)}</ul></div></div>
+  <div class="lg"><p>Running on our products today</p><ul>{users.map((c) => <li><a href={`/work/${c.id}/`}><b class="s">{c.data.client}</b><span>{c.data.industry}, on Amplified {nameOf(c.data.product!.id)}</span></a></li>)}</ul></div></div>
 </section>
 
 <section class="sec on-pale shift">
@@ -27,13 +27,13 @@ const [lead, ...rest] = cases;
 </section>
 
 <section class="sec on-white st" aria-labelledby="st-h">
-  <div class="sh"><h2 id="st-h" class="xl">{home.store.title}</h2><div><p class="lead">{home.store.text}</p><a class="txt" href="/store/">Compare all twelve</a></div></div>
+  <div class="sh"><h2 id="st-h" class="xl">{home.store.title}</h2><div><p class="lead">{home.store.text}</p><a class="txt" href="/store/">Compare all fifteen</a></div></div>
   <div class="ix">{shelves.map((s) => <div><h3 class="s">{s.name}</h3><ul>{products.filter((p) => p.data.shelf === s.id).map((p) => <li><a href={`/store/${p.id}/`}><img src={`/media/g-${p.id}-450.webp`} alt="" width="96" height="96" loading="lazy" style={`view-transition-name:p-${p.id}`}><span><b>{p.data.name}</b>{!p.data.available && <em> (coming soon)</em>}<span>{p.data.line}</span></span></a></li>)}</ul></div>)}</div>
 </section>
 
 <section class="sec on-pale" aria-labelledby="en-h">
   <div class="head"><h2 id="en-h" class="l">{home.engagements.title}</h2><p class="lead">{home.engagements.text}</p></div>
-  <ul class="eng">{engagements.map((e) => <li><a href={`/how-we-work/${e.id}/`}><h3 class="m">{e.data.question}</h3><div><p class="nm"><b>{e.data.name}</b><span>{e.data.length}, <T t={e.data.price} /></span></p><Weeks weeks={e.data.weeks} /><p>{e.data.line} Leaves you with {e.data.leaves.map((l) => nameOf(l.id)).join(' and ')}.</p></div></a></li>)}</ul>
+  <ul class="eng">{engagements.map((e) => <li><a href={`/how-we-work/${e.id}/`}><h3 class="m">{e.data.question}</h3><div><p class="nm"><b>{e.data.name}</b><span>{e.data.length}</span></p><Weeks weeks={e.data.weeks} /><p>{e.data.line} Leaves you with {e.data.leaves.map((l) => nameOf(l.id)).join(' and ')}.</p></div></a></li>)}</ul>
 </section>
 
 <Sectors />
@@ -57,7 +57,7 @@ const [lead, ...rest] = cases;
 .res{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px clamp(40px,6vw,104px);align-items:end}.res a{text-decoration:none}
 .big{display:grid;gap:12px}.fig{font-size:clamp(9rem,27vw,29rem);line-height:.74;letter-spacing:-.088em;color:var(--purple);margin-left:-.05em;padding-bottom:.1em}.big>:nth-child(n+2){max-width:22em}.big .s{max-width:17em}
 .rest>a{display:grid;gap:10px;border-top:1.5px solid var(--ink);padding:20px 0 34px}.f2{font-size:clamp(3rem,5.4vw,5.6rem);line-height:.95;letter-spacing:-.065em;color:var(--purple)}.rest b{display:block;font-weight:600}
-.lg{border-top:1px solid var(--rule);padding-top:16px;color:var(--muted)}.lg ul{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.lg li{height:58px;display:grid;place-items:center;border:1px dashed #A78FB0;font-size:1rem}.lg .ph{background:none;text-decoration:none}
+.lg{border-top:1px solid var(--rule);padding-top:16px;color:var(--muted)}.lg ul{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:14px}.lg a{display:block;height:100%;background:var(--pale);padding:16px 18px 18px;color:var(--ink)}.lg b{font-weight:400;display:block;margin-bottom:6px}.lg span{line-height:1.35;display:block}
 .shift{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px clamp(40px,8vw,150px)}.shift h2{max-width:8em}.shift p+p{margin-top:1.1em}.shift p{max-width:28em}.shift div{padding-top:.5em}
 .demo{padding:var(--sec) var(--pad)}.dh{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:end;gap:24px clamp(40px,6vw,104px);margin-bottom:clamp(36px,4vw,60px)}
 .demo [role=tablist]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.demo [role=tab]{display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:20px 22px;background:#3E1D47;color:var(--on-dark);transition:background-color .2s ease,color .2s ease}.demo [role=tab][aria-selected=true]{background:var(--coral);color:var(--ink)}
@@ -67,7 +67,7 @@ const [lead, ...rest] = cases;
 .eng{margin-top:clamp(40px,4.6vw,72px);border-bottom:1px solid #C9B8D0}.eng a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px clamp(40px,6vw,104px);padding:32px 0 34px;border-top:1px solid #C9B8D0;text-decoration:none}.eng h3{max-width:11em}.nm{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;font-size:1.25rem;margin-bottom:12px}.nm b{font-weight:600}.eng div p:last-child{margin-top:14px}
 .gc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--purple);color:#fff}.gt{padding:clamp(64px,7vw,116px) clamp(32px,5vw,88px) clamp(64px,7vw,116px) var(--pad)}.gt p{max-width:27em;margin:24px 0 32px}.gc dl{background:#5E2369;padding:clamp(40px,5vw,84px) var(--pad) clamp(40px,5vw,84px) clamp(28px,4vw,64px);display:grid;align-content:center}.gc dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:16px;padding:16px 0;border-top:1px solid #8A5595}.gc dl div:first-child{border:0}dt{color:var(--on-dark)}dd{font-weight:600}
 .th ul{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(28px,3.4vw,56px)}.th a{display:flex;flex-direction:column;gap:14px;height:100%;border-top:1.5px solid var(--ink);padding:20px 0;text-decoration:none}.th .muted{margin-top:auto}
-@media (hover:hover){.big:hover .s,.rest>a:hover b,.eng a:hover h3,.th a:hover .s,.ix a:hover b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.18em}.ix a:hover img{transform:scale(1.05)}.demo [role=tab][aria-selected=false]:hover{background:#51275C;color:#fff}}
+@media (hover:hover){.big:hover .s,.rest>a:hover b,.lg a:hover b,.eng a:hover h3,.th a:hover .s,.ix a:hover b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.18em}.ix a:hover img{transform:scale(1.05)}.demo [role=tab][aria-selected=false]:hover{background:#51275C;color:#fff}}
 @media (max-width:980px){.res,.shift,.dh,.sh,.eng a,.gc{grid-template-columns:minmax(0,1fr)}.ix{grid-template-columns:minmax(0,1fr)}.gc dl{padding-left:var(--pad)}.th ul{grid-template-columns:minmax(0,1fr)}.th a{padding-bottom:30px}}
 @media (max-width:760px){.demo [role=tablist]{grid-template-columns:minmax(0,1fr)}.demo [role=tab]{flex-direction:row;align-items:baseline;padding:14px 16px;gap:10px;min-height:58px}.demo .s{font-size:1.2rem}.demo .n{text-align:right;font-size:1rem}.ix a{grid-template-columns:72px 1fr}.ix img{width:72px;height:72px}}
 </style>

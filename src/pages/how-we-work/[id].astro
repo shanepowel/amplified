@@ -1,11 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro'; import Screen from '../../components/Screen.astro'; import T from '../../components/T.astro';
-import { engagements, products, cases } from '../../data/site';
+import { engagements, products, cases, after } from '../../data/site';
 export const getStaticPaths = () => engagements.map((e) => ({ params: { id: e.id }, props: { e } }));
 const { e } = Astro.props; const d = e.data;
 const c = cases.find((x) => x.id === d.case.id)!; const leaves = d.leaves.map((l) => products.find((p) => p.id === l.id)!);
 const say = ['Tick the ones that sound familiar.', `One of three. A short call would tell us both whether ${d.name} fits.`, `Two of three. ${d.name} is probably the right place to start.`, `All three. This is what ${d.name} was designed for.`];
-const facts = [['For', d.who], ['Length', d.length + (d.after ? `. ${d.after}.` : '')], ['Price', `${d.price}, fixed`], ['G-Cloud 15', `Lot ${d.lot}`], ['Leaves you with', `Amplified ${leaves.map((l) => l.data.name).join(' and ')}`]];
+const facts = [['For', d.who], ['Length', d.length + (d.after ? `. ${d.after}.` : '')], ...(d.price ? [['Price', d.price]] : []), ['G-Cloud 15', `Lot ${d.lot}`], ['Leaves you with', `Amplified ${leaves.map((l) => l.data.name).join(' and ')}`]];
 ---
 <Base title={d.name} description={d.line}>
 <section class="top on-plaster"><div><p class="q lead">“{d.question}.”</p><h1 class="giant">{d.name}</h1><p class="m">{d.headline}</p></div><dl>{facts.map(([k, v]) => <div><dt>{k}</dt><dd><T t={v} /></dd></div>)}</dl></section>
@@ -16,7 +16,7 @@ const facts = [['For', d.who], ['Length', d.length + (d.after ? `. ${d.after}.` 
 <section class="sec on-white have"><div><h2 class="l">What you’ll have at the end</h2><p class="lead">{d.handover}</p></div><ul>{d.deliverables.map((x) => <li>{x}</li>)}</ul></section>
 <section class="stay on-plaster"><div class="st"><h2 class="l">What stays running</h2><p class="lead">{d.leavesText}</p><ul>{leaves.map((l) => <li><a class="txt" href={`/store/${l.id}/`}>Amplified {l.data.name}</a></li>)}</ul></div><Screen id={leaves[0].id} /></section>
 <section class="yn"><form class="on-pale" data-checks={JSON.stringify(say)}><h2 class="m">Is this you?</h2><fieldset><legend class="vh">Tick what applies</legend>{d.checks.map((x, i) => <label><input type="checkbox" name={`c${i}`}><span>{x}</span></label>)}</fieldset><output>{say[0]}</output></form><div class="on-white"><h2 class="m">It isn’t for you if</h2><ul>{d.notFor.map((x) => <li>{x}</li>)}</ul></div></section>
-<a class="cs" href={`/work/${c.id}/`}><span>Where we have done this</span><span class="fg">{c.data.figure}</span><span class="s">{c.data.title}. {c.data.client}</span></a>
+<a class="cs" href={`/work/${c.id}/`}><span>Where we have done this</span><span class="fg">{c.data.figure}</span><span class="s">{after(c.data)}. {c.data.client}</span></a>
 </Base>
 <style>
 .top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px clamp(40px,6vw,104px);align-items:end;padding:clamp(36px,4vw,64px) var(--pad) clamp(44px,5vw,80px);min-height:min(74svh,760px)}.q{margin-bottom:clamp(40px,7vw,120px)}h1{font-size:clamp(3.4rem,10vw,11rem)}.top .m{margin-top:26px;max-width:15em}

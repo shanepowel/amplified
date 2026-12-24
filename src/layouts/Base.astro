@@ -3,7 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { settings, logo, plain } from '../data/site';
-const { title, description = settings.description, overlay = false, close = 'short' } = Astro.props;
+const { title, description = settings.description, overlay = false, close = 'short', share = '/media/share.jpg' } = Astro.props;
 const desc = plain(description);
 const full = title ? `${title} | ${settings.name}` : `${settings.name} | AI products, and the people who make them work`;
 const url = new URL(Astro.url.pathname, Astro.site);
@@ -15,7 +15,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
 <title>{full}</title>
 <meta name="description" content={desc}>
 <link rel="canonical" href={url}>
-<meta property="og:title" content={full}><meta property="og:description" content={desc}><meta property="og:type" content="website"><meta property="og:url" content={url}><meta property="og:image" content={new URL('/media/share.jpg', Astro.site)}>
+<meta property="og:title" content={full}><meta property="og:description" content={desc}><meta property="og:type" content="website"><meta property="og:url" content={url}><meta property="og:image" content={new URL(share, Astro.site)}>
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#F1E5F3">
 <link rel="icon" href={logo.icon} type="image/svg+xml">
 <script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: settings.name, url: Astro.site, email: settings.email, description: settings.description, address: { '@type': 'PostalAddress', streetAddress: '7 Bell Yard', addressLocality: 'London', postalCode: 'WC2A 2JR', addressCountry: 'GB' } })} />

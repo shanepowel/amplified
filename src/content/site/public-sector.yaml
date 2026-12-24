@@ -12,18 +12,22 @@ facts:
   - label: Cyber Essentials
     value: "[[Certificate number and expiry date]]"
   - label: Data location
-    value: "[[United Kingdom]]"
+    value: United Kingdom, on Microsoft Azure
 routes:
   - title: Award without competition
     text: You write down what you need, search the catalogue and compare the services that meet it. If one is clearly the best fit under the agreement’s rules, you can award to it directly.
-    help: Our listings carry a full description and a fixed price, so you can compare us without having to ask.
+    help: Each listing says plainly what the service does and what it doesn’t, so you can compare us without having to ask.
   - title: Competitive selection
     text: You invite suppliers to meet your conditions, then ask those who do to tender. It takes longer, and suits larger or less standard needs.
     help: One person runs our response from first question to final answer. You will have their name from the start.
 gca: https://www.gca.gov.uk/agreements/RM1557.15
 questions:
   - question: Where is our data held?
-    answer: "[[In the United Kingdom, with a named hosting provider.]] It can also run in your own cloud account."
+    answer: In the United Kingdom, on Microsoft Azure (UK South). Larger organisations can have dedicated hosting, or run the platform in their own cloud.
+  - question: How is it kept apart from other customers’ data?
+    answer: Each organisation’s data, users and settings are separated by the platform itself, in every product. Data is encrypted while it moves and while it is stored.
+  - question: Who can see what, and is it recorded?
+    answer: Access is set for each person. What they do is written to an audit trail, in every product, from the first day.
   - question: Is our data used to train AI models?
     answer: "[[No. State the model providers used and the terms that apply.]]"
   - question: Who checks what the AI does?
@@ -37,7 +41,7 @@ questions:
   - question: Is it accessible?
     answer: "[[Each product has an accessibility statement against WCAG 2.2 AA.]]"
   - question: What happens when we leave?
-    answer: "[[You export your data in open formats. We help with the move for an agreed period, then delete our copies and confirm it in writing.]]"
+    answer: Your data can be exported, and every product has an API your own systems can call. [[We help with the move for an agreed period, then delete our copies and confirm it in writing.]]
 social:
   title: Social value
   text: G-Cloud suppliers commit to delivering social value. Ours should be specific enough to check.

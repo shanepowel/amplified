@@ -1,22 +1,23 @@
 ---
-import Base from '../../layouts/Base.astro'; import T from '../../components/T.astro'; import { cases, engagements, pic, after } from '../../data/site';
+import Base from '../../layouts/Base.astro'; import T from '../../components/T.astro'; import Screen from '../../components/Screen.astro'; import { cases, engagements, pic, after, full, nameOf } from '../../data/site';
 export const getStaticPaths = () => cases.filter((c) => c.data.page).map((c) => ({ params: { id: c.id }, props: { c } }));
 const { c } = Astro.props; const d = c.data; const e = d.engagement && engagements.find((x) => x.id === d.engagement!.id); const next = cases[(cases.findIndex((x) => x.id === c.id) + 1) % cases.length];
 ---
 <Base title={d.client} description={d.summary}>
-<section class="top"><p class="cl">{d.client}</p><h1><span class="fig">{d.figure}</span><span class="m">{after(d)}</span></h1></section>
-<img class="wide" src={pic(d).src} srcset={pic(d).set} sizes="100vw" alt="" width="1800" height="1200" fetchpriority="high">
-<section class="sec on-white sit"><div><h2 class="m">The situation</h2><p class="lead">{d.challenge}</p></div><dl>{d.facts.map((f) => <div><dt>{f.label}</dt><dd class="s">{f.value}</dd></div>)}<div><dt>Our team</dt><dd><T t={d.team} /></dd></div></dl></section>
-<section class="sec on-pale"><h2 class="l">What we did</h2><ol class="steps">{d.steps.map((s) => <li><h3 class="s">{s.title}</h3><p><T t={s.text} /></p></li>)}</ol></section>
-<figure class="qt"><blockquote class="l"><T t={d.quote} /></blockquote><figcaption><T t={d.quoteBy} />, {d.client}</figcaption></figure>
+<section class="top"><p class="cl">{d.client}{d.industry && `, ${d.industry.toLowerCase()}`}</p><h1><span class:list={['fig', { wd: /[a-z]/i.test(d.figure) }]}>{d.figure}</span><span class="m">{after(d)}</span></h1></section>
+{d.product ? <section class="run"><Screen id={d.product.id} view={c.id === 'tubz-brands' ? 'pipeline' : ''} /></section> : <img class="wide" src={pic(d).src} srcset={pic(d).set} sizes="100vw" alt="" width="1800" height="1200" fetchpriority="high">}
+<section class="sec on-white sit"><div><h2 class="m">The situation</h2><p class="lead">{d.challenge}</p></div><dl>{d.facts.map((f) => <div><dt>{f.label}</dt><dd class="s">{f.value}</dd></div>)}{d.team && <div><dt>Our team</dt><dd><T t={d.team} /></dd></div>}</dl></section>
+<section class="sec on-pale"><h2 class="l">{d.product ? 'How it runs now' : 'What we did'}</h2><ol class="steps">{d.steps.map((s) => <li><h3 class="s">{s.title}</h3><p><T t={s.text} /></p></li>)}</ol></section>
+{d.quote && <figure class="qt"><blockquote class="l"><T t={d.quote} /></blockquote><figcaption><T t={d.quoteBy ?? ''} />, {d.client}</figcaption></figure>}
 <section class="sec on-white res"><h2 class="l">What changed</h2><div><ul>{d.results.map((r) => <li class="s">{r}</li>)}</ul>{d.close && <p>{d.close}</p>}<h3>What is still there</h3><p><T t={d.stayed} /></p></div></section>
+{d.product && <a class="again" href={`/store/${d.product.id}/`}><span class="m">What they use</span><span><b class="s">Amplified {nameOf(d.product.id)}</b><span>See what it does, and try it with example data.</span></span></a>}
 {e && <a class="again" href={`/how-we-work/${e.id}/`}><span class="m">How we would do it today</span><span><b class="s">{e.data.name}</b><span>{e.data.length}. {e.data.line}</span></span></a>}
-<a class="nx" href={`/work/${next.id}/`}><span>Next result</span><span class="s">{next.data.client}: {next.data.title}</span></a>
+<a class="nx" href={`/work/${next.id}/`}><span>Next customer</span><span class="s">{next.data.client}: {full(next.data)}</span></a>
 </Base>
 <style>
-.top{padding:clamp(28px,3vw,48px) var(--pad) clamp(48px,4.6vw,76px)}.cl{font-weight:600;font-size:1.25rem}h1{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:10px clamp(24px,4vw,64px);margin-top:clamp(24px,3vw,48px)}.fig{font-size:clamp(4.6rem,17vw,18rem);line-height:.8;letter-spacing:-.08em;color:var(--purple);margin-left:-.04em}h1 .m{max-width:9em;padding-bottom:.1em}
+.top{padding:clamp(28px,3vw,48px) var(--pad) clamp(48px,4.6vw,76px)}.cl{font-weight:600;font-size:1.25rem}h1{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:10px clamp(24px,4vw,64px);margin-top:clamp(24px,3vw,48px)}.fig{font-size:clamp(4rem,14vw,16rem);line-height:.8;letter-spacing:-.08em;color:var(--purple);margin-left:-.04em}h1 .wd{font-size:clamp(3.6rem,11vw,12rem)}h1 .m{max-width:9em;padding-bottom:.1em}
 .wide{width:100%;height:min(66svh,680px);object-fit:cover;object-position:50% 62%;background:var(--plaster)}
-.sit{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px clamp(40px,6vw,104px)}.sit .lead{margin-top:20px;max-width:32em}.sit dl div{border-top:1px solid var(--rule);padding:14px 0;display:grid;grid-template-columns:1fr 1.3fr;gap:16px;align-items:baseline}dt{color:var(--muted)}
+.run{background:linear-gradient(var(--plaster) 70%,var(--white) 70%);padding:clamp(28px,4vw,64px) var(--pad) 0}.run :global(figure){max-width:1160px;margin:auto}.sit{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px clamp(40px,6vw,104px)}.sit .lead{margin-top:20px;max-width:32em}.sit dl div{border-top:1px solid var(--rule);padding:14px 0;display:grid;grid-template-columns:1fr 1.3fr;gap:16px;align-items:baseline}dt{color:var(--muted)}
 .steps{margin-top:clamp(36px,4.4vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:36px 0}.steps li{border-top:8px solid var(--purple);padding:20px 26px 0 0}.steps li:last-child{border-color:var(--coral)}.steps p{margin-top:8px}
 .qt{background:var(--deep);color:#fff;padding:clamp(64px,7.4vw,124px) var(--pad)}.qt .l{margin:0;max-width:17em;font-size:clamp(2rem,3.9vw,4.2rem);line-height:1.12;letter-spacing:-.04em}figcaption{margin-top:28px;color:var(--on-dark)}
 .res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px clamp(40px,6vw,104px)}.res li{border-top:1px solid var(--rule);padding:18px 0}.res ul+p{border-top:1.5px solid var(--ink);padding-top:18px}.res h3{font-weight:600;margin:28px 0 4px}

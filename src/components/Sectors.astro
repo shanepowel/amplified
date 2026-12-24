@@ -7,7 +7,7 @@ import { sectors, home, pic, cases, articles, nameOf } from '../data/site';
   <div class="r">{sectors.map((s, i) => { const c = s.result && cases.find((x) => x.id === s.result!.id)!; const a = articles.find((x) => x.id === s.article.id)!; return <div role="tabpanel" id={`sx-p${i}`} aria-labelledby={`sx-t${i}`} hidden={i > 0} tabindex="0">
     <img src={pic({ image: s.image, sector: s.id }).src} srcset={pic({ image: s.image, sector: s.id }).set} sizes="(max-width:860px) 100vw, 64vw" alt="" loading="lazy" width="1800" height="1200">
     <div class="tx"><p class="lead">{s.line}</p><ul>
-      {c && <li><span>Result</span><a href={`/work/${c.id}/`}>{c.data.title}</a></li>}
+      {c && <li><span>{c.data.product ? 'Customer' : 'Result'}</span><a href={`/work/${c.id}/`}>{c.data.product ? c.data.client : c.data.title}</a></li>}
       <li><span>Product</span><a href={`/store/${s.product.id}/`}>Amplified {nameOf(s.product.id)}</a></li>
       <li><span>Reading</span><a href={`/thinking/${a.id}/`}>{a.data.title}</a></li></ul></div></div>; })}</div>
 </section>

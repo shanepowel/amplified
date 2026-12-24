@@ -6,7 +6,7 @@
 
 **What is specific to Amplified**
 - Delivery people who have worked inside infrastructure, energy, finance and government.
-- Twelve products on one platform. EmberNest is expected to be absorbed into the Amplified name, so the platform name is a setting and no page depends on it.
+- Fifteen products on one platform. EmberNest is expected to be absorbed into the Amplified name, so the platform name is a setting and no page depends on it.
 - Consulting is part of the product. Every piece of work has an end date and leaves something running.
 
 **References, and what we took**
@@ -32,4 +32,12 @@
 - **Show the thing:** every product has a drawn screen. Control, Jobs and Answers can be used on the page. Answers includes a question it cannot answer, on purpose.
 - **Start from the problem:** services are introduced by what the client would say, then named.
 - **Honest gaps:** missing facts, people, quotes and prices are visibly marked. Nothing invented is presented as real.
-- **Header:** solid white so the logo is never lost on coral or purple. Menus show all twelve products and the three services with their length and price.
+- **Header:** solid white so the logo is never lost on coral or purple. Menus show all fifteen products and the three services.
+
+## Version 3, December 2026
+
+- **One idea all the way down:** the logo is two pieces that fit together. Every product mark is two pieces as well: one for the product, one for the people who come with it. The same lines make the flat mark, the 3D tile, the lockup and the picture in the menu.
+- **Fifteen products, five on each shelf.** Spend, Connect and Training join. Live conversation takeover is part of Answers, component consistency is part of Standards, and the store is the Amp Store itself. Kite, Security Portal and Merit are left out because they sell to different buyers. Helix is held back until its clinical safety has been checked.
+- **Header:** pointing at a product shows its screen. Search answers problems as well as names ("helpdesk" finds Desk).
+- **Footer:** works as a supplier record: company number, framework, hosting and offices, for people filling in evaluation forms.
+- **No prices** until they are agreed.

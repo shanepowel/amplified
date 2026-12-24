@@ -18,8 +18,7 @@ collections:
       - { name: shelf, label: "Shelf", widget: select, options: [{label: "Build software", value: build}, {label: "Run operations", value: run}, {label: "Answer people", value: answer}] }
       - { name: line, label: "One line for the store", widget: string }
       - { name: available, label: "Available now", widget: boolean }
-      - { name: price, label: "Price", widget: string }
-      - { name: unit, label: "After the price", widget: string }
+      - { name: price, label: "Price (nothing shows while this is empty)", widget: string, required: false }
       - { name: lot, label: "G-Cloud 15 lot", widget: string }
       - { name: screenshot, label: "Real screenshot (replaces the drawn screen)", widget: image, required: false }
       - { name: headline, label: "Page headline", widget: string }
@@ -40,7 +39,7 @@ collections:
       - { name: order, label: "Order", widget: number }
       - { name: weeks, label: "Weeks", widget: number }
       - { name: question, label: "The problem, in the client’s words", widget: string }
-      - { name: price, label: "Price", widget: string }
+      - { name: price, label: "Price (nothing shows while this is empty)", widget: string, required: false }
       - { name: lot, label: "G-Cloud 15 lot", widget: string }
       - { name: length, label: "Length in words", widget: string }
       - { name: after, label: "What follows", widget: string, required: false }
@@ -57,8 +56,8 @@ collections:
       - { name: leaves, label: "Products it leaves running", widget: relation, collection: products, search_fields: [name], display_fields: [name], value_field: "{{slug}}", multiple: true }
       - { name: leavesText, label: "What stays running", widget: text }
   - name: cases
-    label: "Results"
-    label_singular: Result
+    label: "Customers"
+    label_singular: Customer
     folder: src/content/cases
     create: true
     identifier_field: client
@@ -74,9 +73,11 @@ collections:
       - { name: facts, label: "Facts", widget: list, fields: [{ name: label, label: "Label", widget: string }, { name: value, label: "Value", widget: string }] }
       - { name: challenge, label: "The situation", widget: text }
       - { name: did, label: "What we did", widget: text }
-      - { name: quote, label: "Client quote", widget: text }
-      - { name: quoteBy, label: "Quote from", widget: string }
-      - { name: team, label: "Our team", widget: string }
+      - { name: industry, label: "Industry (shown in place of the sector)", widget: string, required: false }
+      - { name: product, label: "Product they run on", widget: relation, collection: products, search_fields: [name], display_fields: [name], value_field: "{{slug}}", required: false }
+      - { name: quote, label: "Client quote", widget: text, required: false }
+      - { name: quoteBy, label: "Quote from", widget: string, required: false }
+      - { name: team, label: "Our team", widget: string, required: false }
       - { name: steps, label: "Steps", widget: list, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }
       - { name: stayed, label: "What is still there", widget: text }
       - { name: results, label: "What changed", widget: list }

@@ -4,8 +4,6 @@ order: 1
 shelf: "build"
 line: "Show who approved every change AI makes."
 available: true
-price: "[[£0,000]]"
-unit: a month, fixed
 lot: "[[2b]]"
 headline: "Show who agreed to every change"
 intro: "Most tools check the code or watch the agents. Control follows the whole transaction, from the problem somebody found to the test that proved it was fixed, in one record your customer and your auditor can both read."

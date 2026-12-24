@@ -13,11 +13,11 @@ export const sectorIds = ['infrastructure', 'energy', 'finance', 'public', 'tech
 
 export const collections = {
   products: defineCollection({ loader: md('products'), schema: z.object({
-    name: z.string(), order: z.number(), price: z.string(), unit: z.string(), lot: z.string(), screenshot: picture, shelf: z.enum(['build', 'run', 'answer']), line: z.string().max(90),
+    name: z.string(), order: z.number(), price: z.string().optional(), /* leave out until it is agreed; nothing shows while it is empty */ lot: z.string(), screenshot: picture, shelf: z.enum(['build', 'run', 'answer']), line: z.string().max(70),
     available: z.boolean(), headline: z.string(), intro: z.string(), does: z.array(block).min(3).max(5),
     fits: z.array(z.string()).min(2), related: z.array(reference('products')).min(2).max(3), platformName: z.string() }) }),
   engagements: defineCollection({ loader: md('engagements'), schema: z.object({
-    name: z.string(), order: z.number(), question: z.string(), price: z.string(), lot: z.string(), weeks: z.number(), length: z.string(), after: z.string(), line: z.string(),
+    name: z.string(), order: z.number(), question: z.string(), price: z.string().optional(), lot: z.string(), weeks: z.number(), length: z.string(), after: z.string(), line: z.string(),
     headline: z.string(), who: z.string(), checks: z.array(z.string()).length(3), problem: z.string(),
     deliverables: z.array(z.string()), plan: z.array(z.object({ start: z.number(), end: z.number(), when: z.string(), title: z.string(), text: z.string() })),
     handover: z.string(), notFor: z.array(z.string()), case: reference('cases'),
@@ -25,7 +25,7 @@ export const collections = {
   cases: defineCollection({ loader: md('cases'), schema: z.object({
     client: z.string(), order: z.number(), sector: z.enum(sectorIds), image: picture, figure: z.string(), title: z.string(), summary: z.string(),
     facts: z.array(z.object({ label: z.string(), value: z.string() })), challenge: z.string(), did: z.string(),
-    results: z.array(z.string()), close: z.string(), engagement: reference('engagements').optional(), quote: z.string(), quoteBy: z.string(), team: z.string(), steps: z.array(block).min(2), stayed: z.string(), page: z.boolean().default(true) }) }),
+    results: z.array(z.string()), close: z.string(), engagement: reference('engagements').optional(), quote: z.string().optional(), quoteBy: z.string().optional(), team: z.string().optional(), industry: z.string().optional(), product: reference('products').optional(), steps: z.array(block).min(2), stayed: z.string(), page: z.boolean().default(true) }) }),
   articles: defineCollection({ loader: md('articles'), schema: z.object({
     title: z.string(), order: z.number(), standfirst: z.string(), minutes: z.number(), sector: z.enum(sectorIds), image: picture, date: z.coerce.date(),
     draft: z.boolean().default(false), author: z.string().optional(), /* kept, not shown on the page */ takeaways: z.array(z.string()).default([]), faq: z.array(z.object({ question: z.string(), answer: z.string() })).default([]),

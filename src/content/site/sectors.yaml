@@ -3,6 +3,7 @@
   line: Long programmes with many suppliers and a contract behind most decisions. New tools have to fit the governance already there.
   product: safety
   article: ai-governance-gap-infrastructure
+  result: brownes-scaffolding
 - id: energy
   name: Energy and utilities
   line: Assets that last for decades, run by software that changes every month. The two have to be managed together.
@@ -17,7 +18,7 @@
 - id: public
   name: Public sector
   line: Public money and public scrutiny. Decisions need a record that anyone can follow.
-  product: answers
+  product: spend
   article: digital-transformation-public-sector-lessons
   result: central-government
 - id: technology

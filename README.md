@@ -1,6 +1,6 @@
 # Amplified website
 
-Astro site. 43 pages, no database. Built files can be hosted anywhere (Vercel is the simplest).
+Astro site. 49 pages, no database. Built files can be hosted anywhere (Vercel is the simplest).
 
     npm install
     npm run dev       # http://localhost:4321
@@ -21,7 +21,12 @@ Every page is made from files in `src/content`.
 
 Add a product by copying a file and changing it. The store, homepage, page and sitemap update themselves. If a field is missing or a link points nowhere, the build stops and names the file.
 
-New products need two pictures: `public/media/g-<file name>.webp` (900 x 900) and `g-<file name>-450.webp`.
+A new product also needs:
+
+1. a mark: two lines in `src/data/marks.json`, on a 120 x 120 grid
+2. its 3D tile: `public/media/g-<file name>.webp` (900 x 900) and `g-<file name>-450.webp`
+3. a drawn screen in `src/components/Screen.astro`, or a real one in `screenshot`
+4. `python scripts/brand_kit.py`, then `python scripts/pictures.py`, to make its lockups, menu picture and share card
 
 ### Swapping logos and pictures
 
@@ -43,7 +48,19 @@ Anything in `[[double brackets]]` is placeholder text. It is highlighted on the 
 
 The build refuses to publish on amplified.co.uk while any are left. Previews and the demo address still build.
 
-Product screens are drawn in `src/components/Screen.astro` with made-up data, and say so on the page. To use a real screenshot, add `screenshot: /library/name.webp` to the product. If a screen in the opening changes, retake its picture with `scripts/wall.mjs`.
+Product screens are drawn in `src/components/Screen.astro` with made-up data, and say so on the page. To use a real screenshot, add `screenshot: /library/name.webp` to the product. If a screen in the opening changes, retake its picture with `scripts/pictures.py`.
+
+### Prices
+
+`price` on a product or service is optional. While it is empty nothing about price shows anywhere.
+
+### Brand kit
+
+`/brand/` and its download are built by `scripts/brand_kit.py` from the logos, marks and colours the site already uses, so they cannot drift apart. The note inside the download is `src/content/site/brand-kit.txt`.
+
+### Search
+
+The search box reads `/find.json`, made with the site. Words people use that the pages don't (such as "chatbot" for Answers) are listed in `src/pages/find.json.ts`.
 
 ### The platform name
 
@@ -51,13 +68,15 @@ Product screens are drawn in `src/components/Screen.astro` with made-up data, an
 
 ## Before launch
 
-- Replace the placeholders. The G-Cloud 15 page needs lots, service IDs, prices, Cyber Essentials details and documents. Prices must match the listings exactly.
+- Replace the placeholders. The G-Cloud 15 page needs lots, service IDs, Cyber Essentials details and documents. Prices are left out on purpose until they are agreed.
 - Add `bookingUrl` in `site/settings.yaml`.
 - The contact form writes an email for the visitor to send. Connect a form service if you want it to arrive by itself.
 
 - Confirm the 38%, 12% and Elsevier results can be published.
 - Duncan to check the product descriptions and which are available.
 - Simon and Duncan to agree the names and which products each piece of work leaves running (`leaves` in `engagements/*.md`).
+- Tell Browne’s Scaffolding and Tubz Brands that Tempra is now called Amplified Jobs, before their stories go on the real site.
+- Check that Standards can be sold by itself. It has no product page on EmberNest.
 - Trade mark check on "Amp Store".
 - Confirm the two article authors in `articles/*.md`. Names are stored but not shown.
 - Review the privacy policy. It was carried over from the old site and describes forms, a newsletter and analytics this site does not have.

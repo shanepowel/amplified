@@ -1,0 +1,19 @@
+AMPLIFIED BRAND KIT
+
+Logo       The full name. Use coral and purple on white or pale backgrounds, coral and white on dark ones.
+           On coral, use ink or white.
+Symbol     The mark on its own, for small spaces such as avatars and browser tabs.
+Products   A mark, a lockup and an app icon for each product. SVG for print and web, PNG for slides.
+Colour     The palette as CSS and JSON.
+
+Clear space: leave the height of the "m" in the logo on every side.
+Smallest size: 96 pixels or 25 mm wide for the logo, 16 pixels for the symbol.
+
+Typeface: Kumbh Sans, free from Google Fonts under the Open Font Licence.
+https://fonts.google.com/specimen/Kumbh+Sans
+
+Names: write "Amplified Control" the first time, then "Control". Always a capital, never "Amp Control".
+
+Please don't redraw, recolour, stretch, tilt or outline the marks, or add shadows to them.
+
+Questions: hello@amplified.co.uk

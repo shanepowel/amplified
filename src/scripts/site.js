@@ -29,6 +29,29 @@ export function start() {
   $('[data-scrim]', hd).addEventListener('click', () => show(null), on);
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { const b = open; if (hd.contains(document.activeElement)) b.focus(); show(null); } }, on);
   hd.addEventListener('focusout', (e) => { if (open && e.relatedTarget && !hd.contains(e.relatedTarget)) show(null); }, on);
+  // Products menu: the picture follows whichever product you are on
+  const pic = $('[data-peek-img]', hd), wake = () => { if (!pic.getAttribute('src')) pic.src = pic.dataset.src; };
+  $('[data-panel=p-products]', hd).addEventListener('pointerenter', wake, on); $('[data-panel=p-products]', hd).addEventListener('focus', wake, on);
+  $$('[data-peek]', hd).forEach((a) => ['pointerenter', 'focus'].forEach((ev) => a.addEventListener(ev, () => { const src = `/media/scr-${a.dataset.peek}.webp`; if (pic.getAttribute('src') !== src) pic.src = src; $('[data-peek-name]', hd).textContent = $('b', a).textContent; $('[data-peek-line]', hd).textContent = a.dataset.line; }, on)));
+
+  // Search: by name, by problem or by the words people actually use. Opens with / or Ctrl K
+  const find = $('#find'), q = $('#fq'), out = $('#fr'); let all = null, hits = [], sel = 0;
+  const draw = () => {
+    const words = q.value.toLowerCase().split(/[^a-z0-9]+/).filter((x) => x.length > 1 && !/^(the|and|our|we|is|to|of|in|for|my|it|are|do|how|what|who|can|with|on)$/.test(x));
+    hits = !words.length ? all.filter((r) => ['Service', 'Buying'].includes(r.k) || ['control', 'jobs', 'answers'].includes(r.i))
+      : all.map((r) => { let n = 0; for (const x of words) { const st = x.length > 4 ? x.replace(/(ing|ed|es|s)$/, '') : x, T = r.t.toLowerCase(), D = r.d.toLowerCase(), W = ` ${r.w.toLowerCase()}`; n += T.includes(st) ? 8 : D.includes(st) ? 4 : W.includes(' ' + st) ? 2 : -0.8; } return [n + (r.k === 'Product' ? 0.6 : r.k === 'Article' ? -1 : 0), r]; }).filter((x) => x[0] > 0.6).sort((a, b) => b[0] - a[0]).map((x) => x[1]).slice(0, 7);
+    sel = 0; out.replaceChildren(...hits.map((r, i) => { const li = document.createElement('li'), a = document.createElement('a'), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }; li.id = `f${i}`; li.setAttribute('role', 'option'); a.href = r.h; a.tabIndex = -1; const im = el('img', r.i ? '' : 'sy'); im.src = r.i ? `/media/g-${r.i}-450.webp` : '/brand/mark-coral-purple.svg'; im.alt = ''; a.append(im, el('b', '', r.t), el('span', 'd', r.d), el('span', 'k', r.k)); li.append(a); li.addEventListener('pointermove', () => { if (sel !== i) { sel = i; mark(); } }); return li; }));
+    if (!hits.length) out.append(Object.assign(document.createElement('li'), { className: 'none', textContent: 'Nothing matches that. Try one word, such as invoices, audit or helpdesk.' }));
+    $('[data-count]', find).textContent = hits.length ? `${hits.length} results` : 'No results'; mark();
+  };
+  const mark = () => { [...out.children].forEach((li, i) => li.setAttribute('aria-selected', String(i === sel))); if (hits.length) q.setAttribute('aria-activedescendant', `f${sel}`); else q.removeAttribute('aria-activedescendant'); };
+  const seek = async () => { show(null); find.showModal(); q.value = ''; q.focus(); try { all ??= await fetch('/find.json').then((r) => r.json()); draw(); } catch { out.textContent = ''; } };
+  $$('[data-find]').forEach((b) => b.addEventListener('click', seek, on));
+  q.addEventListener('input', () => all && draw(), on);
+  q.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (hits.length) { sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length; mark(); out.children[sel].scrollIntoView({ block: 'nearest' }); } } else if (e.key === 'Enter') { e.preventDefault(); if (hits[sel]) { find.close(); location.href = hits[sel].h; } } }, on);
+  find.addEventListener('click', (e) => { if (e.target === find || e.target.closest('a')) find.close(); }, on);
+  addEventListener('keydown', (e) => { if ((e.key === '/' && !e.target.closest('input,textarea,select')) || (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); if (!find.open) seek(); } }, on);
+
   const menu = $('#menu');
   $('[data-menu]').addEventListener('click', (e) => { menu.showModal(); e.currentTarget.setAttribute('aria-expanded', 'true'); }, on);
   menu.addEventListener('close', () => $('[data-menu]').setAttribute('aria-expanded', 'false'), on);

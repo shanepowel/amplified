@@ -1,0 +1,7 @@
+---
+// The flat mark for a product: two pieces, drawn from the same lines as its 3D tile
+import marks from '../data/marks.json';
+const { id, tone = 'light', size = 48 } = Astro.props;
+const c = ({ light: ['#60266A', '#F85C71'], dark: ['#FFFFFF', '#F85C71'], ink: ['#2A1030', '#2A1030'], white: ['#FFFFFF', '#FFFFFF'] } as Record<string, string[]>)[tone];
+---
+<svg viewBox="0 0 120 120" width={size} height={size} fill="none" stroke-width="22" aria-hidden="true">{(marks as any)[id].map(([k, d]: string[]) => <path d={d} stroke={c[k === 'a' ? 0 : 1]} />)}</svg>

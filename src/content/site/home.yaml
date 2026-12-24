@@ -3,16 +3,16 @@ hero:
     text: We build AI products for regulated organisations, and set them up with your team. Public sector buyers can reach us through G-Cloud 15.
     link: See the products
     href: /store/
-  - title: One platform, twelve products.
+  - title: One platform, fifteen products.
     text: Each does a single job. We set it up around the way you already work.
     link: How we work
     href: /how-we-work/
   - title: Then it runs without us.
     text: Your team keeps the product, and knows how to use it.
-    link: See the results
+    link: See our customers
     href: /work/
 work:
-  title: What changed for clients
+  title: What changed for our customers
 shift:
   title: AI has changed what a consultancy is for.
   paragraphs:
@@ -21,7 +21,7 @@ shift:
     - So we build the product and bring the judgement with it.
 products:
   title: See what you would be buying
-  text: Three of the twelve, with example data. Try them.
+  text: Three of the fifteen, with example data. Try them.
   items:
     - id: control
       question: Who approved this change?
@@ -34,15 +34,15 @@ products:
       text: An assistant that works from your own documents, shows where each answer came from and says when it does not know.
 store:
   title: The Amp Store
-  text: Twelve products on one platform, so your data, sign-in and billing stay in one place.
+  text: Fifteen products on one platform, so your data, sign-in and billing stay in one place.
 sectors:
   title: Where we work
 gcloud:
   title: Buying for the public sector?
-  text: Our products and services are set out for G-Cloud 15 buyers in one place, with fixed prices, security answers and the documents an evaluator needs.
+  text: Our products and services are set out for G-Cloud 15 buyers in one place, with the security answers and documents an evaluator needs.
 engagements:
   title: Where people usually start
-  text: Three pieces of work, each with an end date, a fixed price and a product your team keeps.
+  text: Three pieces of work, each with an end date, a price agreed up front and a product your team keeps.
 people:
   title: Who you will work with
   text: The people who sell you the work are the people who do it.

@@ -1,11 +1,9 @@
 ---
 name: "Survey"
-order: 7
+order: 8
 shelf: "run"
 line: "Carry out inspections without a signal."
 available: true
-price: "[[£0,000]]"
-unit: a month, fixed
 lot: "[[2b]]"
 headline: "Inspections that work without a signal"
 intro: "A lot of inspections happen in basements, tunnels and plant rooms. Survey runs on a phone, works offline and sends everything through when it is back in range."

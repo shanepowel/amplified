@@ -1,11 +1,9 @@
 ---
 name: "Answers"
-order: 9
+order: 11
 shelf: "answer"
 line: "Answer questions from your own documents."
 available: true
-price: "[[£0,000]]"
-unit: a month, fixed
 lot: "[[2b]]"
 headline: "An AI assistant trained on your own material"
 intro: "Answers works from the documents you give it and speaks in the tone you set. You can put it on your website, in a customer portal or inside the business."
@@ -16,8 +14,10 @@ does:
     text: "Set its tone and its limits."
   - title: "Lives where people ask"
     text: "Embed it in a website, a portal or an internal tool."
-  - title: "Passes it on"
-    text: "Hands a conversation to a person when it should."
+  - title: "Hands over in a click"
+    text: "Choose how much it does alone, from fully automatic to fully human. Anyone on the team can watch a conversation and step in."
+  - title: "Never guesses"
+    text: "It shows where each answer came from, and says so when it has nothing to go on."
 fits:
   - "Customer service teams"
   - "Membership and support organisations"
@@ -25,6 +25,6 @@ fits:
 related:
   - "knowledge"
   - "desk"
-  - "status"
-platformName: "EmberBot"
+  - "training"
+platformName: "EmberBot, with ADS"
 ---

@@ -1,14 +1,15 @@
 ---
-import Base from '../../layouts/Base.astro'; import Screen from '../../components/Screen.astro'; import T from '../../components/T.astro';
+import Base from '../../layouts/Base.astro'; import Screen from '../../components/Screen.astro';
+import Mark from '../../components/Mark.astro';
 import { products, shelves, settings, home } from '../../data/site';
 const star = { build: 'control', run: 'safety', answer: 'answers' } as const;
 ---
-<Base title="The Amp Store" description="Twelve AI products from Amplified, each built for one job and set up by people who have done it before.">
+<Base title="The Amp Store" description="Fifteen AI products from Amplified, each built for one job and set up by people who have done it before.">
 <section class="sec tight head on-white"><h1 class="giant">The Amp Store</h1><p class="lead">{home.store.text} Every product comes with people who set it up and train your team.</p></section>
 {shelves.map((s, i) => <section class:list={['shelf', s.id, { flip: i === 1 }]} id={s.id} aria-labelledby={`h-${s.id}`}>
   <div class="sh" style={`background:${s.bg}`}><div><h2 class="l" id={`h-${s.id}`}>{s.name}</h2><p class="lead">{s.line}</p></div><Screen id={star[s.id]} /></div>
-  <ul>{products.filter((p) => p.data.shelf === s.id).map((p) => <li><a href={`/store/${p.id}/`}><img src={`/media/g-${p.id}-450.webp`} alt="" width="112" height="112" loading="lazy" style={`view-transition-name:p-${p.id}`}><span class="t"><b class="s">{p.data.name}</b><span>{p.data.line}</span></span><span class="pr">{p.data.available ? <><T t={p.data.price} /> {p.data.unit}</> : 'Coming soon'}</span></a></li>)}</ul></section>)}
-<section class="sec on-ink nest"><h2 class="l">One platform underneath</h2><div><p class="lead">All twelve run on the {settings.platform.name}. Your data, sign-in and billing stay in one place, and adding a second product does not mean starting again.</p><p class="lead">It can be hosted by us, run in your own cloud or kept on your own machines.</p>{settings.platform.url ? <a class="btn line" href={settings.platform.url}>About the platform</a> : <a class="btn line" href="/contact/">Ask about hosting</a>}</div></section>
+  <ul>{products.filter((p) => p.data.shelf === s.id).map((p) => <li><a href={`/store/${p.id}/`}><img src={`/media/g-${p.id}-450.webp`} alt="" width="112" height="112" loading="lazy" style={`view-transition-name:p-${p.id}`}><span class="t"><b class="s">{p.data.name}</b><span>{p.data.line}</span></span><span class="pr">{!p.data.available && 'Coming soon'}</span></a></li>)}</ul></section>)}
+<section class="sec on-ink nest"><h2 class="l">One platform underneath</h2><div><p class="lead">All fifteen run on the {settings.platform.name}. Your data, sign-in and billing stay in one place, and adding a second product does not mean starting again.</p><p class="lead">It can be hosted by us, run in your own cloud or kept on your own machines.</p>{settings.platform.url ? <a class="btn line" href={settings.platform.url}>About the platform</a> : <a class="btn line" href="/contact/">Ask about hosting</a>}</div></section>
 </Base>
 <style>
 .shelf{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.sh{padding:clamp(36px,4vw,64px) clamp(28px,3.4vw,56px) clamp(32px,3.4vw,56px) var(--pad);display:flex;flex-direction:column;justify-content:space-between;gap:44px}.build .sh{color:#fff}.sh .lead{margin-top:10px}

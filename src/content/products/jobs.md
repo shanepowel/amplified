@@ -1,17 +1,15 @@
 ---
 name: "Jobs"
-order: 5
+order: 6
 shelf: "run"
 line: "Follow every job from quote to payment."
 available: true
-price: "[[£0,000]]"
-unit: a month, fixed
 lot: "[[2b]]"
 headline: "Follow every job from quote to payment"
 intro: "If your work has a start, a duration and a finish, money leaks out in between: hire that ran over, a variation nobody billed, a quote that was never chased. Jobs keeps the whole life of the work in one place so you can see it."
 does:
   - title: "From lead to payment"
-    text: "Leads, quotes, jobs, hire and invoices, all in one place."
+    text: "Leads, quotes, jobs, hire and invoices on one record, with VAT and CIS handled."
   - title: "Hire that has run over"
     text: "See what is overdue on site and what it should be earning."
   - title: "Variations, billed"
@@ -25,6 +23,6 @@ fits:
 related:
   - "safety"
   - "survey"
-  - "desk"
+  - "spend"
 platformName: "Tempra"
 ---
