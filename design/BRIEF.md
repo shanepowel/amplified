@@ -39,5 +39,5 @@
 - **One idea all the way down:** the logo is two pieces that fit together. Every product mark is two pieces as well: one for the product, one for the people who come with it. The same lines make the flat mark, the 3D tile, the lockup and the picture in the menu.
 - **Fifteen products, five on each shelf.** Spend, Connect and Training join. Live conversation takeover is part of Answers, component consistency is part of Standards, and the store is the Amp Store itself. Kite, Security Portal and Merit are left out because they sell to different buyers. Helix is held back until its clinical safety has been checked.
 - **Header:** pointing at a product shows its screen. Search answers problems as well as names ("helpdesk" finds Desk).
-- **Footer:** works as a supplier record: company number, framework, hosting and offices, for people filling in evaluation forms.
+- **Footer:** works as a supplier record: company number, framework, hosting and offices, for people filling in evaluation forms. One compact block with the logo at header size. The oversized logo and email were removed because they pushed the footer to two screens.
 - **No prices** until they are agreed.
