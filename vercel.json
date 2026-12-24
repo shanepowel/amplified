@@ -6,24 +6,147 @@
   "outputDirectory": "dist",
   "trailingSlash": true,
   "headers": [
-    { "source": "/(.*)", "headers": [
-      { "key": "X-Content-Type-Options", "value": "nosniff" },
-      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-      { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-      { "key": "Permissions-Policy", "value": "geolocation=(), microphone=(), camera=()" } ] },
-    { "source": "/media/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }] }
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "geolocation=(), microphone=(), camera=()"
+        }
+      ]
+    },
+    {
+      "source": "/media/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    }
   ],
   "redirects": [
-    { "source": "/insights", "destination": "/thinking/", "permanent": false },
-    { "source": "/insights/:slug", "destination": "/thinking/:slug/", "permanent": false },
-    { "source": "/engagements", "destination": "/how-we-work/", "permanent": false },
-    { "source": "/engagements/:slug", "destination": "/how-we-work/:slug/", "permanent": false },
-    { "source": "/amp-store", "destination": "/store/", "permanent": false },
-    { "source": "/case-studies", "destination": "/work/", "permanent": false },
-    { "source": "/our-work", "destination": "/work/", "permanent": false },
-    { "source": "/sectors/:slug", "destination": "/", "permanent": false },
-    { "source": "/about/:slug", "destination": "/about/", "permanent": false },
-    { "source": "/:old(what-we-believe|careers|press|teams)", "destination": "/about/", "permanent": false },
-    { "source": "/:old(services|org-design|ai-governance|ai-implementation|capability|coaching|transformation|structured-delivery|for-digital-leads|for-delivery-directors|for-cios)", "destination": "/how-we-work/", "permanent": false }
+    {
+      "source": "/insights",
+      "destination": "/thinking/",
+      "permanent": false
+    },
+    {
+      "source": "/insights/",
+      "destination": "/thinking/",
+      "permanent": false
+    },
+    {
+      "source": "/insights/:slug",
+      "destination": "/thinking/:slug/",
+      "permanent": false
+    },
+    {
+      "source": "/insights/:slug/",
+      "destination": "/thinking/:slug/",
+      "permanent": false
+    },
+    {
+      "source": "/engagements",
+      "destination": "/how-we-work/",
+      "permanent": false
+    },
+    {
+      "source": "/engagements/",
+      "destination": "/how-we-work/",
+      "permanent": false
+    },
+    {
+      "source": "/engagements/:slug",
+      "destination": "/how-we-work/:slug/",
+      "permanent": false
+    },
+    {
+      "source": "/engagements/:slug/",
+      "destination": "/how-we-work/:slug/",
+      "permanent": false
+    },
+    {
+      "source": "/amp-store",
+      "destination": "/store/",
+      "permanent": false
+    },
+    {
+      "source": "/amp-store/",
+      "destination": "/store/",
+      "permanent": false
+    },
+    {
+      "source": "/case-studies",
+      "destination": "/work/",
+      "permanent": false
+    },
+    {
+      "source": "/case-studies/",
+      "destination": "/work/",
+      "permanent": false
+    },
+    {
+      "source": "/our-work",
+      "destination": "/work/",
+      "permanent": false
+    },
+    {
+      "source": "/our-work/",
+      "destination": "/work/",
+      "permanent": false
+    },
+    {
+      "source": "/sectors/:slug",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/sectors/:slug/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/about/:slug",
+      "destination": "/about/",
+      "permanent": false
+    },
+    {
+      "source": "/about/:slug/",
+      "destination": "/about/",
+      "permanent": false
+    },
+    {
+      "source": "/:old(what-we-believe|careers|press|teams)",
+      "destination": "/about/",
+      "permanent": false
+    },
+    {
+      "source": "/:old(what-we-believe|careers|press|teams)/",
+      "destination": "/about/",
+      "permanent": false
+    },
+    {
+      "source": "/:old(services|org-design|ai-governance|ai-implementation|capability|coaching|transformation|structured-delivery|for-digital-leads|for-delivery-directors|for-cios)",
+      "destination": "/how-we-work/",
+      "permanent": false
+    },
+    {
+      "source": "/:old(services|org-design|ai-governance|ai-implementation|capability|coaching|transformation|structured-delivery|for-digital-leads|for-delivery-directors|for-cios)/",
+      "destination": "/how-we-work/",
+      "permanent": false
+    }
   ]
 }
