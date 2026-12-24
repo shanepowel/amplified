@@ -1,0 +1,32 @@
+---
+import { settings, home, nav, engagements, logo } from '../data/site';
+const { close = 'short' } = Astro.props;
+---
+<footer class="ft">
+  {close !== 'none' && <section class:list={["close", close]} aria-labelledby="close-h">
+    {close === 'full' && <img src="/media/close.webp" alt="" loading="lazy" width="1800" height="1125">}
+    <div class="in"><h2 id="close-h" class="xl">{home.close.title}</h2>
+    <div class="act"><p class="lead">{home.close.text}</p><a class="btn coral" href="/contact/">Talk to us</a></div></div>
+  </section>}
+  <div class="map">
+    <a href="/" aria-label="Amplified home" class="wm"><img src={logo.dark} alt="" width="176" height="38" loading="lazy"></a>
+    <ul>{nav.map(([n, h]) => <li><a href={h}>{n}</a></li>)}</ul>
+    <ul>{engagements.map((e) => <li><a href={`/how-we-work/${e.id}/`}>{e.data.name}</a></li>)}</ul>
+    <address><a href={`mailto:${settings.email}`}>{settings.email}</a>{settings.offices.map((o) => <p>{o.address}</p>).slice(0, 1)}<p>Porto, Portugal</p></address>
+  </div>
+  <div class="end"><p>© {new Date().getFullYear()} AMPLIFIED LTD, company number 08589016. Products run on <a href={settings.platformUrl}>EmberNest</a>.</p><ul>{[["Privacy", "privacy"], ["Terms", "terms"], ["Modern slavery", "modern-slavery"], ["Accessibility", "accessibility"]].map(([n, h]) => <li><a href={`/${h}/`}>{n}</a></li>)}</ul></div>
+</footer>
+<style>
+.ft{background:var(--ink);color:#fff}
+.close{position:relative;min-height:min(860px,96vh);display:flex;overflow:hidden;background:var(--deep)}
+.close img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
+.close.short{min-height:0;background:var(--deep)}.close.short .in{flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:40px clamp(40px,6vw,104px);padding-bottom:clamp(72px,8vw,128px)}.close.short h2{max-width:7em}
+@media (min-width:861px){.close.full img{width:82%;left:auto;right:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}}
+.in{position:relative;flex:1;padding:clamp(72px,8vw,128px) var(--pad) clamp(40px,4.4vw,72px);display:flex;flex-direction:column;justify-content:space-between;gap:80px}
+h2{max-width:6.2em}.act p{max-width:21em;margin-bottom:28px}
+.map{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.3fr;gap:40px var(--gap);padding:clamp(56px,6vw,96px) var(--pad) 48px}
+.map a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}.wm img{width:176px}address{font-style:normal}address p{padding:8px 0}address a{text-decoration:underline}
+.end{padding:20px var(--pad) 32px;color:var(--on-dark);font-size:1rem}.end{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 40px}.end ul{display:flex;flex-wrap:wrap;gap:0 24px}.end a{display:inline-flex;align-items:center;min-height:44px}
+@media (hover:hover){.map a:hover{text-decoration:underline}}
+@media (max-width:860px){.map{grid-template-columns:1fr 1fr}.wm,address{grid-column:1/-1}.close.full{min-height:0}.close.full img{top:calc(clamp(72px,8vw,128px) + 9.6rem);height:88vw;object-position:74% 50%}.close.full .in{gap:92vw}}
+</style>

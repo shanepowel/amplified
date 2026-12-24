@@ -1,16 +1,5 @@
 node_modules
 dist
-.next
-out
+.astro
+preview
 .DS_Store
-*.tar.gz
-tsconfig.tsbuildinfo
-
-# Env
-.env
-.env.local
-.env.*.local
-
-# Sanity
-.sanity
-sanity/dist

@@ -1,0 +1,137 @@
+# Editing screen at /admin. It saves straight to the GitHub repository; there is no database.
+# To switch it on: put the site in GitHub, set `repo` below, and connect sign-in (see README).
+# To try it now: open /admin in Chrome while running `npm run dev` and choose "Work with Local Repository".
+backend: { name: github, repo: shanepowel/amplified, branch: main }
+media_folder: public/media
+public_folder: /media
+collections:
+  - name: products
+    label: "Products"
+    label_singular: Product
+    folder: src/content/products
+    create: true
+    identifier_field: name
+    format: yaml-frontmatter
+    fields:
+      - { name: name, label: "Name (after “Amplified”)", widget: string }
+      - { name: order, label: "Order in the store", widget: number }
+      - { name: shelf, label: "Shelf", widget: select, options: [{label: "Build software", value: build}, {label: "Run operations", value: run}, {label: "Answer people", value: answer}] }
+      - { name: line, label: "One line for the store", widget: string }
+      - { name: available, label: "Available now", widget: boolean }
+      - { name: headline, label: "Page headline", widget: string }
+      - { name: intro, label: "Introduction", widget: text }
+      - { name: does, label: "What it does", widget: list, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }
+      - { name: fits, label: "Who it is for", widget: list }
+      - { name: related, label: "Works well with", widget: relation, collection: products, search_fields: [name], display_fields: [name], value_field: "{{slug}}", multiple: true }
+      - { name: platformName, label: "Name in EmberNest (not shown)", widget: string }
+  - name: engagements
+    label: "How we work: pieces of work"
+    label_singular: Piece of work
+    folder: src/content/engagements
+    create: true
+    identifier_field: name
+    format: yaml-frontmatter
+    fields:
+      - { name: name, label: "Name", widget: string }
+      - { name: order, label: "Order", widget: number }
+      - { name: weeks, label: "Weeks", widget: number }
+      - { name: length, label: "Length in words", widget: string }
+      - { name: after, label: "What follows", widget: string, required: false }
+      - { name: line, label: "One line", widget: string }
+      - { name: headline, label: "Headline", widget: string }
+      - { name: who, label: "Who it is for", widget: string }
+      - { name: checks, label: "Is this you? (three)", widget: list }
+      - { name: problem, label: "Why it exists", widget: text }
+      - { name: deliverables, label: "Deliverables", widget: list }
+      - { name: plan, label: "Week by week", widget: list, fields: [{ name: start, label: "First week", widget: number }, { name: end, label: "Last week", widget: number }, { name: when, label: "Label", widget: string }, { name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }
+      - { name: handover, label: "What they have at the end", widget: text }
+      - { name: notFor, label: "Not for you if", widget: list }
+      - { name: case, label: "Example", widget: relation, collection: cases, search_fields: [client], display_fields: [client], value_field: "{{slug}}" }
+      - { name: leaves, label: "Products it leaves running", widget: relation, collection: products, search_fields: [name], display_fields: [name], value_field: "{{slug}}", multiple: true }
+      - { name: leavesText, label: "What stays running", widget: text }
+  - name: cases
+    label: "Results"
+    label_singular: Result
+    folder: src/content/cases
+    create: true
+    identifier_field: client
+    format: yaml-frontmatter
+    fields:
+      - { name: client, label: "Client", widget: string }
+      - { name: order, label: "Order", widget: number }
+      - { name: image, label: "Use a different picture", widget: image, required: false, media_folder: /public/library, public_folder: /library }
+      - { name: sector, label: "Scene", widget: select, options: [infrastructure, energy, finance, public, technology] }
+      - { name: figure, label: "Headline figure", widget: string }
+      - { name: title, label: "Title", widget: string }
+      - { name: summary, label: "Summary", widget: text }
+      - { name: facts, label: "Facts", widget: list, fields: [{ name: label, label: "Label", widget: string }, { name: value, label: "Value", widget: string }] }
+      - { name: challenge, label: "The situation", widget: text }
+      - { name: did, label: "What we did", widget: text }
+      - { name: results, label: "What changed", widget: list }
+      - { name: close, label: "Closing line", widget: string, required: false }
+      - { name: engagement, label: "Related work", widget: relation, collection: engagements, search_fields: [name], display_fields: [name], value_field: "{{slug}}", required: false }
+      - { name: page, label: "Has its own page", widget: boolean, default: true }
+  - name: articles
+    label: "Thinking"
+    label_singular: Article
+    folder: src/content/articles
+    create: true
+    identifier_field: title
+    format: yaml-frontmatter
+    fields:
+      - { name: title, label: "Title", widget: string }
+      - { name: order, label: "Order", widget: number }
+      - { name: standfirst, label: "Standfirst", widget: text }
+      - { name: minutes, label: "Minutes to read", widget: number }
+      - { name: image, label: "Use a different picture", widget: image, required: false, media_folder: /public/library, public_folder: /library }
+      - { name: sector, label: "Scene", widget: select, options: [infrastructure, energy, finance, public, technology] }
+      - { name: date, label: "Date", widget: datetime, time_format: false, format: YYYY-MM-DD }
+      - { name: author, label: "Author (not shown)", widget: string, required: false }
+      - { name: takeaways, label: "In short", widget: list, required: false }
+      - { name: faq, label: "Questions people ask", widget: list, required: false, fields: [{ name: question, label: "Question", widget: string }, { name: answer, label: "Answer", widget: text }] }
+      - { name: sources, label: "Sources", widget: list, required: false, fields: [{ name: label, label: "Source", widget: string }, { name: url, label: "Link", widget: string, required: false }] }
+      - { name: body, label: "Article", widget: markdown, required: false }
+  - name: site
+    label: Site wording
+    files:
+      - name: home
+        label: Homepage
+        file: src/content/site/home.yaml
+        fields:
+          - { name: hero, label: "Opening (three parts)", widget: list, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }, { name: link, label: "Button", widget: string }, { name: href, label: "Button goes to", widget: string }] }
+          - { name: shift, label: "AI and consulting", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: paragraphs, label: "Paragraphs", widget: list }] }
+          - { name: asks, label: "Where people start", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: items, label: "Situations", widget: list, fields: [{ name: question, label: "Situation", widget: string }, { name: answer, label: "Answer", widget: text }, { name: name, label: "Link text", widget: string }, { name: href, label: "Link", widget: string }, { name: art, label: "Picture (product name)", widget: string }] }] }
+          - { name: control, label: "Control section", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }
+          - { name: store, label: "Store section", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }
+          - { name: engagements, label: "Work with you", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }
+          - { name: close, label: "Closing", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }
+          - { name: sectors, label: "Sectors", widget: object, fields: [{ name: title, label: "Title", widget: string }] }
+          - { name: work, label: "Results", widget: object, fields: [{ name: title, label: "Title", widget: string }] }
+          - { name: thinking, label: "Thinking", widget: object, fields: [{ name: title, label: "Title", widget: string }] }
+      - name: how
+        label: How we work
+        file: src/content/site/how.yaml
+        fields:
+          - { name: headline, label: "Headline", widget: string }
+          - { name: intro, label: "Introduction", widget: text }
+          - { name: steps, label: "Steps", widget: list, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }, { name: ai, label: "What AI does", widget: text }] }
+          - { name: honest, label: "Not the right choice", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }
+      - name: about
+        label: About
+        file: src/content/site/about.yaml
+        fields:
+          - { name: headline, label: "Headline", widget: string }
+          - { name: intro, label: "Introduction", widget: text }
+          - { name: origin, label: "Origin", widget: text }
+          - { name: name, label: "What the name means", widget: text }
+          - { name: values, label: "Values", widget: list, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }
+      - name: settings
+        label: Contact and site details
+        file: src/content/site/settings.yaml
+        fields:
+          - { name: name, label: "Name", widget: string }
+          - { name: description, label: "Search description", widget: text }
+          - { name: email, label: "Email", widget: string }
+          - { name: offices, label: "Offices", widget: list, fields: [{ name: city, label: "City", widget: string }, { name: address, label: "Address", widget: string }] }
+          - { name: platformUrl, label: "EmberNest link", widget: string }
+          - { name: logo, label: "Logo", widget: object, fields: [{ name: onLight, label: "On light backgrounds", widget: select, options: [coral-purple, coral-white, coral, purple, ink, white, navy] }, { name: onDark, label: "On dark backgrounds", widget: select, options: [coral-purple, coral-white, coral, purple, ink, white, navy] }, { name: tabIcon, label: "Browser tab", widget: select, options: [coral, coral-purple, white] }] }

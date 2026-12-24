@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro'; import Tile from '../../components/Tile.astro'; import Record from '../../components/Record.astro';
+import { products, shelves, how, engagements } from '../../data/site';
+export const getStaticPaths = () => products.map((p) => ({ params: { id: p.id }, props: { p } }));
+const { p } = Astro.props; const d = p.data; const sh = shelves.find((s) => s.id === d.shelf)!;
+const rel = d.related.map((r) => products.find((x) => x.id === r.id)!);
+const eng = engagements.filter((e) => e.data.leaves.some((l) => l.id === p.id));
+const light = d.shelf === 'answer', dark = d.shelf === 'build';
+---
+<Base title={`Amplified ${d.name}`} description={d.line} overlay tone={dark ? 'light' : 'dark'}>
+<section class:list={['top', { dark }]} style={`background:${sh.bg}`}>
+  <div class="tx"><p class="nm">Amplified {d.name}{!d.available && ', coming soon'}</p><h1 class="xl">{d.headline}</h1><p class="lead">{d.intro}</p><a class:list={['btn', light ? '' : dark ? 'coral' : '']} href="/contact/">{d.available ? 'Arrange a demonstration' : 'Ask to hear when it’s ready'}</a></div>
+  <img src={`/media/g-${p.id}.webp`} alt="" width="900" height="900" style={`view-transition-name:p-${p.id}`} fetchpriority="high">
+</section>
+<section class="sec on-white"><h2 class="l">What it does</h2><dl class="does">{d.does.map((x) => <div><dt class="s">{x.title}</dt><dd>{x.text}</dd></div>)}</dl></section>
+{p.id === 'control' && <section class="sec on-ink"><h2 class="l mb">One change, start to finish</h2><Record /></section>}
+<section class="sec on-pale two"><h2 class="l">What comes with it</h2><div><p class="lead">You are not handed a login and left to it. Our people stay until your team can run it.</p>
+<ol>{how.steps.map((s) => <li><h3 class="s">{s.title}</h3><p>{s.text}</p></li>)}</ol>
+{eng.length > 0 && <p class="also">It is also part of {eng.map((e, i) => <><a href={`/how-we-work/${e.id}/`}>{e.data.name}</a>{i < eng.length - 1 ? ' and ' : ''}</>)}.</p>}</div></section>
+<section class="sec on-white two"><h2 class="l">Who it’s for</h2><ul class="fit">{d.fits.map((f) => <li class="s">{f}</li>)}</ul></section>
+<section class="sec rel on-white"><h2 class="m">Works well with</h2><div class="g">{rel.map((r) => <Tile p={r} sizes="(max-width:700px) 50vw, 33vw" />)}</div></section>
+</Base>
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);min-height:min(100svh,980px);align-items:stretch}.top.dark{color:#fff}.top img{width:100%;height:100%;object-fit:cover}
+.tx{padding:130px 0 clamp(40px,5vw,80px) var(--pad);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}.nm{font-weight:600;font-size:1.25rem;letter-spacing:-.02em;margin-bottom:auto;padding-bottom:40px}
+h1{font-size:clamp(2.9rem,5.5vw,6.4rem)}.tx .lead{max-width:27em;margin:26px 0 32px}
+.does{margin-top:clamp(40px,5vw,80px);display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(40px,6vw,104px)}.does>div{border-top:1.5px solid var(--ink);padding:22px 0 clamp(36px,4vw,60px)}dd{margin-top:8px;max-width:28em}
+.mb{margin-bottom:clamp(48px,6vw,88px)}
+.two{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:36px 0}.two>div{max-width:34em}ol{margin-top:36px}ol li{border-top:1px solid var(--rule);padding:20px 0}ol p{margin-top:6px}.also{margin-top:12px}.also a{display:inline-block;padding:11px 0}
+.fit li{border-top:1px solid var(--rule);padding:20px 0}.rel{padding-top:0}.g{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(14px,1.8vw,30px)}
+@media (max-width:899px){.top,.two{grid-template-columns:minmax(0,1fr)}.tx{padding-right:var(--pad);padding-top:104px}.nm{padding-bottom:28px}.top{min-height:0}.top img{aspect-ratio:1.05}}
+@media (max-width:620px){.does{grid-template-columns:minmax(0,1fr)}.g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>

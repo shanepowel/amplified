@@ -1,0 +1,30 @@
+---
+import { home } from '../data/site';
+const [a, b, c] = home.hero;
+---
+<section class="hero" data-hero data-media="/media/" data-model="/media/mark.glb">
+  <div class="stage">
+    <picture><source media="(max-aspect-ratio:4/5)" srcset="/media/hero0-tall.webp"><img class="poster" src="/media/hero0.webp" alt="Architectural model of the Amplified mark. One half stands in coral. The other, in purple, rises to meet it. Small figures walk around and between them." fetchpriority="high" width="1920" height="1200"></picture>
+    <canvas aria-hidden="true"></canvas>
+    <div class="beat b1" data-beat><h1 class="xl">{a.title}</h1><p class="lead">{a.text}</p><p class="go"><a class="btn" href={a.href}>{a.link}</a></p></div>
+    <div class="beat b2" data-beat><h2 class="xl">{b.title}</h2><p class="lead">{b.text}</p><p class="go"><a class="btn line" href={b.href}>{b.link}</a></p></div>
+    <div class="beat b3" data-beat><h2 class="xl">{c.title}</h2><p class="lead">{c.text}</p><p class="go"><a class="btn" href={c.href}>{c.link}</a></p></div>
+  </div>
+</section>
+<style>
+.hero{height:460vh;background:var(--plaster);position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;min-height:600px;overflow:hidden}
+.poster,canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}canvas{opacity:0;transition:opacity .5s ease}
+[data-live] canvas{opacity:1}
+.beat{position:absolute;left:var(--pad);bottom:clamp(36px,6.4vh,76px);max-width:min(58rem,60vw);will-change:opacity,transform}
+.b1{top:clamp(118px,17vh,190px);bottom:auto}.b2{color:#fff}
+.b1 h1{max-width:6.6em;font-size:clamp(3rem,min(5.9vw,11.4vh),7.2rem)}.b2 h2{max-width:6em}.b2 h2,.b3 h2{font-size:clamp(3rem,min(6.4vw,12vh),7.4rem)}.b3 h2{max-width:5.4em}
+.beat p.lead{margin-top:clamp(18px,2vw,30px);max-width:23em}.go{margin-top:28px}
+.beat.b2 p.lead{max-width:19em}.b2,.b3{opacity:0;visibility:hidden}
+@media (max-aspect-ratio:4/5),(max-width:700px){.beat{max-width:none;right:var(--pad)}.b1{top:96px}.b1 h1{font-size:clamp(2.7rem,12.4vw,5.4rem);max-width:7.2em}.b2 h2,.b3 h2{font-size:clamp(2.9rem,13vw,6rem)}.b3{top:96px;bottom:auto}.beat.b2{left:0;right:0;bottom:0;padding:26vh var(--pad) 40px;background:linear-gradient(transparent,rgba(42,16,48,.88) 46%)}.go{margin-top:20px}.hero{height:420vh}}
+/* No motion wanted, or no 3D available: three still scenes, one after the other */
+.hero[data-still]{height:auto}.hero[data-still] .stage{position:relative;height:auto}
+.hero[data-still] canvas{display:none}.hero[data-still] .poster{position:relative;height:auto;max-height:92svh}
+.hero[data-still] .beat{position:relative;visibility:visible;opacity:1!important;transform:none!important;top:auto;bottom:auto;left:0;color:var(--ink);padding:48px var(--pad)}.hero[data-still] .beat.b2{background:none;padding:48px var(--pad)}.hero[data-still] .b1{position:absolute;top:80px}
+@media (max-width:700px){.hero[data-still] .poster{height:100svh;max-height:none}.hero[data-still] .beat.b1{padding-top:16px}}
+</style>

@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro'; import Hero from '../components/Hero.astro'; import Sectors from '../components/Sectors.astro'; import Record from '../components/Record.astro'; import Tile from '../components/Tile.astro'; import Weeks from '../components/Weeks.astro';
+import { home, products, engagements, cases, articles, pic } from '../data/site';
+const [lead, ...rest] = cases;
+---
+<Base overlay close="full">
+<Hero />
+
+<section class="sec on-white shift">
+  <h2 class="l">{home.shift.title}</h2>
+  <div>{home.shift.paragraphs.map((p) => <p class="lead">{p}</p>)}</div>
+</section>
+
+<section class="sec on-pale" data-asks aria-labelledby="asks-h">
+  <h2 id="asks-h" class="l">{home.asks.title}</h2>
+  <div class="asks">
+    <ul>{home.asks.items.map((a, i) => <li><h3><button type="button" class="s" data-ask aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`ask-${i}`}>{a.question}</button></h3><div class="an" id={`ask-${i}`}><div><p>{a.answer}</p><a class="txt" href={a.href}>{a.name}</a></div></div></li>)}</ul>
+    <div class="art" aria-hidden="true">{home.asks.items.map((a, i) => <img data-art data-on={i === 0 ? '' : undefined} src={`/media/g-${a.art}.webp`} alt="" width="900" height="900" loading="lazy">)}</div>
+  </div>
+</section>
+
+<Sectors />
+
+<section class="sec on-white" aria-labelledby="work-h">
+  <h2 id="work-h" class="m">{home.work.title}</h2>
+  <div class="big"><p class="fig">{lead.data.figure}</p><div><h3 class="s">less time to delivery on a central government programme</h3><p>{lead.data.summary}</p></div></div>
+  <div class="two">{rest.map((c) => <a href={`/work/${c.id}/`}><h3 class="s">{c.data.title}</h3><p><b>{c.data.client}</b><br>{c.data.summary}</p></a>)}</div>
+</section>
+
+<section class="sec on-ink" aria-labelledby="ctl-h">
+  <div class="head"><h2 id="ctl-h" class="l">{home.control.title}</h2><p class="lead">{home.control.text}</p></div>
+  <div class="rw"><Record /></div>
+  <a class="btn line" href="/store/control/">See Amplified Control</a>
+</section>
+
+<section class="on-white store" aria-labelledby="st-h">
+  <div class="sec head"><h2 id="st-h" class="giant">{home.store.title}</h2><p class="lead">{home.store.text}</p></div>
+  <div class="grid">{products.map((p) => <Tile p={p} sizes="(max-width:700px) 50vw, 25vw" />)}</div>
+  <div class="sec tight"><a class="btn" href="/store/">See all products</a></div>
+</section>
+
+<section class="sec on-pale" aria-labelledby="en-h">
+  <div class="head"><h2 id="en-h" class="l">{home.engagements.title}</h2><p class="lead">{home.engagements.text}</p></div>
+  <ul class="eng">{engagements.map((e) => <li><a href={`/how-we-work/${e.id}/`}><div><h3 class="m">{e.data.name}</h3><p>{e.data.line}</p></div><div><p class="len">{e.data.length}</p><Weeks weeks={e.data.weeks} /></div></a></li>)}</ul>
+</section>
+
+<section class="sec on-white" aria-labelledby="th-h">
+  <h2 id="th-h" class="m">{home.thinking.title}</h2>
+  <ul class="arts">{articles.slice(0, 3).map((a, i) => <li class={i === 0 ? 'a0' : ''}><a href={`/thinking/${a.id}/`}>{i === 0 && <img src={pic(a.data).small} alt="" width="900" height="600" loading="lazy">}<span class="s">{a.data.title}</span><span class="d">{a.data.standfirst}</span><span class="muted">{a.data.minutes} minute read</span></a></li>)}</ul>
+</section>
+</Base>
+<style>
+.shift{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px clamp(40px,8vw,150px)}.shift h2{max-width:8em}.shift p+p{margin-top:1.1em}.shift p{max-width:28em}.shift div{padding-top:.5em}
+.asks{margin-top:clamp(48px,5.5vw,88px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(40px,7vw,130px);align-items:start}
+.asks li{border-top:1px solid var(--rule)}.asks li button{display:block;width:100%;padding:22px 0;color:var(--muted);transition:color .2s ease}.asks li button[aria-expanded=true]{color:var(--ink)}
+.an{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .32s var(--out),visibility .32s}.an>div{overflow:hidden}.an p{max-width:30em}.an .txt{margin:6px 0 20px}
+li:has(button[aria-expanded=true]) .an{grid-template-rows:1fr;visibility:visible}
+.art{position:sticky;top:110px;display:grid}.art img{grid-area:1/1;width:100%;opacity:0;transition:opacity .28s ease}.art img[data-on]{opacity:1}
+.big{margin-top:clamp(40px,5vw,80px);display:flex;flex-wrap:wrap;align-items:flex-end;gap:24px clamp(40px,6vw,104px)}.fig{font-size:clamp(9rem,29vw,31rem);line-height:.74;letter-spacing:-.088em;color:var(--purple);margin-left:-.05em;padding-bottom:.03em}.big>div{flex:1 1 300px;max-width:26em}.big h3+p{margin-top:14px}
+.two{margin-top:clamp(64px,8vw,128px);display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(40px,6vw,104px)}.two a{text-decoration:none;border-top:1.5px solid var(--ink);padding-top:22px}.two h3{max-width:15em}.two p{margin-top:12px;max-width:30em}.two b{font-weight:600}
+.rw{margin:clamp(48px,6vw,96px) 0 clamp(48px,5vw,72px)}
+.store .sec.head{padding-bottom:clamp(48px,5.5vw,88px)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:56px 4px;padding:0}
+.grid :global(.nm),.grid :global(.ln){padding:0 16px}.grid :global(.tile:nth-child(4n+1) .nm),.grid :global(.tile:nth-child(4n+1) .ln){padding-left:var(--pad)}
+.eng{margin-top:clamp(48px,5.5vw,88px);border-bottom:1px solid #C9B8D0}.eng a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px clamp(40px,6vw,104px);align-items:end;padding:34px 0 38px;border-top:1px solid #C9B8D0;text-decoration:none}.eng h3+p{margin-top:12px;max-width:27em}.len{font-weight:500;font-size:1.25rem;margin-bottom:12px}
+.arts{margin-top:clamp(40px,4.5vw,72px);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0 clamp(40px,6vw,104px)}.arts a{display:block;text-decoration:none}.arts span{display:block}.arts .d{margin:12px 0;max-width:30em}.arts .a0{grid-row:1/3}.arts li:not(.a0){border-top:1px solid var(--rule);padding:26px 0}
+.arts img{width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--plaster);margin-bottom:24px}
+@media (hover:hover){.two a:hover h3,.eng a:hover h3,.arts a:hover .s{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.16em}.asks li button:hover{color:var(--ink)}}
+@media (max-width:899px){.shift,.asks,.two,.eng a,.arts{grid-template-columns:minmax(0,1fr)}.art{display:none}.arts .a0{grid-row:auto;padding-bottom:36px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid :global(.tile .nm),.grid :global(.tile .ln){padding:0 12px!important}}
+@media (max-width:620px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 4px}}
+</style>

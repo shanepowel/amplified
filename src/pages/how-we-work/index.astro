@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro'; import Weeks from '../../components/Weeks.astro';
+import { how, engagements, products } from '../../data/site';
+---
+<Base title="How we work" description={how.intro}>
+<section class="top"><img src="/media/corridor.webp" alt="Scale-model people walking between the tall purple and coral walls of the Amplified mark" width="1920" height="1200" fetchpriority="high"><div><h1 class="xl">{how.headline}</h1></div></section>
+<section class="sec on-white in"><p class="m">{how.intro}</p></section>
+<section class="sec on-plaster"><h2 class="l">What we do, and what we leave to AI</h2>
+<ol class="steps">{how.steps.map((s) => <li><h3 class="m">{s.title}</h3><div><h4>Our people</h4><p>{s.text}</p></div><div><h4>AI</h4><p>{s.ai}</p></div></li>)}</ol></section>
+<section class="sec on-white"><h2 class="l">Three fixed pieces of work</h2>
+<ul class="eng">{engagements.map((e) => <li><a href={`/how-we-work/${e.id}/`}><div><h3 class="m">{e.data.name}</h3><p>{e.data.line}</p></div><div><p class="len">{e.data.length}</p><Weeks weeks={e.data.weeks} /><p class="lv">Leaves you with Amplified {e.data.leaves.map((l) => products.find((p) => p.id === l.id)!.data.name).join(' and ')}</p></div></a></li>)}</ul></section>
+<section class="sec on-pale hon"><h2 class="l">{how.honest.title}</h2><p class="lead">{how.honest.text}</p></section>
+</Base>
+<style>
+.top{position:relative;min-height:min(calc(100svh - 84px),940px);display:flex;align-items:center;color:#fff;background:#4A1C55;overflow:hidden}.top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.top div{position:relative;padding:48px var(--pad)}h1{max-width:5.4em;font-size:clamp(2.9rem,6vw,6.6rem)}
+.in p{max-width:24em}
+.steps{margin-top:clamp(48px,5.5vw,88px)}.steps li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:20px clamp(28px,4vw,72px);border-top:1.5px solid var(--ink);padding:26px 0 clamp(36px,4vw,60px)}h4{margin:0 0 6px;font-weight:600}
+.eng{margin-top:clamp(48px,5.5vw,88px);border-bottom:1px solid var(--rule)}.eng a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px clamp(40px,6vw,104px);align-items:end;padding:34px 0 38px;border-top:1px solid var(--rule);text-decoration:none}.eng h3+p{margin-top:12px;max-width:27em}.len{font-weight:500;font-size:1.25rem;margin-bottom:12px}.lv{margin-top:12px;color:var(--muted)}
+.hon{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px clamp(40px,8vw,150px)}
+@media (hover:hover){.eng a:hover h3{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.16em}}
+@media (max-width:860px),(max-aspect-ratio:1){.top{align-items:flex-end}.top div{width:100%;padding-top:30vh;background:linear-gradient(transparent,rgba(42,16,48,.9) 62%)}}
+@media (max-width:860px){.steps li,.eng a,.hon{grid-template-columns:minmax(0,1fr)}}
+</style>

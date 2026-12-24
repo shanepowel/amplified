@@ -1,0 +1,21 @@
+---
+import { sectors, home, pic } from '../data/site';
+---
+<section class="sx" data-sectors data-at="0" aria-labelledby="sx-h">
+  <div class="st">
+    {sectors.map((s, i) => <img data-scene data-on={i === 0 ? '' : undefined} class={s.id} src={pic({ image: s.image, sector: s.id }).src} srcset={pic({ image: s.image, sector: s.id }).set} sizes="(max-width:700px) 150vw, 100vw" alt="" loading="lazy" width="1800" height="1200">)}
+    <h2 id="sx-h">{home.sectors.title}</h2>
+    <div class="ls"><ul>{sectors.map((s, i) => <li><button type="button" class="m" data-go aria-current={i === 0 ? 'true' : 'false'}>{s.name}</button></li>)}</ul>
+    <div class="ln">{sectors.map((s, i) => <p class="lead" data-line data-on={i === 0 ? '' : undefined}><span class="vh">{s.name}: </span>{s.line}</p>)}</div></div>
+  </div>
+</section>
+<style>
+.sx{height:480vh;background:var(--plaster)}.st{position:sticky;top:0;height:100vh;height:100svh;min-height:620px;overflow:hidden;padding:clamp(96px,13vh,140px) var(--pad) clamp(32px,5vh,60px);display:flex;flex-direction:column;justify-content:space-between}
+img{position:absolute;right:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:60% 70%;opacity:0;transform:scale(1.03);transition:opacity .4s ease,transform .8s var(--out)}img[data-on]{opacity:1;transform:none}
+h2{position:relative;font-size:var(--t-s);line-height:1.14;letter-spacing:-.035em;max-width:12em}
+.ls{position:relative}.m{display:block;padding:5px 0;color:#6B5672;transition:color .25s ease}.m[aria-current=true]{color:var(--ink)}
+li:first-child .m{padding-top:0}
+.ln{display:grid;margin-top:22px;max-width:23em}.ln p{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s}.ln p[data-on]{opacity:1;visibility:visible}
+@media (min-width:861px){img{width:76%;-webkit-mask-image:linear-gradient(90deg,transparent 3%,#000 34%);mask-image:linear-gradient(90deg,transparent 3%,#000 34%)}.ls{max-width:36vw}}
+@media (max-width:860px){.sx{height:430vh}.st{padding-top:64px;justify-content:flex-start;gap:20px}.m{font-size:1.75rem;line-height:1.1;min-height:44px}.ln{margin-top:8px}.ln p{font-size:1.0625rem}img{height:43%;object-position:55% 100%}}
+</style>

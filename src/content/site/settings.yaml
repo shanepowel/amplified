@@ -1,0 +1,14 @@
+name: Amplified
+description: AI products, and the people who make them work. Amplified sets each product up with you, fits it to how you work and leaves your team running it.
+email: hello@amplified.co.uk
+offices:
+  - city: London
+    address: 7 Bell Yard, London WC2A 2JR
+  - city: Porto
+    address: Portugal
+platformUrl: https://embernest.ai
+# Swap the logo here. Choices: coral-purple, coral-white, coral, purple, ink, white, navy (files in public/brand)
+logo:
+  onLight: coral-purple
+  onDark: coral-white
+  tabIcon: coral-purple   # coral, coral-purple or white

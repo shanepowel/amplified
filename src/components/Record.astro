@@ -1,0 +1,34 @@
+---
+const steps = [['Finding', 'A problem is found, by a scan or by a person.'], ['Quote', 'It gets a scope, a price and the test it must pass.'], ['Approval', 'The client signs and so does delivery.'], ['Delivery', 'The change is made to your standards.'], ['Proof', 'The agreed test runs and the result is kept.'], ['Cost', 'The bill and the AI spend sit side by side.']];
+---
+<div class="rec" data-record>
+  <ol>{steps.map(([n, t], i) => <li><button type="button" data-step aria-pressed={i === 5 ? 'true' : 'false'}><span class="n">{n}</span><span class="t">{t}</span></button></li>)}</ol>
+  <div class="doc">
+    <div class="tp"><div><p class="muted">Harbour Water, change F-211</p><h3>Fix duplicate invoice rounding</h3></div><p class="muted">Example data</p></div>
+    <dl>
+      <div><dt>Finding</dt><dd>Two services round the same invoice, and the totals differ by a penny.</dd></div>
+      <div><dt>Quote</dt><dd><span data-from="1" class="q"><span>Passes when every total matches the ledger.</span><b>£860</b></span><span data-until="1" class="w" hidden>No price agreed yet</span></dd></div>
+      <div class="ap"><dt>Approval</dt><dd><span class="sg" data-from="2"><span><svg viewBox="240 230 1084 1084" fill="none" stroke="#C62F47" stroke-width="140" aria-hidden="true"><path pathLength="1" d="M405 326H1054C1170 326 1228 384 1228 500V983H1152C1030 983 984 930 984 810V738C984 615 920 562 790 562H648"/></svg>Signed by<br>the client</span><span><svg viewBox="240 230 1084 1084" fill="none" stroke="#6A2A76" stroke-width="140" aria-hidden="true"><path pathLength="1" d="M335 396V1046C335 1160 394 1219 508 1219H1298"/><path pathLength="1" d="M578 632V810C578 924 637 983 751 983H914"/></svg>Signed by<br>delivery</span></span><span class="sg un" data-until="2" hidden><span class="w">Client</span><span class="w">Delivery</span></span></dd></div>
+      <div><dt>Delivery</dt><dd><span data-from="3">One rounding rule, used by both services.</span><span data-until="3" class="w" hidden>Not started</span></dd></div>
+      <div><dt>Proof</dt><dd><span data-from="4"><b class="ok">Passed.</b> Every total matches the ledger.</span><span data-until="4" class="w" hidden>Not run yet</span></dd></div>
+      <div><dt>Cost</dt><dd><span data-from="5">Billed as agreed, with the AI spend beside it.</span><span data-until="5" class="w" hidden>Nothing billed yet</span></dd></div>
+    </dl>
+  </div>
+</div>
+<style>
+.rec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(40px,6vw,112px);align-items:start}
+li{border-top:1px solid var(--rule-dark)}li button{display:block;width:100%;padding:17px 0;color:#BFA8C6;transition:color .2s ease}
+li button[aria-pressed=true]{color:#fff}.n{display:block;font-size:clamp(1.5rem,2.1vw,2.1rem);line-height:1.15;letter-spacing:-.035em}
+.t{display:grid;max-width:22em;color:var(--on-dark);height:0;overflow:hidden;opacity:0;transition:opacity .2s ease}li button[aria-pressed=true] .t{height:auto;opacity:1;margin-top:8px}
+@media (hover:hover){li button:hover{color:#fff}}
+.doc{background:#fff;color:var(--ink);--x:clamp(20px,2.8vw,44px)}.tp{display:flex;justify-content:space-between;gap:24px;padding:var(--x) var(--x) 28px}.tp .muted{font-size:1rem;color:var(--muted)!important;flex:none}.tp>div{min-width:0}
+h3{font-size:clamp(1.6rem,2.5vw,2.5rem);line-height:1.1;letter-spacing:-.04em;margin-top:6px}
+dl>div{margin:0 var(--x);padding:19px 0;border-top:1px solid #DACFDF;display:grid;grid-template-columns:minmax(84px,1fr) minmax(0,4fr);gap:20px;min-height:74px;align-items:center}dt{font-weight:600}
+dl>div.ap{margin:0;padding:20px var(--x);min-height:118px;border:0;background:var(--pale);transition:background-color .35s ease}[data-step="2"] .ap,[data-step="3"] .ap,[data-step="4"] .ap,[data-step="5"] .ap{background:var(--plaster)}.ap+div{border-top:0}
+dl>div:last-child{padding-bottom:var(--x)}
+dd>span:not([hidden]){display:block}.w{color:var(--muted)}.ok{color:var(--passed);font-weight:600}dd .q:not([hidden]){display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px}.q b{font-weight:400;font-size:1.9rem;line-height:1;letter-spacing:-.04em}
+dd .sg:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:20px}.sg>span{display:flex;align-items:center;gap:14px;line-height:1.3;min-height:64px;flex-wrap:wrap}.sg svg{width:60px;height:60px;flex:none}.un>span{border-bottom:1.5px solid #8A7691;align-items:flex-end!important;padding-bottom:6px}
+.sg path{stroke-dasharray:1;animation:sign .7s var(--out)}@keyframes sign{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (max-width:900px){.rec{grid-template-columns:minmax(0,1fr)}ol{display:grid;grid-template-columns:repeat(3,1fr);gap:0 12px}li button{min-height:56px;padding:12px 0}.n{font-size:1.2rem}.t{display:none}.tp{flex-wrap:wrap;gap:8px}}
+@media (max-width:460px){.sg>span{font-size:1rem;gap:8px}.sg svg{width:44px;height:44px}}
+</style>

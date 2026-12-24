@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro'; import { about, settings } from '../data/site';
+---
+<Base title="About" description={about.intro}>
+<section class="sec tight on-white"><h1 class="giant">{about.headline}</h1></section>
+<img class="wide" src="/media/plan.webp" alt="The Amplified mark seen from directly above, with people around it" width="1920" height="1000">
+<section class="sec on-white two"><p class="m">{about.intro}</p><p class="lead">{about.origin}</p></section>
+<section class="sec on-ink"><p class="l nm">{about.name}</p></section>
+<section class="sec on-pale"><h2 class="l">What we hold ourselves to</h2><dl>{about.values.map((v) => <div><dt class="s">{v.title}</dt><dd>{v.text}</dd></div>)}</dl></section>
+<section class="sec on-white two"><h2 class="l">London and Porto</h2><div>{settings.offices.map((o) => <p class="lead">{o.city === 'Porto' ? 'Porto, Portugal' : o.address}</p>)}<a class="btn" href="/contact/">Talk to us</a></div></section>
+</Base>
+<style>
+h1{max-width:7.4em;font-size:clamp(3.2rem,8.6vw,10rem)}.wide{width:100%;height:min(82svh,900px);object-fit:cover;background:var(--plaster)}.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px clamp(40px,8vw,140px)}.two .btn{margin-top:28px}.nm{max-width:14em}
+dl{margin-top:clamp(40px,5vw,80px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(28px,4vw,72px)}dl>div{border-top:1.5px solid var(--ink);padding:20px 0 clamp(36px,4vw,60px)}dd{margin-top:8px}
+@media (max-width:860px){.two{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:minmax(0,1fr)}.wide{height:62vw}}
+</style>

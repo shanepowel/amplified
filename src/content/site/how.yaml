@@ -1,0 +1,15 @@
+headline: The people come with the product.
+intro: We don’t sell days, and we don’t leave you with a report. Each piece of work has a fixed length, a list of what you will have at the end, and a product that keeps running once we have gone.
+steps:
+  - title: Assess
+    text: We look at how things work today and tell you what we find, including the parts you may not enjoy.
+    ai: AI reads the documents, the code and the backlog, so our people can spend their time talking to yours.
+  - title: Implement
+    text: We set the product up around your rules, your suppliers and the tools you already have.
+    ai: AI drafts and builds. A person on our side and a person on yours approve it.
+  - title: Amplify
+    text: Your team takes over. We train them, hand over the documentation and step back.
+    ai: What we learned stays in the product, where people can search it and ask it questions.
+honest:
+  title: When we’re not the right choice
+  text: Each piece of work lists who it isn’t for. If you’re on that list we’ll point you somewhere better.

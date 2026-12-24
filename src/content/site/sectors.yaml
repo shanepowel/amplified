@@ -1,0 +1,15 @@
+- id: infrastructure
+  name: Infrastructure
+  line: Long programmes with many suppliers and a contract behind most decisions. New tools have to fit the governance that is already there.
+- id: energy
+  name: Energy and utilities
+  line: Assets that last for decades, run by software that changes every month. The two have to be managed together.
+- id: finance
+  name: Financial services
+  line: Regulators now ask how a model reached its decision. There needs to be an answer, and a person who can give it.
+- id: public
+  name: Public sector
+  line: Public money and public scrutiny. Decisions need a record that anyone can follow.
+- id: technology
+  name: Technology
+  line: Your engineers are already using AI. The work is making sure you can stand behind what it writes.

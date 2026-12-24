@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro'; import { articles, pic } from '../../data/site';
+---
+<Base title="Thinking" description="Notes from Amplified on putting AI to work in regulated organisations.">
+<section class="sec tight on-white"><h1 class="giant">Thinking</h1></section>
+<ul>{articles.map((a, i) => <li><a href={`/thinking/${a.id}/`}><img src={pic(a.data).small} alt="" width="900" height="600" loading={i > 1 ? "lazy" : "eager"}><div><h2 class="m">{a.data.title}</h2><p class="lead">{a.data.standfirst}</p><p class="muted">{a.data.minutes} minute read</p></div></a></li>)}</ul>
+</Base>
+<style>
+ul{padding:0 var(--pad) var(--sec)}a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:24px clamp(32px,5vw,88px);border-top:1.5px solid var(--ink);padding:28px 0 clamp(40px,4vw,64px);text-decoration:none}img{width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--plaster)}div{display:flex;flex-direction:column;gap:16px}.lead{max-width:28em}.muted{margin-top:auto}h2{max-width:14em}
+@media (hover:hover){a:hover h2{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.16em}}
+@media (max-width:760px){a{grid-template-columns:minmax(0,1fr)}}
+</style>

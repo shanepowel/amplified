@@ -1,0 +1,8 @@
+---
+const { weeks, max = 8 } = Astro.props;
+---
+<div class="wk" aria-hidden="true" style={`--w:${weeks};--m:${max}`}>{Array.from({ length: weeks }, () => <i />)}</div>
+<style>
+.wk{display:flex;gap:3px;width:calc(100%*var(--w)/var(--m))}.wk i{flex:1;height:44px;background:var(--purple);transform-origin:left}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.wk{animation:grow linear both;animation-timeline:view();animation-range:entry 10% cover 34%}@keyframes grow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}}}
+</style>

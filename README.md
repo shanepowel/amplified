@@ -1,150 +1,51 @@
-# Amplified
+# Amplified website
 
-Marketing and content site for Amplified, a productised digital consultancy
-focused on AI implementation and governance for project-driven industries.
+Astro site. 39 pages, no database. Built files can be hosted anywhere (Vercel is the simplest).
 
-Built with Next.js 15 (App Router), React 18, TypeScript and Tailwind CSS.
-Content is managed in Sanity. Consultation requests and AI waste calculator
-leads are stored in Postgres and forwarded to HubSpot CRM.
+    npm install
+    npm run dev       # http://localhost:4321
+    npm run build     # writes dist/
 
-## Stack
+## Changing the words
 
-- **Framework**: Next.js 15 App Router, React 18, TypeScript
-- **Styling**: Tailwind CSS with shadcn/ui (Radix primitives)
-- **CMS**: Sanity (Studio mounted at `/studio`)
-- **Database**: Postgres (Neon) via Drizzle ORM — consultation requests and AI
-  waste leads only
-- **Email**: Resend (contact form notifications)
-- **CRM**: HubSpot (consultation and newsletter sync)
-- **Careers**: TalentHR
-- **Assistant**: "Ask Amplified" uses the OpenAI API
+Every page is made from files in `src/content`.
 
-## Getting started (Cursor / local)
+| To change | Edit |
+|---|---|
+| Homepage | `site/home.yaml` |
+| How we work, About, sectors, contact details | `site/*.yaml` |
+| A product | `products/<name>.md` |
+| Delivery Compass, Squad Blueprint, The Forge | `engagements/*.md` |
+| Results | `cases/*.md` |
+| Articles | `articles/*.md` (the text goes under the second `---`) |
 
-1. Install dependencies:
+Add a product by copying a file and changing it. The store, homepage, page and sitemap update themselves. If a field is missing or a link points nowhere, the build stops and names the file.
 
-   ```bash
-   npm install
-   ```
+New products need two pictures: `public/media/g-<file name>.webp` (900 x 900) and `g-<file name>-450.webp`.
 
-2. Copy the environment template and fill in your values:
+### Swapping logos and pictures
 
-   ```bash
-   cp .env.example .env.local
-   ```
+- **Logo:** change `logo` in `site/settings.yaml`. All colourways are in `public/brand`, as vectors traced from the old site's logo.
+- **Pictures:** any result, article or sector can use a photo in place of its modelled scene. Add a line such as `image: /library/workshop.webp`. The old site's photos are in `public/library`. Check their licences before using them.
 
-   At minimum, set `DATABASE_URL`. Sanity, OpenAI, Resend, HubSpot and TalentHR
-   keys are optional for local development — the app falls back to bundled
-   content and disables the relevant features when a key is missing.
+### Editing in a browser
 
-   Set `ADMIN_API_KEY` in production to protect internal API routes
-   (`/api/consultation-requests`, `/api/crm/*`, `/api/cms/dashboard`).
+There is an editing screen at `/admin` (Sveltia CMS). It saves to GitHub, so every change has a history and can be undone.
 
-3. Push the database schema (for consultation requests and AI waste leads):
+- Try it now: `npm run dev`, open `/admin/index.html` in Chrome, choose "Work with Local Repository".
+- For the live site: connect GitHub sign-in following the Sveltia CMS documentation. Not set up yet.
 
-   ```bash
-   npm run db:push
-   ```
+## Before launch
 
-4. Start the dev server:
+- Confirm the 38%, 12% and Elsevier results can be published.
+- Duncan to check the product descriptions and which are available.
+- Simon and Duncan to agree the names and which products each piece of work leaves running (`leaves` in `engagements/*.md`).
+- Trade mark check on "Amp Store".
+- Confirm the two article authors in `articles/*.md`. Names are stored but not shown.
+- Review the privacy policy. It was carried over from the old site and describes forms, a newsletter and analytics this site does not have.
+- Redirects from the old addresses are in `vercel.json` and are temporary until launch.
+- `npm run preview:pack` makes a single-page copy for sharing. It is not for the live site.
 
-   ```bash
-   npm run dev
-   ```
+## The 3D opening
 
-   The site runs at `http://localhost:3000` and the Sanity Studio at
-   `http://localhost:3000/studio`.
-
-## Sanity CMS
-
-The Studio is embedded in this app at `/studio`. Schemas live in `studio/`
-and the configuration is in `sanity.config.ts`.
-
-Content types:
-
-- **insight** — articles for the Insights section
-- **engagement** — the three productised engagements (Squad Blueprint, The
-  Forge, Delivery Compass)
-- **caseStudy** — reference case studies
-- **siteSettings** — singleton holding the manifesto beliefs
-
-### First-time setup
-
-1. Create a project at <https://sanity.io/manage> and note the **Project ID**.
-2. Set `NEXT_PUBLIC_SANITY_PROJECT_ID` and `NEXT_PUBLIC_SANITY_DATASET`
-   (usually `production`) in `.env.local`.
-3. In the Sanity dashboard, add `http://localhost:3000` and your production URL
-   to **API → CORS origins** (with credentials allowed) so the Studio can load.
-4. Create an **Editor/Write token** under **API → Tokens** and set it as
-   `SANITY_API_WRITE_TOKEN` (only needed for seeding).
-
-### Seed Sanity with the bundled content
-
-This copies the engagements, case studies, manifesto and any insights already
-in Postgres into your Sanity dataset:
-
-```bash
-npm run seed:sanity
-```
-
-Requires `NEXT_PUBLIC_SANITY_PROJECT_ID` and `SANITY_API_WRITE_TOKEN`.
-
-### Fallback behaviour
-
-When Sanity is not configured (no project ID), the site renders bundled
-TypeScript content for engagements, insights, and case studies. This keeps
-local development and the build working before Sanity is connected.
-
-## Deploying to Vercel
-
-1. Push this repository to GitHub and import it in Vercel.
-2. Add the environment variables from `.env.example` in **Project Settings →
-   Environment Variables**. Use the same `NEXT_PUBLIC_*` Sanity values you used
-   locally.
-3. Add your Vercel production domain to the Sanity **CORS origins** list.
-4. Deploy. Vercel runs `npm run build` automatically.
-
-The database schema changes are applied with `npm run db:push` (run locally
-against your production `DATABASE_URL`); there is no separate migration step in
-the build.
-
-## Scripts
-
-| Script | Description |
-| --- | --- |
-| `npm run dev` | Start the dev server |
-| `npm run build` | Production build |
-| `npm run start` | Run the production build |
-| `npm run check` | Type-check with `tsc` |
-| `npm run db:push` | Push the Drizzle schema to Postgres |
-| `npm run seed:sanity` | Seed Sanity with bundled content |
-
-## Project structure
-
-```
-app/                 Next.js App Router routes, API handlers, /studio
-client/src/          UI components, pages, hooks, bundled engagement data
-client/src/components/system/  Amplified design-system primitives
-lib/                 services (CRM, email, CMS), Sanity client + content layer
-shared/              Drizzle schema and shared types
-studio/              Sanity schema types and Studio structure
-scripts/             seed scripts
-```
-
-## Design system
-
-Layout and marketing surfaces should use the Amplified primitives in
-`@/components/system` rather than one-off inline styles:
-
-- `Container`, `Section`, `Stack`, `Grid` — consistent page width, spacing, equal-height grids
-- `Text`, `Eyebrow` — overflow-safe typography with optional line clamps
-- `Surface`, `ContentCard`, `AmpButton` — standard panels and CTAs with fixed heights
-
-These components enforce `min-w-0`, word wrapping, and equal card heights so
-sections stay aligned when copy lengths differ.
-
-## Content conventions
-
-Copy is written in UK English with no em dashes. Engagement pricing is never a
-published figure — it renders as "Scoped to engagement, discussed during
-initial conversation."
+`src/scripts/hero.js` holds the camera route as a list of points. Light and shadow are baked into the pictures in `public/media`, so it runs on ordinary phones and laptops.

@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro'; import Tile from '../../components/Tile.astro';
+import { products, shelves, settings, home } from '../../data/site';
+---
+<Base title="The Amp Store" description="Twelve AI products from Amplified, each built for one job and set up by people who have done it before.">
+<section class="sec tight head on-white"><h1 class="giant">The Amp Store</h1><p class="lead">Every product comes with people who set it up, fit it to how you work and train your team. {home.store.text}</p></section>
+{shelves.map((s) => <section class="shelf" id={s.id} aria-labelledby={`h-${s.id}`}><div class="sh"><h2 class="m" id={`h-${s.id}`}>{s.name}</h2><p class="lead">{s.line}</p></div><div class="g">{products.filter((p) => p.data.shelf === s.id).map((p) => <Tile p={p} />)}</div></section>)}
+<section class="sec on-plaster nest"><h2 class="l">One platform underneath</h2><div><p class="lead">All twelve run on EmberNest. Your data, sign-in and billing stay in one place, and adding a second product does not mean starting again.</p><p class="lead">It can be hosted by us, run in your own cloud or kept on your own machines.</p><a class="btn" href={settings.platformUrl}>About EmberNest</a></div></section>
+</Base>
+<style>
+.shelf{padding:0 var(--pad) clamp(80px,8vw,136px)}.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 40px;border-top:1.5px solid var(--ink);padding:22px 0 34px}
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px clamp(14px,1.8vw,30px)}
+.nest{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px clamp(40px,8vw,150px)}.nest p{max-width:27em}.nest p+p{margin:1em 0 30px}
+@media (max-width:899px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}.nest{grid-template-columns:minmax(0,1fr)}}
+</style>

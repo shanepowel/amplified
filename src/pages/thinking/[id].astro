@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro'; import { articles, pic } from '../../data/site'; import { render } from 'astro:content';
+export const getStaticPaths = () => articles.map((a) => ({ params: { id: a.id }, props: { a } }));
+const { a } = Astro.props; const d = a.data; const { Content } = await render(a);
+const i = articles.indexOf(articles.find((x) => x.id === a.id)!); const more = [1, 2].map((n) => articles[(i + n) % articles.length]);
+const when = d.date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+---
+<Base title={d.title} description={d.standfirst}>
+<article><header class="top"><img src={pic(d).src} alt="" width="1800" height="1200" fetchpriority="high"><div><h1 class="xl">{d.title}</h1><p class="lead">{d.standfirst}</p><p>{when}, {d.minutes} minute read</p></div></header>
+<div class="body">
+  {d.takeaways.length > 0 && <section class="key"><h2>In short</h2><ul>{d.takeaways.map((t) => <li>{t}</li>)}</ul></section>}
+  <Content />
+  {d.faq.length > 0 && <section><h2>Questions people ask</h2>{d.faq.map((f) => <details><summary>{f.question}</summary><p>{f.answer}</p></details>)}</section>}
+  {d.sources.length > 0 && <section class="src"><h2>Sources</h2><ul>{d.sources.map((s) => <li>{s.url ? <a href={s.url}>{s.label}</a> : s.label}</li>)}</ul></section>}
+</div></article>
+<section class="sec tight on-pale"><h2 class="m">Read next</h2><ul class="nx">{more.map((m) => <li><a href={`/thinking/${m.id}/`}><span class="s">{m.data.title}</span><span class="muted">{m.data.minutes} minute read</span></a></li>)}</ul></section>
+</Base>
+<style>
+.top{position:relative;background:var(--plaster);min-height:min(calc(100svh - 84px),860px);display:flex}.top img{position:absolute;right:0;bottom:0;width:62%;height:100%;object-fit:cover;object-position:70% 60%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 32%);mask-image:linear-gradient(90deg,transparent,#000 32%)}.top div{position:relative;padding:clamp(48px,6vw,96px) var(--pad) clamp(40px,5vw,80px);max-width:60rem;display:flex;flex-direction:column;gap:22px}h1{font-size:clamp(2.4rem,4.2vw,4.8rem);max-width:9em}.top .lead{max-width:20em}
+.body{max-width:calc(43rem + 2*var(--pad));margin-inline:auto;padding:clamp(56px,7vw,112px) var(--pad);font-size:1.1875rem;line-height:1.62}
+.body :global(h2){font-size:var(--t-m);line-height:1.08;letter-spacing:-.045em;margin:1.7em 0 .55em}.body :global(h3){font-size:var(--t-s);line-height:1.2;letter-spacing:-.03em;margin:1.6em 0 .4em}.body :global(p+p),.body :global(ul+p),.body :global(ol+p),.body :global(p+ul),.body :global(p+ol){margin-top:1em}
+.body :global(ul:not([class])),.body :global(ol){padding-left:1.2em}.body :global(ul:not([class])){list-style:square}.body :global(ol){list-style:decimal}.body :global(li+li){margin-top:.5em}.body :global(li)::marker{color:var(--purple)}
+.key{border-block:1.5px solid var(--ink);padding:26px 0 30px;margin-bottom:clamp(48px,5vw,80px)}.body .key h2{margin-top:0;font-size:var(--t-s)}
+details{border-top:1px solid var(--rule)}details:last-child{border-bottom:1px solid var(--rule)}summary{cursor:pointer;padding:18px 0;font-weight:600}details p{padding:0 0 22px}.src{font-size:1rem}.src a{overflow-wrap:anywhere}
+.nx{margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(28px,4vw,72px)}.nx a{display:grid;gap:10px;border-top:1.5px solid var(--ink);padding:20px 0;text-decoration:none}@media (hover:hover){.nx a:hover .s{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.16em}}
+@media (max-width:860px){.top{display:block;min-height:0}.top img{position:relative;width:100%;height:auto;-webkit-mask-image:none;mask-image:none}.top div{padding-top:36px;padding-bottom:40px}.nx{grid-template-columns:minmax(0,1fr)}}
+</style>
