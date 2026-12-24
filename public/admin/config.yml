@@ -18,12 +18,16 @@ collections:
       - { name: shelf, label: "Shelf", widget: select, options: [{label: "Build software", value: build}, {label: "Run operations", value: run}, {label: "Answer people", value: answer}] }
       - { name: line, label: "One line for the store", widget: string }
       - { name: available, label: "Available now", widget: boolean }
+      - { name: price, label: "Price", widget: string }
+      - { name: unit, label: "After the price", widget: string }
+      - { name: lot, label: "G-Cloud 15 lot", widget: string }
+      - { name: screenshot, label: "Real screenshot (replaces the drawn screen)", widget: image, required: false }
       - { name: headline, label: "Page headline", widget: string }
       - { name: intro, label: "Introduction", widget: text }
       - { name: does, label: "What it does", widget: list, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }
       - { name: fits, label: "Who it is for", widget: list }
       - { name: related, label: "Works well with", widget: relation, collection: products, search_fields: [name], display_fields: [name], value_field: "{{slug}}", multiple: true }
-      - { name: platformName, label: "Name in EmberNest (not shown)", widget: string }
+      - { name: platformName, label: "Working name in EmberNest today (not shown)", widget: string }
   - name: engagements
     label: "How we work: pieces of work"
     label_singular: Piece of work
@@ -35,6 +39,9 @@ collections:
       - { name: name, label: "Name", widget: string }
       - { name: order, label: "Order", widget: number }
       - { name: weeks, label: "Weeks", widget: number }
+      - { name: question, label: "The problem, in the client’s words", widget: string }
+      - { name: price, label: "Price", widget: string }
+      - { name: lot, label: "G-Cloud 15 lot", widget: string }
       - { name: length, label: "Length in words", widget: string }
       - { name: after, label: "What follows", widget: string, required: false }
       - { name: line, label: "One line", widget: string }
@@ -67,6 +74,11 @@ collections:
       - { name: facts, label: "Facts", widget: list, fields: [{ name: label, label: "Label", widget: string }, { name: value, label: "Value", widget: string }] }
       - { name: challenge, label: "The situation", widget: text }
       - { name: did, label: "What we did", widget: text }
+      - { name: quote, label: "Client quote", widget: text }
+      - { name: quoteBy, label: "Quote from", widget: string }
+      - { name: team, label: "Our team", widget: string }
+      - { name: steps, label: "Steps", widget: list, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }
+      - { name: stayed, label: "What is still there", widget: text }
       - { name: results, label: "What changed", widget: list }
       - { name: close, label: "Closing line", widget: string, required: false }
       - { name: engagement, label: "Related work", widget: relation, collection: engagements, search_fields: [name], display_fields: [name], value_field: "{{slug}}", required: false }
@@ -86,6 +98,7 @@ collections:
       - { name: image, label: "Use a different picture", widget: image, required: false, media_folder: /public/library, public_folder: /library }
       - { name: sector, label: "Scene", widget: select, options: [infrastructure, energy, finance, public, technology] }
       - { name: date, label: "Date", widget: datetime, time_format: false, format: YYYY-MM-DD }
+      - { name: draft, label: "Draft (shows a marker on the page)", widget: boolean, required: false }
       - { name: author, label: "Author (not shown)", widget: string, required: false }
       - { name: takeaways, label: "In short", widget: list, required: false }
       - { name: faq, label: "Questions people ask", widget: list, required: false, fields: [{ name: question, label: "Question", widget: string }, { name: answer, label: "Answer", widget: text }] }
@@ -100,8 +113,9 @@ collections:
         fields:
           - { name: hero, label: "Opening (three parts)", widget: list, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }, { name: link, label: "Button", widget: string }, { name: href, label: "Button goes to", widget: string }] }
           - { name: shift, label: "AI and consulting", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: paragraphs, label: "Paragraphs", widget: list }] }
-          - { name: asks, label: "Where people start", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: items, label: "Situations", widget: list, fields: [{ name: question, label: "Situation", widget: string }, { name: answer, label: "Answer", widget: text }, { name: name, label: "Link text", widget: string }, { name: href, label: "Link", widget: string }, { name: art, label: "Picture (product name)", widget: string }] }] }
-          - { name: control, label: "Control section", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }
+          - { name: products, label: "Three products to try", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }, { name: items, label: "Products", widget: list, fields: [{ name: id, label: "Product", widget: select, options: [control, jobs, answers] }, { name: question, label: "Question", widget: string }, { name: text, label: "Text", widget: text }] }] }
+          - { name: gcloud, label: "G-Cloud section", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }
+          - { name: people, label: "People section", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }
           - { name: store, label: "Store section", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }
           - { name: engagements, label: "Work with you", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }
           - { name: close, label: "Closing", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }
@@ -125,6 +139,23 @@ collections:
           - { name: origin, label: "Origin", widget: text }
           - { name: name, label: "What the name means", widget: text }
           - { name: values, label: "Values", widget: list, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }
+      - name: public-sector
+        label: G-Cloud 15 page
+        file: src/content/site/public-sector.yaml
+        fields:
+          - { name: headline, label: "Headline (“15” is added)", widget: string }
+          - { name: intro, label: "Introduction", widget: text }
+          - { name: facts, label: "Facts", widget: list, fields: [{ name: label, label: "Label", widget: string }, { name: value, label: "Value", widget: string }] }
+          - { name: routes, label: "Ways to buy", widget: list, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }, { name: help, label: "What we do to help", widget: text }] }
+          - { name: gca, label: "Link to official guidance", widget: string }
+          - { name: questions, label: "Security, data and support", widget: list, fields: [{ name: question, label: "Question", widget: string }, { name: answer, label: "Answer", widget: text }] }
+          - { name: social, label: "Social value", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }, { name: items, label: "Commitments", widget: list }] }
+          - { name: documents, label: "Documents", widget: list }
+      - name: people
+        label: People
+        file: src/content/site/people.yaml
+        fields:
+          - { name: people, label: "People", widget: list, root: true, fields: [{ name: id, label: "Short id", widget: string }, { name: name, label: "Name", widget: string }, { name: role, label: "Role", widget: string }, { name: line, label: "One sentence", widget: text }, { name: image, label: "Portrait", widget: image, required: false, media_folder: /public/library, public_folder: /library }] }
       - name: settings
         label: Contact and site details
         file: src/content/site/settings.yaml
@@ -133,5 +164,7 @@ collections:
           - { name: description, label: "Search description", widget: text }
           - { name: email, label: "Email", widget: string }
           - { name: offices, label: "Offices", widget: list, fields: [{ name: city, label: "City", widget: string }, { name: address, label: "Address", widget: string }] }
-          - { name: platformUrl, label: "EmberNest link", widget: string }
+          - { name: bookingUrl, label: "Booking link", widget: string, required: false }
+          - { name: phone, label: "Phone", widget: string }
+          - { name: platform, label: "Platform under the products", widget: object, fields: [{ name: name, label: "Name", widget: string }, { name: url, label: "Link (optional)", widget: string, required: false }] }
           - { name: logo, label: "Logo", widget: object, fields: [{ name: onLight, label: "On light backgrounds", widget: select, options: [coral-purple, coral-white, coral, purple, ink, white, navy] }, { name: onDark, label: "On dark backgrounds", widget: select, options: [coral-purple, coral-white, coral, purple, ink, white, navy] }, { name: tabIcon, label: "Browser tab", widget: select, options: [coral, coral-purple, white] }] }

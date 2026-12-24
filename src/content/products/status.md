@@ -2,8 +2,11 @@
 name: "Status"
 order: 12
 shelf: "answer"
-line: "Status pages driven by what your systems are really doing."
+line: "Show customers what is really working."
 available: false
+price: "[[£0,000]]"
+unit: a month, fixed
+lot: "[[2b]]"
 headline: "A status page that updates itself"
 intro: "Most status pages are updated by hand. Status reads live measurements from your systems, so what your customers see matches what is happening."
 does:

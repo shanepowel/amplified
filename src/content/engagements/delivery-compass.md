@@ -5,6 +5,9 @@ weeks: 8
 length: "Eight weeks"
 after: ""
 line: "Find every use of AI, rate the risk and agree who oversees it."
+question: "We don’t know what AI is running here"
+price: "[[£00,000]]"
+lot: "[[3]]"
 headline: "Find out what AI you are running, and who is responsible for it"
 who: "COOs, CTOs, CROs and senior compliance leaders"
 checks:

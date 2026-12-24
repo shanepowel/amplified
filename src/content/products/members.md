@@ -2,8 +2,11 @@
 name: "Members"
 order: 8
 shelf: "run"
-line: "Benefits, loyalty and membership cards, by QR code."
+line: "Check a benefit or membership with one scan."
 available: true
+price: "[[£0,000]]"
+unit: a month, fixed
+lot: "[[2b]]"
 headline: "Membership and benefits, checked with one scan"
 intro: "Give people what they are entitled to without a plastic card, a paper voucher or a spreadsheet at the till. Members checks a QR code and knows what this person can have today."
 does:

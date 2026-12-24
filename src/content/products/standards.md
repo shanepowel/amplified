@@ -2,8 +2,11 @@
 name: "Standards"
 order: 2
 shelf: "build"
-line: "Your engineering rules, checked on every change."
+line: "Check every code change against your own rules."
 available: true
+price: "[[£0,000]]"
+unit: a month, fixed
+lot: "[[2b]]"
 headline: "Check every change against your own rules"
 intro: "Most teams have written standards and no easy way to tell whether they are being followed. Standards turns yours into rules that are checked each time code changes, whether a person or an AI wrote it."
 does:

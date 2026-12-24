@@ -3,12 +3,12 @@ const { p, vt = true, sizes = '(max-width:700px) 50vw, 25vw' } = Astro.props;
 ---
 <a class="tile" href={`/store/${p.id}/`}>
   <span class="im"><img src={`/media/g-${p.id}-450.webp`} srcset={`/media/g-${p.id}-450.webp 450w, /media/g-${p.id}.webp 900w`} sizes={sizes} alt="" loading="lazy" width="450" height="450" style={vt ? `view-transition-name:p-${p.id}` : undefined}></span>
-  <span class="nm">{p.data.name}{!p.data.available && <em> Coming soon</em>}</span>
+  <span class="nm">{p.data.name}{!p.data.available && <>{' '}<em>(coming soon)</em></>}</span>
   <span class="ln">{p.data.line}</span>
 </a>
 <style>
 .tile{display:block;text-decoration:none;min-width:0}.im{display:block;overflow:hidden}.im img{width:100%;aspect-ratio:1;transition:transform .3s var(--out)}
-.nm{display:block;margin-top:16px;font-size:clamp(1.3rem,1.7vw,1.75rem);line-height:1.15;letter-spacing:-.035em}.nm em{font-style:normal;font-size:1rem;letter-spacing:0;color:var(--muted);display:inline-block}
+.nm{display:block;margin-top:16px;font-size:clamp(1.3rem,1.7vw,1.75rem);line-height:1.15;letter-spacing:-.035em}.nm em{font-style:normal;font-size:1rem;letter-spacing:0;color:var(--muted)}
 .ln{display:block;margin-top:6px;max-width:20em;font-size:1.0625rem;line-height:1.42}
 @media (hover:hover) and (pointer:fine){.tile:hover img{transform:scale(1.045)}.tile:hover .nm{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.2em}}
 </style>

@@ -1,6 +1,6 @@
 ---
-title: "Digital Transformation in the Public Sector: Lessons from the Frontline"
-order: 6
+title: "Digital transformation in the public sector: lessons from the frontline"
+order: 7
 standfirst: "What a decade of public sector digital transformation has actually taught us about what works, what fails, and what the next generation of programmes needs to get right."
 minutes: 13
 sector: public

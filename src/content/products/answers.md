@@ -2,8 +2,11 @@
 name: "Answers"
 order: 9
 shelf: "answer"
-line: "An assistant that speaks in your brand’s own voice."
+line: "Answer questions from your own documents."
 available: true
+price: "[[£0,000]]"
+unit: a month, fixed
+lot: "[[2b]]"
 headline: "An AI assistant trained on your own material"
 intro: "Answers works from the documents you give it and speaks in the tone you set. You can put it on your website, in a customer portal or inside the business."
 does:

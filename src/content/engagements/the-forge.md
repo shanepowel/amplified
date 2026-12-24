@@ -5,6 +5,9 @@ weeks: 4
 length: "Four weeks"
 after: "Ends at programme launch"
 line: "Governance, suppliers and decision rights settled before delivery begins."
+question: "We’re about to launch a large programme"
+price: "[[£00,000]]"
+lot: "[[3]]"
 headline: "Get a major programme ready to start"
 who: "Programme directors and senior responsible owners"
 checks:

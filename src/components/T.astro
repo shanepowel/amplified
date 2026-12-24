@@ -1,0 +1,5 @@
+---
+// Prints a line of copy. Highlights any [[placeholder]] and keeps "G-Cloud 15" on one line.
+const parts = String(Astro.props.t).split(/\[\[|\]\]/); const keep = (x: string) => x.split(/(G-Cloud(?: 15)?)/);
+---
+{parts.map((x, i) => (i % 2 ? <mark class="ph">{x}</mark> : keep(x).map((y, j) => (j % 2 ? <span class="nb">{y}</span> : y))))}

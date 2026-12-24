@@ -1,63 +1,51 @@
 hero:
   - title: AI products, and the people who make them work.
-    text: Amplified is an AI product and consultancy firm. You choose the product. We come with it.
+    text: We build AI products for regulated organisations, and set them up with your team. Public sector buyers can reach us through G-Cloud 15.
     link: See the products
     href: /store/
-  - title: We work beside your team.
-    text: Our people have run delivery inside regulated organisations. They set the product up around the way you already work.
+  - title: One platform, twelve products.
+    text: Each does a single job. We set it up around the way you already work.
     link: How we work
     href: /how-we-work/
   - title: Then it runs without us.
-    text: You keep the product, the know-how and the people trained to use it.
+    text: Your team keeps the product, and knows how to use it.
     link: See the results
     href: /work/
+work:
+  title: What changed for clients
 shift:
   title: AI has changed what a consultancy is for.
   paragraphs:
-    - The research, the analysis, the first draft and the slides used to take a team several weeks. AI now does much of that in an afternoon, and most clients know it.
+    - Research, analysis and first drafts used to take a team several weeks. AI now does much of that in an afternoon, and most clients know it.
     - What it cannot do is decide what matters in your organisation, win over the people who have to use the thing, or answer for the result.
-    - So we stopped selling the document. We build the product, bring the judgement with it, and measure ourselves by whether it is still in use after we leave.
-asks:
-  title: Where people usually start
+    - So we build the product and bring the judgement with it.
+products:
+  title: See what you would be buying
+  text: Three of the twelve, with example data. Try them.
   items:
-    - question: We don’t know what AI is running here
-      answer: We spend eight weeks finding every use, rating the risk and putting a name against each one. What we find goes into Amplified Control and Standards, so the list stays current.
-      name: Delivery Compass
-      href: /how-we-work/delivery-compass/
-      art: standards
-    - question: Our developers use AI and we can’t show who approved what
-      answer: Amplified Control records the scope, the price, both signatures and the test for every change. We set it up on one codebase first, with your team.
-      name: Amplified Control
-      href: /store/control/
-      art: control
-    - question: Delivery has slowed down as we’ve grown
-      answer: We redesign how the teams work over six weeks, then come back at 30 and 60 days. The new model lives in Amplified Knowledge, where people can look things up and ask questions.
-      name: Squad Blueprint
-      href: /how-we-work/squad-blueprint/
-      art: knowledge
-    - question: We’re about to launch a large programme
-      answer: Four weeks to settle governance, suppliers and decision rights before delivery begins. The handbook becomes something the programme can search and ask, instead of a file.
-      name: The Forge
-      href: /how-we-work/the-forge/
-      art: answers
-    - question: Things stop working and we hear it from customers
-      answer: Amplified Alerts watches the connections between your systems. We help you decide which ones matter and who should hear about it.
-      name: Amplified Alerts
-      href: /store/alerts/
-      art: alerts
-control:
-  title: Every change AI makes, on the record
-  text: AI can write the code. Someone in your organisation still has to answer for it. Amplified Control keeps what was found, what was agreed, who signed and what passed in one place that your customer and your auditor can read.
+    - id: control
+      question: Who approved this change?
+      text: Every change AI makes has a scope, a price, two signatures and a test. Your customer and your auditor read the same page.
+    - id: jobs
+      question: Where are we losing money?
+      text: Hire that ran over, variations nobody billed, quotes nobody chased. Jobs shows them while there is still time to act.
+    - id: answers
+      question: What does our policy say?
+      text: An assistant that works from your own documents, shows where each answer came from and says when it does not know.
 store:
   title: The Amp Store
-  text: Twelve products, each built for one job. They share one platform, EmberNest, so your data, sign-in and billing stay in one place.
-engagements:
-  title: The work we do with you
-  text: Three fixed pieces of work, each with an end date. Every one leaves a product running and a team that knows how to use it.
+  text: Twelve products on one platform, so your data, sign-in and billing stay in one place.
 sectors:
-  title: Built for places where someone has to answer for it
-work:
-  title: What changed for clients
+  title: Where we work
+gcloud:
+  title: Buying for the public sector?
+  text: Our products and services are set out for G-Cloud 15 buyers in one place, with fixed prices, security answers and the documents an evaluator needs.
+engagements:
+  title: Where people usually start
+  text: Three pieces of work, each with an end date, a fixed price and a product your team keeps.
+people:
+  title: Who you will work with
+  text: The people who sell you the work are the people who do it.
 thinking:
   title: Thinking
 close:

@@ -2,8 +2,11 @@
 name: "Knowledge"
 order: 11
 shelf: "answer"
-line: "Write it once, then search it, publish it or teach it to your assistant."
+line: "Write it once and use it everywhere."
 available: true
+price: "[[£0,000]]"
+unit: a month, fixed
+lot: "[[2b]]"
 headline: "One place for what your organisation knows"
 intro: "Knowledge is a wiki that feeds everything else: search for your team, pages for your website and the material your assistant answers from."
 does:

@@ -1,15 +1,26 @@
 ---
-import Base from '../layouts/Base.astro'; import { settings, home } from '../data/site';
-const subjects = ['A product in the Amp Store', 'Governing AI in our organisation', 'Delivery that has slowed down', 'A programme about to launch', 'Something else'];
+import Base from '../layouts/Base.astro'; import T from '../components/T.astro'; import { settings, home, products, engagements } from '../data/site';
 ---
-<Base title="Talk to us" description={home.close.text} close="none">
-<section class="sec tight on-white"><h1 class="giant">Talk to us</h1><p class="lead">{home.close.text}</p></section>
-<section class="sec on-plaster two" data-contact><fieldset><legend class="m">What is it about?</legend>{subjects.map((s) => <label><input type="radio" name="subject" value={s}><span class="s">{s}</span></label>)}</fieldset>
-<div class="em"><p class="m"><a href={`mailto:${settings.email}`} data-mail={settings.email}>{settings.email}</a></p><p>Write a few lines about what you are trying to fix. Someone who does the work will reply.</p><button type="button" class="btn line" data-copy>Copy the address</button><address>{settings.offices.map((o) => <p>{o.city === 'Porto' ? 'Porto, Portugal' : o.address}</p>)}</address></div></section>
+<Base title="Book a call" description={home.close.text} close="none">
+<section class="ct" data-contact={settings.email}>
+  <div class="bk"><h1 class="xl">Talk to us</h1><p class="lead">{home.close.text}</p>
+    {settings.bookingUrl ? <a class="btn" href={settings.bookingUrl}>Choose a time</a> : <div class="cal"><p><mark class="ph">Your booking calendar appears here once there is a link in the settings file.</mark></p></div>}
+    <address><a href={`mailto:${settings.email}`}>{settings.email}</a><p><T t={settings.phone} /></p><button type="button" class="txt" data-copy>Copy the email address</button></address></div>
+  <form><h2 class="m">Or write to us</h2>
+    <label><span>What is it about?</span><select name="about"><option value="">Choose one</option><optgroup label="Products">{products.map((p) => <option value={`Amplified ${p.data.name}`}>Amplified {p.data.name}</option>)}</optgroup><optgroup label="Services">{engagements.map((e) => <option value={e.data.name}>{e.data.name}</option>)}</optgroup><option value="A tender or G-Cloud question">A tender or G-Cloud question</option><option value="Something else">Something else</option></select></label>
+    <label><span>What are you trying to fix?</span><textarea name="message" rows="5" required></textarea></label>
+    <div class="r2"><label><span>Your name</span><input name="name" autocomplete="name" required></label><label><span>Organisation</span><input name="organisation" autocomplete="organization"></label></div>
+    <fieldset><legend>How would you buy?</legend>{['Directly', 'Through G-Cloud 15', 'Through a tender', 'Not sure yet'].map((x) => <label class="ra"><input type="radio" name="route" value={x}><span>{x}</span></label>)}</fieldset>
+    <button class="btn" type="submit">Write the email</button><p class="nt">This opens your email with the message filled in, ready for you to send. Someone who does the work will reply.</p><p role="status" class="sent"><span data-sent hidden>Your email app should have opened. If it hasn’t, copy the address and paste your message.</span></p>
+  </form>
+</section>
 </Base>
 <style>
-h1+p{margin-top:32px;max-width:26em}.two{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:56px clamp(40px,6vw,104px)}fieldset{border:0;margin:0;padding:0}legend{padding:0 0 28px}label{display:grid;grid-template-columns:28px 1fr;gap:18px;align-items:center;border-top:1px solid #C3AECB;padding:18px 0;cursor:pointer}
-input{appearance:none;width:28px;height:28px;margin:0;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;cursor:pointer}input::after{content:'';width:14px;height:14px;border-radius:50%;background:var(--purple);transform:scale(.6);opacity:0;transition:transform .16s var(--out),opacity .12s ease}input:checked::after{transform:none;opacity:1}
-.em{display:grid;gap:22px;justify-items:start;align-content:start}.em .m a{display:inline-flex;align-items:center;min-height:48px}.em .m{font-size:clamp(1.55rem,2.7vw,2.9rem)}address{font-style:normal;margin-top:20px}address p{padding:4px 0}
-@media (max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:calc(100svh - 84px)}.bk{background:var(--plaster);padding:clamp(40px,5vw,80px) clamp(28px,4vw,64px) clamp(40px,5vw,80px) var(--pad);display:flex;flex-direction:column;align-items:flex-start;gap:26px}.bk .lead{max-width:22em}
+.cal{width:100%;max-width:30em;min-height:230px;border:1.5px dashed #8A6A94;display:grid;place-items:center;padding:28px;text-align:center}.cal .ph{background:none;text-decoration:none}address{font-style:normal;margin-top:auto;display:grid;justify-items:start}address a{font-size:var(--t-s);letter-spacing:-.035em;min-height:44px;display:flex;align-items:center}.txt{text-decoration:underline}
+form{padding:clamp(40px,5vw,80px) var(--pad) clamp(40px,5vw,80px) clamp(28px,4vw,72px);display:grid;gap:24px;align-content:start;max-width:52rem}label>span,legend{font-weight:600;display:block;margin-bottom:8px;padding:0}
+input:not([type=radio]),select,textarea{width:100%;font:inherit;color:inherit;background:var(--white);border:1.5px solid #7E6687;border-radius:0;padding:13px 15px;min-height:54px}textarea{resize:vertical}:is(input,select,textarea):focus-visible{outline:3px solid var(--purple);outline-offset:0;border-color:var(--purple)}select{appearance:none;background:linear-gradient(45deg,transparent 50%,var(--ink) 50%) calc(100% - 23px) 55%/7px 7px no-repeat,linear-gradient(-45deg,transparent 50%,var(--ink) 50%) calc(100% - 17px) 55%/7px 7px no-repeat,#fff}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:20px}fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}legend{float:left;width:100%}.ra{position:relative}.ra span{margin:0;font-weight:500;border:1.5px solid #7E6687;padding:0 18px;min-height:48px;display:flex;align-items:center;cursor:pointer;transition:background-color .16s ease}.ra input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}.ra input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}.ra input:focus-visible+span{outline:3px solid var(--purple);outline-offset:3px}
+form .btn{justify-self:start}.nt{color:var(--muted);max-width:34em}.sent{font-weight:600}
+@media (max-width:900px){.ct{grid-template-columns:minmax(0,1fr)}.bk,form{padding-inline:var(--pad)}}@media (max-width:520px){.r2{grid-template-columns:minmax(0,1fr)}}
 </style>

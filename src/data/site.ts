@@ -3,6 +3,8 @@ export const settings = (await getEntry('settings', 'settings'))!.data;
 export const home = (await getEntry('home', 'home'))!.data;
 export const about = (await getEntry('about', 'about'))!.data;
 export const how = (await getEntry('how', 'how'))!.data;
+export const buying = (await getEntry('publicSector', 'public-sector'))!.data;
+export const people = (await getCollection('people')).map((x) => x.data);
 const by = (a: any, b: any) => a.data.order - b.data.order;
 export const products = (await getCollection('products')).sort(by);
 export const engagements = (await getCollection('engagements')).sort(by);
@@ -18,4 +20,10 @@ export const shelves = [
 export const logo = { light: `/brand/logo-${settings.logo.onLight}.svg`, dark: `/brand/logo-${settings.logo.onDark}.svg`, icon: `/brand/mark-${settings.logo.tabIcon}.svg` };
 // A page's own picture if it has one, otherwise the modelled scene for its sector
 export const pic = (d: { image?: string; sector: string }) => (d.image ? { src: d.image, small: d.image, set: undefined } : { src: `/media/${d.sector}.webp`, small: `/media/${d.sector}-900.webp`, set: `/media/${d.sector}-900.webp 900w, /media/${d.sector}.webp 1800w` });
-export const nav = [['Products', '/store/'], ['How we work', '/how-we-work/'], ['Results', '/work/'], ['Thinking', '/thinking/'], ['About', '/about/']];
+export const nav = [['Results', '/work/'], ['Thinking', '/thinking/'], ['About', '/about/']];
+// [[Text in double brackets]] is a placeholder. It is highlighted on the page and listed by `npm run placeholders`.
+export const plain = (t: string) => t.replace(/\[\[|\]\]/g, '');
+export const isPlaceholder = (t: string) => t.includes('[[');
+// "38%" beside "38% less time to delivery" reads as "less time to delivery"
+export const after = (d: { figure: string; title: string }) => d.title.replace(new RegExp(`^(Over )?${d.figure} `), '');
+export const nameOf = (id: string) => products.find((p) => p.id === id)!.data.name;

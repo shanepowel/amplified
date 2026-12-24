@@ -1,6 +1,6 @@
 # Amplified website
 
-Astro site. 39 pages, no database. Built files can be hosted anywhere (Vercel is the simplest).
+Astro site. 43 pages, no database. Built files can be hosted anywhere (Vercel is the simplest).
 
     npm install
     npm run dev       # http://localhost:4321
@@ -35,7 +35,25 @@ There is an editing screen at `/admin` (Sveltia CMS). It saves to GitHub, so eve
 - Try it now: `npm run dev`, open `/admin/index.html` in Chrome, choose "Work with Local Repository".
 - For the live site: connect GitHub sign-in following the Sveltia CMS documentation. Not set up yet.
 
+## Placeholders
+
+Anything in `[[double brackets]]` is placeholder text. It is highlighted on the page so nobody mistakes it for the real thing.
+
+    npm run placeholders     # lists every one left, with file and line
+
+The build refuses to publish on amplified.co.uk while any are left. Previews and the demo address still build.
+
+Product screens are drawn in `src/components/Screen.astro` with made-up data, and say so on the page. To use a real screenshot, add `screenshot: /library/name.webp` to the product. If a screen in the opening changes, retake its picture with `scripts/wall.mjs`.
+
+### The platform name
+
+`platform.name` in `site/settings.yaml` is the only place the platform is named. No page mentions EmberNest, because it may be brought under the Amplified name.
+
 ## Before launch
+
+- Replace the placeholders. The G-Cloud 15 page needs lots, service IDs, prices, Cyber Essentials details and documents. Prices must match the listings exactly.
+- Add `bookingUrl` in `site/settings.yaml`.
+- The contact form writes an email for the visitor to send. Connect a form service if you want it to arrive by itself.
 
 - Confirm the 38%, 12% and Elsevier results can be published.
 - Duncan to check the product descriptions and which are available.

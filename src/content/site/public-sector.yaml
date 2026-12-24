@@ -1,0 +1,53 @@
+headline: Buying through G-Cloud
+intro: Everything an evaluator usually asks for, on one page. If something is missing, tell us and we will answer it here as well.
+facts:
+  - label: Supplier
+    value: AMPLIFIED LTD, company number 08589016
+  - label: Agreement
+    value: G-Cloud 15, RM1557.15
+  - label: Lots
+    value: "[[2b, Software as a Service]] and [[3, Cloud support services]]"
+  - label: Supplier size
+    value: "[[SME]]"
+  - label: Cyber Essentials
+    value: "[[Certificate number and expiry date]]"
+  - label: Data location
+    value: "[[United Kingdom]]"
+routes:
+  - title: Award without competition
+    text: You write down what you need, search the catalogue and compare the services that meet it. If one is clearly the best fit under the agreement’s rules, you can award to it directly.
+    help: Our listings carry a full description and a fixed price, so you can compare us without having to ask.
+  - title: Competitive selection
+    text: You invite suppliers to meet your conditions, then ask those who do to tender. It takes longer, and suits larger or less standard needs.
+    help: One person runs our response from first question to final answer. You will have their name from the start.
+gca: https://www.gca.gov.uk/agreements/RM1557.15
+questions:
+  - question: Where is our data held?
+    answer: "[[In the United Kingdom, with a named hosting provider.]] It can also run in your own cloud account."
+  - question: Is our data used to train AI models?
+    answer: "[[No. State the model providers used and the terms that apply.]]"
+  - question: Who checks what the AI does?
+    answer: A person on our side and a person on yours approve each change before it is made. Amplified Control keeps the record.
+  - question: Can you help with the Algorithmic Transparency Recording Standard?
+    answer: "[[Yes. Describe the draft record we supply for each product that needs one.]]"
+  - question: How do users sign in?
+    answer: "[[Single sign-on with Microsoft Entra ID or any SAML or OpenID Connect provider.]]"
+  - question: What support do we get?
+    answer: "[[Hours, response times and how incidents are reported.]]"
+  - question: Is it accessible?
+    answer: "[[Each product has an accessibility statement against WCAG 2.2 AA.]]"
+  - question: What happens when we leave?
+    answer: "[[You export your data in open formats. We help with the move for an agreed period, then delete our copies and confirm it in writing.]]"
+social:
+  title: Social value
+  text: G-Cloud suppliers commit to delivering social value. Ours should be specific enough to check.
+  items:
+    - "[[A measurable commitment on jobs or skills, with a number and a date.]]"
+    - "[[A measurable commitment on small suppliers in our own supply chain.]]"
+    - "[[A measurable commitment on carbon, linked to our reduction plan.]]"
+documents:
+  - "[[Service definition for each product (PDF)]]"
+  - "[[Pricing document (PDF)]]"
+  - "[[Rate card for support services]]"
+  - "[[Terms and conditions]]"
+  - "[[Data protection impact assessment template]]"

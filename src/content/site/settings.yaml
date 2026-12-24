@@ -6,7 +6,14 @@ offices:
     address: 7 Bell Yard, London WC2A 2JR
   - city: Porto
     address: Portugal
-platformUrl: https://embernest.ai
+# Paste your booking link here (Microsoft Bookings, Calendly, Cal.com). While it is empty the contact page shows a placeholder.
+bookingUrl: ""
+phone: "[[020 0000 0000]]"
+# The platform under the products. Change the name here and it changes everywhere.
+# Leave the link empty while EmberNest is being brought under the Amplified name.
+platform:
+  name: Amplified platform
+  url: ""
 # Swap the logo here. Choices: coral-purple, coral-white, coral, purple, ink, white, navy (files in public/brand)
 logo:
   onLight: coral-purple

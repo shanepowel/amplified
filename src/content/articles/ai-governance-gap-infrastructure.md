@@ -1,6 +1,6 @@
 ---
-title: "The AI Governance Gap in Infrastructure Delivery"
-order: 1
+title: "The AI governance gap in infrastructure delivery"
+order: 2
 standfirst: "Why project-driven organisations need a different AI governance framework entirely, and why most AI consultancies will not tell you that."
 minutes: 16
 sector: infrastructure

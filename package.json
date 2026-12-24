@@ -8,10 +8,11 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/placeholders.mjs --quiet --strict && astro build",
     "check": "astro check",
     "preview": "astro preview",
-    "preview:pack": "astro build && node scripts/pack-preview.mjs"
+    "preview:pack": "astro build && node scripts/pack-preview.mjs",
+    "placeholders": "node scripts/placeholders.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

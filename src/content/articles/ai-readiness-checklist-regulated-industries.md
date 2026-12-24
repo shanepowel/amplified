@@ -1,6 +1,6 @@
 ---
-title: "Before You Implement AI: A Readiness Checklist for Regulated Industries"
-order: 3
+title: "Before you implement AI: a readiness checklist for regulated industries"
+order: 4
 standfirst: "The questions your governance board will ask before approving an AI implementation, answered before you are in the room."
 minutes: 11
 sector: finance

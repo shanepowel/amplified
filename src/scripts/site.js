@@ -6,14 +6,29 @@ export function start() {
   const stop = new AbortController(), on = { signal: stop.signal }; clean.push(() => stop.abort());
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  // Header: hides on the way down, returns on the way up
-  const hd = $('[data-header]'), hero = $('[data-hero]'); let y0 = scrollY;
-  const bar = () => {
-    const y = scrollY; hd.toggleAttribute('data-solid', y > 90);
-    if (y < 90) hd.removeAttribute('data-hidden'); else if (Math.abs(y - y0) > 6 || !y0) hd.toggleAttribute('data-hidden', y > y0);
-    y0 = y;
-  };
+  // Header: stays put, and turns white once the page moves
+  const hd = $('[data-header]'), hero = $('[data-hero]');
+  const bar = () => hd.toggleAttribute('data-solid', scrollY > 24);
   addEventListener('scroll', bar, { ...on, passive: true }); bar();
+  // Header menus: click or keyboard opens them; a mouse resting on the word does too
+  const tabs = $$('[data-panel]', hd); let wait, open = null;
+  const show = (b) => {
+    if (b === open) return; hd.toggleAttribute('data-swap', !!(b && open)); open = b; hd.toggleAttribute('data-open', !!b);
+    tabs.forEach((t) => { const p = document.getElementById(t.dataset.panel), yes = t === b; t.setAttribute('aria-expanded', String(yes)); p.toggleAttribute('data-on', yes); p.inert = !yes; });
+  };
+  const soon = (f, ms) => { clearTimeout(wait); wait = setTimeout(f, ms); }; let pinned = false; // a menu opened by click or key stays until it is dismissed; one opened by hover closes when the mouse leaves
+  tabs.forEach((t) => {
+    t.addEventListener('click', () => { clearTimeout(wait); const shut = open === t && pinned; pinned = !shut; show(shut ? null : t); }, on);
+    t.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') soon(() => { pinned = false; show(t); }, open ? 60 : 130); }, on);
+  });
+  $$('.logo, .desk > ul > li > a', hd).forEach((a) => a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && open) soon(() => pinned || show(null), 160); }, on));
+  hd.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') soon(() => pinned || show(null), 220); }, on);
+  hd.addEventListener('pointerenter', () => { if (open) clearTimeout(wait); }, on);
+  $$('[data-pane]', hd).forEach((p) => p.addEventListener('pointerenter', () => clearTimeout(wait), on));
+  $('[data-scrim]', hd).addEventListener('pointerenter', () => soon(() => pinned || show(null), 160), on);
+  $('[data-scrim]', hd).addEventListener('click', () => show(null), on);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { const b = open; if (hd.contains(document.activeElement)) b.focus(); show(null); } }, on);
+  hd.addEventListener('focusout', (e) => { if (open && e.relatedTarget && !hd.contains(e.relatedTarget)) show(null); }, on);
   const menu = $('#menu');
   $('[data-menu]').addEventListener('click', (e) => { menu.showModal(); e.currentTarget.setAttribute('aria-expanded', 'true'); }, on);
   menu.addEventListener('close', () => $('[data-menu]').setAttribute('aria-expanded', 'false'), on);
@@ -26,19 +41,21 @@ export function start() {
     clean.push(() => end?.());
   }
 
-  // Questions
-  $$('[data-asks]').forEach((r) => {
-    const b = $$('[data-ask]', r), art = $$('[data-art]', r);
-    b.forEach((x, i) => x.addEventListener('click', () => { const was = x.getAttribute('aria-expanded') === 'true' && innerWidth < 900; b.forEach((z, j) => z.setAttribute('aria-expanded', String(j === i && !was))); art.forEach((a, j) => a.toggleAttribute('data-on', j === i)); }, on));
+  // Tabs: arrow keys move, as people expect
+  $$('[data-tabs]').forEach((r) => {
+    const t = $$('[role=tab]', r), go = (i, focus) => { t.forEach((x, j) => { const yes = i === j; x.setAttribute('aria-selected', String(yes)); x.tabIndex = yes ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !yes; }); if (focus) t[i].focus(); };
+    t.forEach((x, i) => { x.addEventListener('click', () => go(i), on); x.addEventListener('keydown', (e) => { const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; const n = k ? (i + k + t.length) % t.length : e.key === 'Home' ? 0 : e.key === 'End' ? t.length - 1 : -1; if (n >= 0) { e.preventDefault(); go(n, true); } }, on); });
   });
 
-  // Sectors: the scene follows the scroll
-  $$('[data-sectors]').forEach((r) => {
-    const n = $$('[data-scene]', r).length, set = (i) => { if (+r.dataset.at === i) return; r.dataset.at = i; $$('[data-scene]', r).forEach((e, j) => e.toggleAttribute('data-on', j === i)); $$('[data-go]', r).forEach((e, j) => e.setAttribute('aria-current', String(j === i))); $$('[data-line]', r).forEach((e, j) => e.toggleAttribute('data-on', j === i)); };
-    const span = () => r.offsetHeight - innerHeight, at = () => set(Math.min(n - 1, Math.max(0, Math.floor((-r.getBoundingClientRect().top / span()) * n * 0.999))));
-    addEventListener('scroll', at, { ...on, passive: true }); at();
-    $$('[data-go]', r).forEach((e, i) => e.addEventListener('click', () => scrollTo({ top: scrollY + r.getBoundingClientRect().top + ((i + 0.5) / n) * span(), behavior: still.matches ? 'auto' : 'smooth' }), on));
+  // Jobs: open a late hire and bill it
+  $$('[data-jobs]').forEach((r) => {
+    const rows = $$('[data-row]', r); let sum = 0;
+    rows.forEach((b) => b.addEventListener('click', () => { const was = b.getAttribute('aria-expanded') === 'true'; rows.forEach((x) => x.setAttribute('aria-expanded', String(x === b && !was))); }, on));
+    $$('[data-bill]', r).forEach((b) => b.addEventListener('click', () => { const li = b.closest('li'), i = rows.indexOf($('[data-row]', li)); sum += +b.dataset.bill; $('[data-sum]', r).textContent = '£' + sum.toLocaleString('en-GB'); li.classList.replace('late', 'done'); $('.ov', li).textContent = 'Invoice ready'; b.replaceWith(Object.assign(document.createElement('p'), { textContent: 'Invoice ready to send.', className: 'ok' })); const n = rows.find((x) => x.closest('.late')); rows[i].setAttribute('aria-expanded', 'false'); (n || rows[i]).focus({ preventScroll: true }); if (n) n.setAttribute('aria-expanded', 'true'); }, on));
   });
+
+  // Answers: choose a question
+  $$('[data-answers]').forEach((r) => { const q = $$('[data-q]', r), a = $$('[data-a]', r); q.forEach((b, i) => b.addEventListener('click', () => { q.forEach((x, j) => x.setAttribute('aria-pressed', String(i === j))); a.forEach((x, j) => (x.hidden = i !== j)); }, on)); });
 
   // The Control record
   $$('[data-record]').forEach((r) => {
@@ -52,10 +69,14 @@ export function start() {
   // Is this you?
   $$('[data-checks]').forEach((r) => { const out = $('output', r), say = JSON.parse(r.dataset.checks); r.addEventListener('change', () => (out.textContent = say[$$('input:checked', r).length]), on); });
 
-  // Contact: the chosen subject goes into the email
+  // Contact: the form writes the email, the person sends it
   $$('[data-contact]').forEach((r) => {
-    const a = $('[data-mail]', r), mail = a.dataset.mail;
-    r.addEventListener('change', () => { const s = $('input:checked', r)?.value; a.href = `mailto:${mail}${s ? `?subject=${encodeURIComponent(s)}` : ''}`; }, on);
+    const form = $('form', r), mail = r.dataset.contact, pick = new URLSearchParams(location.search).get('about'); if (pick) { const o = $$('option', form).find((x) => x.value === pick); if (o) o.selected = true; }
+    form.addEventListener('submit', (e) => {
+      e.preventDefault(); const d = new FormData(form), g = (k) => (d.get(k) || '').toString().trim();
+      const body = [g('message'), '', g('name'), g('organisation'), g('route') && `Buying route: ${g('route')}`].filter((x, i) => x || i === 1).join('\n');
+      location.href = `mailto:${mail}?subject=${encodeURIComponent(g('about') || 'Hello from the website')}&body=${encodeURIComponent(body)}`; $('[data-sent]', r).hidden = false;
+    }, on);
     $('[data-copy]', r).addEventListener('click', async (e) => { const b = e.currentTarget; try { await navigator.clipboard.writeText(mail); b.textContent = 'Copied'; } catch { b.textContent = mail; } setTimeout(() => (b.textContent = 'Copy the address'), 2200); }, on);
   });
 }

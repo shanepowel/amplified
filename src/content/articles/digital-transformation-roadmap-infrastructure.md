@@ -1,6 +1,6 @@
 ---
-title: "How to Build a Digital Transformation Roadmap for Infrastructure Organisations"
-order: 5
+title: "How to build a digital transformation roadmap for infrastructure organisations"
+order: 6
 standfirst: "A practical framework for sequencing digital transformation in capital programme environments, from baseline assessment through to scaled delivery."
 minutes: 12
 sector: energy

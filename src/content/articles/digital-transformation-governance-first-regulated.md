@@ -1,6 +1,6 @@
 ---
-title: "Digital Transformation in Regulated Industries: Why Governance Must Come First"
-order: 4
+title: "Digital transformation in regulated industries: why governance must come first"
+order: 5
 standfirst: "How regulated infrastructure and public sector organisations can achieve real digital transformation without sacrificing the accountability frameworks that define their operating context."
 minutes: 13
 sector: infrastructure

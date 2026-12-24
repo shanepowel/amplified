@@ -1,0 +1,19 @@
+---
+const qa = [
+  { q: 'Can I end a hire early and get money back?', a: 'Yes. If you give two working days’ notice, the unused days are credited to your account. Collection is still charged.', s: 'Hire agreement, section 6.3', x: 'Give us two working days’ notice and the unused days are credited to your account. The collection charge still applies.' },
+  { q: 'Do I need an inspection after high wind?', a: 'Yes. Anything that has been through high wind has to be inspected before anyone uses it again, and the result written down.', s: 'Safety handbook, page 14', x: 'After high winds, the scaffold must be inspected and the inspection recorded before work restarts.' },
+  { q: 'Who do I ring on Christmas Day?', a: 'That isn’t in anything I’ve been given, so I won’t guess. I’ve passed your question to the hire desk.', s: '', x: '' }];
+---
+<div class="an" data-answers>
+  <div class="q"><p class="s">Ask it something</p>{qa.map((x, i) => <button type="button" data-q aria-pressed={i === 0 ? 'true' : 'false'}>{x.q}</button>)}</div>
+  <div class="a" aria-live="polite">{qa.map((x, i) => <div data-a hidden={i > 0}><p class="me">{x.q}</p><p class="it lead">{x.a}</p>{x.s ? <div class="sr"><b>{x.s}</b><p>{x.x}</p></div> : <div class="sr none"><b>No source found</b><p>Sent to the hire desk, with the question and the customer’s name.</p></div>}</div>)}</div>
+</div>
+<style>
+.an{background:#fff;color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);min-height:500px}
+.q{background:var(--pale);padding:clamp(18px,2.4vw,38px) 0}.q .s{padding:0 clamp(18px,2.4vw,38px) 22px}.q button{display:block;width:100%;padding:18px clamp(18px,2.4vw,38px);border-top:1px solid #DACFDF;min-height:72px}.q button[aria-pressed=true]{background:#fff;box-shadow:inset 5px 0 var(--coral);font-weight:600}
+.a{padding:clamp(22px,3vw,48px);display:grid;align-items:center}.a>div{grid-area:1/1;display:grid;gap:18px}.a>div[hidden]{display:none}
+.me{justify-self:end;background:var(--purple);color:#fff;padding:12px 18px;max-width:24em}.it{color:var(--ink)!important;max-width:28em}.sr{border-left:5px solid var(--purple);background:var(--plaster);padding:16px 20px}.sr p{margin-top:4px;max-width:36em}.none{border-color:var(--coral)}
+.a>div:not([hidden]) :is(.it,.sr){animation:in .32s var(--out) both}.a>div:not([hidden]) .sr{animation-delay:.09s}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media (hover:hover){.q button:hover{text-decoration:underline;text-underline-offset:.2em}}
+@media (max-width:860px){.an{grid-template-columns:minmax(0,1fr)}.a{align-items:start;min-height:330px}}
+</style>
