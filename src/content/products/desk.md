@@ -4,7 +4,6 @@ order: 12
 shelf: "answer"
 line: "Send each request to the right team."
 available: true
-lot: "[[2b]]"
 headline: "Send each request to the right team"
 intro: "Many organisations run two or three helpdesks. Desk sits in front of them, works out what each request is about and sends it to the team and system that can deal with it."
 does:

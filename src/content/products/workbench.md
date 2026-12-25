@@ -4,7 +4,6 @@ order: 3
 shelf: "build"
 line: "Bring all of it into your developers’ editor."
 available: true
-lot: "[[2b]]"
 headline: "The whole suite, inside your editor"
 intro: "Workbench is an extension for VS Code that puts the map of your code, the work in progress and the rules it has to meet beside the file you are editing."
 does:

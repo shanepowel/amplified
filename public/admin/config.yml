@@ -19,7 +19,6 @@ collections:
       - { name: line, label: "One line for the store", widget: string }
       - { name: available, label: "Available now", widget: boolean }
       - { name: price, label: "Price (nothing shows while this is empty)", widget: string, required: false }
-      - { name: lot, label: "G-Cloud 15 lot", widget: string }
       - { name: screenshot, label: "Real screenshot (replaces the drawn screen)", widget: image, required: false }
       - { name: headline, label: "Page headline", widget: string }
       - { name: intro, label: "Introduction", widget: text }
@@ -159,7 +158,10 @@ collections:
         fields:
           - { name: headline, label: "Headline (“15” is added)", widget: string }
           - { name: intro, label: "Introduction", widget: text }
-          - { name: facts, label: "Facts", widget: list, fields: [{ name: label, label: "Label", widget: string }, { name: value, label: "Value", widget: string }] }
+          - { name: facts, label: "Facts", widget: list, fields: [{ name: label, label: "Label", widget: string }, { name: value, label: "Value", widget: string }, { name: href, label: "Link", widget: string, required: false }] }
+          - { name: tenders, label: "Email for tender questions", widget: string }
+          - { name: services, label: "What you can buy", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }
+          - { name: products, label: "Where our products fit", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }
           - { name: routes, label: "Ways to buy", widget: list, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }, { name: help, label: "What we do to help", widget: text }] }
           - { name: gca, label: "Link to official guidance", widget: string }
           - { name: questions, label: "Security, data and support", widget: list, fields: [{ name: question, label: "Question", widget: string }, { name: answer, label: "Answer", widget: text }] }

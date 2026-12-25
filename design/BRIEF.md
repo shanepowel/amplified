@@ -49,3 +49,5 @@
 - **A shortlist, because nobody buys alone:** visitors can compare products side by side, share a link, print it or send it to us. It is kept in their browser, not on our side.
 - **Sets only where products really connect:** Safety opens sites from Jobs, Answers hands over to Desk, Knowledge feeds Answers.
 - **Honest routing:** every product page says what we need to start, and when to choose a different product.
+
+**Consulting first for the public sector (25 December 2026).** The G-Cloud 15 award is Lot 3 only, so that page sells the three services and states plainly that products are not on the agreement. Browne's Scaffolding and Tubz Brands have agreed to be named.

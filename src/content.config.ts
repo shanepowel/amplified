@@ -13,7 +13,7 @@ export const sectorIds = ['infrastructure', 'energy', 'finance', 'public', 'tech
 
 export const collections = {
   products: defineCollection({ loader: md('products'), schema: z.object({
-    name: z.string(), order: z.number(), price: z.string().optional(), /* leave out until it is agreed; nothing shows while it is empty */ lot: z.string(), screenshot: picture, shelf: z.enum(['build', 'run', 'answer']), line: z.string().max(70),
+    name: z.string(), order: z.number(), price: z.string().optional(), /* leave out until it is agreed; nothing shows while it is empty */ screenshot: picture, shelf: z.enum(['build', 'run', 'answer']), line: z.string().max(70),
     available: z.boolean(), headline: z.string(), intro: z.string(), does: z.array(block).min(3).max(5),
     fits: z.array(z.string()).min(2), needs: z.string(), instead: z.object({ when: z.string(), product: reference('products') }), related: z.array(reference('products')).min(2).max(3), platformName: z.string() }) }),
   engagements: defineCollection({ loader: md('engagements'), schema: z.object({
@@ -33,7 +33,7 @@ export const collections = {
   legal: defineCollection({ loader: md('legal'), schema: z.object({ title: z.string(), updated: z.string() }) }),
   sectors: defineCollection({ loader: file('src/content/site/sectors.yaml'), schema: z.object({ id: z.enum(sectorIds), image: picture, name: z.string(), line: z.string(), product: reference('products'), article: reference('articles'), result: reference('cases').optional() }) }),
   people: defineCollection({ loader: file('src/content/site/people.yaml'), schema: z.object({ id: z.string(), name: z.string(), role: z.string(), line: z.string(), image: picture }) }),
-  publicSector: defineCollection({ loader: one('public-sector'), schema: z.object({ headline: z.string(), intro: z.string(), facts: z.array(z.object({ label: z.string(), value: z.string() })), routes: z.array(z.object({ title: z.string(), text: z.string(), help: z.string() })), gca: z.string().url(), questions: z.array(z.object({ question: z.string(), answer: z.string() })), social: z.object({ title: z.string(), text: z.string(), items: z.array(z.string()) }), documents: z.array(z.string()) }) }),
+  publicSector: defineCollection({ loader: one('public-sector'), schema: z.object({ headline: z.string(), intro: z.string(), facts: z.array(z.object({ label: z.string(), value: z.string(), href: z.string().url().optional() })), tenders: z.string().email(), services: block, products: block, routes: z.array(z.object({ title: z.string(), text: z.string(), help: z.string() })), gca: z.string().url(), questions: z.array(z.object({ question: z.string(), answer: z.string() })), social: z.object({ title: z.string(), text: z.string(), items: z.array(z.string()) }), documents: z.array(z.string()) }) }),
   settings: defineCollection({ loader: one('settings'), schema: z.object({ name: z.string(), description: z.string(), email: z.string().email(),
     offices: z.array(z.object({ city: z.string(), address: z.string() })), platform: z.object({ name: z.string(), url: z.union([z.string().url(), z.literal('')]) }), bookingUrl: z.union([z.string().url(), z.literal('')]), phone: z.string(),
     logo: z.object({ onLight: logo, onDark: logo, tabIcon: z.enum(['coral', 'coral-purple', 'white']) }) }) }),

@@ -4,7 +4,6 @@ order: 5
 shelf: "build"
 line: "Let AI use your existing systems, within rules you set."
 available: false
-lot: "[[2b]]"
 headline: "Your systems already work. Let AI use them safely."
 intro: "AI is only as useful as the systems it can reach, and few security teams will open a core system without control. Connect sits between the two. It decides what an AI agent may do, asks a person when it should, and records all of it."
 does:

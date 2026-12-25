@@ -1,18 +1,30 @@
-headline: Buying through G-Cloud
-intro: Everything an evaluator usually asks for, on one page. If something is missing, tell us and we will answer it here as well.
+headline: Consulting through G-Cloud
+intro: We are a named supplier on G-Cloud 15 for cloud support services. This page sets out what you can buy, and answers what an evaluator usually asks.
+# Checked against the award notice on 25 December 2026
 facts:
   - label: Supplier
     value: AMPLIFIED LTD, company number 08589016
+  - label: Supplier ID
+    value: PLWJ-2865-XRQZ
   - label: Agreement
     value: G-Cloud 15, RM1557.15
-  - label: Lots
-    value: "[[2b, Software as a Service]] and [[3, Cloud support services]]"
+  - label: Awarded lot
+    value: Lot 3, Cloud Support Services
+  - label: Award notice
+    value: 2026/S 000-070505, published 24 July 2026
+    href: https://www.find-tender.service.gov.uk/Notice/070505-2026#supplier_or_tenderer_237
   - label: Supplier size
-    value: "[[SME]]"
+    value: Small or medium-sized enterprise
   - label: Cyber Essentials
     value: "[[Certificate number and expiry date]]"
-  - label: Data location
-    value: United Kingdom, on Microsoft Azure
+# Tender questions go here. This is the address on the award notice.
+tenders: rfps@amplified.co.uk
+services:
+  title: What you can buy
+  text: Three pieces of consulting, each with an end date and documents your team keeps. Prices will be published with the listings.
+products:
+  title: Where our products fit
+  text: Our award covers consulting, not software, so our products are not on G-Cloud 15 yet. Nothing in the consulting depends on buying one. If you want a product afterwards, it is a separate decision, made by whichever route your organisation can use.
 routes:
   - title: Award without competition
     text: You write down what you need, search the catalogue and compare the services that meet it. If one is clearly the best fit under the agreement’s rules, you can award to it directly.
@@ -50,7 +62,7 @@ social:
     - "[[A measurable commitment on small suppliers in our own supply chain.]]"
     - "[[A measurable commitment on carbon, linked to our reduction plan.]]"
 documents:
-  - "[[Service definition for each product (PDF)]]"
+  - "[[Service definition for each service (PDF)]]"
   - "[[Pricing document (PDF)]]"
   - "[[Rate card for support services]]"
   - "[[Terms and conditions]]"

@@ -4,7 +4,6 @@ order: 11
 shelf: "answer"
 line: "Answer questions from your own documents."
 available: true
-lot: "[[2b]]"
 headline: "An AI assistant trained on your own material"
 intro: "Answers works from the documents you give it and speaks in the tone you set. You can put it on your website, in a customer portal or inside the business."
 does:

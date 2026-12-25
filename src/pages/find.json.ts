@@ -8,7 +8,7 @@ const rows = [
   ...products.map((p) => ({ t: `Amplified ${p.data.name}`, d: p.data.line, h: `/store/${p.id}/`, k: 'Product', i: p.id, w: [p.data.headline, p.data.intro, extra[p.id], ...p.data.does.flatMap((x) => [x.title, x.text]), ...p.data.fits].join(' ') })),
   ...engagements.map((e) => ({ t: e.data.name, d: e.data.question, h: `/how-we-work/${e.id}/`, k: 'Service', w: [e.data.line, e.data.problem, e.data.who, ...e.data.checks].join(' ') })),
   ...cases.map((c) => ({ t: c.data.client, d: full(c.data), h: `/work/${c.id}/`, k: 'Customer', w: [c.data.challenge, c.data.industry, sectors.find((s) => s.id === c.data.sector)!.name].join(' ') })),
-  { t: 'Buying through G-Cloud 15', d: 'Lots, service IDs, security answers and documents.', h: '/public-sector/', k: 'Buying', w: 'tender framework procurement rm1557.15 government council nhs security hosting data social value ' + buying.questions.map((q) => q.question).join(' ') },
+  { t: 'Consulting through G-Cloud 15', d: 'What public sector buyers can buy, with the facts an evaluator needs.', h: '/public-sector/', k: 'Buying', w: 'buying tender framework lot 3 cloud support supplier plwj-2865-xrqz procurement rm1557.15 government council nhs security hosting data social value ' + buying.questions.map((q) => q.question).join(' ') },
   { t: 'Brand kit', d: 'Logos, product marks, colours and type.', h: '/brand/', k: 'About', w: 'logo download press svg png colour font' },
   { t: 'About Amplified', d: 'The people, and what we hold ourselves to.', h: '/about/', k: 'About', w: 'team founder london porto company' },
   { t: 'Book a call', d: 'Thirty minutes, without slides.', h: '/contact/', k: 'Contact', w: 'contact email phone demo price cost talk' },

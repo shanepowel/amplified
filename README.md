@@ -68,14 +68,13 @@ The search box reads `/find.json`, made with the site. Words people use that the
 
 ## Before launch
 
-- Replace the placeholders. The G-Cloud 15 page needs lots, service IDs, Cyber Essentials details and documents. Prices are left out on purpose until they are agreed.
+- Replace the placeholders. The G-Cloud 15 page needs service IDs, Cyber Essentials details and documents. Prices are left out on purpose until they are agreed.
 - Add `bookingUrl` in `site/settings.yaml`.
 - The contact form writes an email for the visitor to send. Connect a form service if you want it to arrive by itself.
 
 - Confirm the 38%, 12% and Elsevier results can be published.
 - Duncan to check the product descriptions and which are available.
 - Simon and Duncan to agree the names and which products each piece of work leaves running (`leaves` in `engagements/*.md`).
-- Tell Browne’s Scaffolding and Tubz Brands that Tempra is now called Amplified Jobs, before their stories go on the real site.
 - Check that Standards can be sold by itself. It has no product page on EmberNest.
 - Trade mark check on "Amp Store".
 - Confirm the two article authors in `articles/*.md`. Names are stored but not shown.
@@ -92,3 +91,7 @@ The search box reads `/find.json`, made with the site. Words people use that the
 - Wording, the "which sounds like you?" answers and the sets are in `src/content/site/store.yaml`. Put text with a comma in quotes.
 - Shelf pictures are `public/media/s-<product>.webp` (800px) and `s-<product>-400.webp`. Each sits on the shelf's exact colour, so they join up without a seam.
 - The shortlist is `src/scripts/store.js`. It lives in the visitor's browser; a shared link carries the list in its address.
+
+## G-Cloud 15
+
+The award is Lot 3 (cloud support services) only: notice 2026/S 000-070505, supplier PLWJ-2865-XRQZ. Lot 3 does not cover software, so no page may say the products can be bought through G-Cloud. When a Lot 2 award comes, update `src/content/site/public-sector.yaml` and the "Public sector" line in `src/pages/store/[id].astro`.

@@ -4,7 +4,7 @@ const { close = 'short' } = Astro.props;
 ---
 <footer class="ft">
   {close === 'full' && <section class="close full" aria-labelledby="close-h">
-    <div class="in"><h2 id="close-h" class="xl">{home.close.title}</h2><p class="lead">{home.close.text}</p><p class="go"><a class="btn coral" href="/contact/">Book a call</a><a class="btn line" href="/public-sector/">Buy through G-Cloud 15</a></p></div>
+    <div class="in"><h2 id="close-h" class="xl">{home.close.title}</h2><p class="lead">{home.close.text}</p><p class="go"><a class="btn coral" href="/contact/">Book a call</a><a class="btn line" href="/public-sector/">Use us through G-Cloud 15</a></p></div>
     <img src="/media/close.webp" alt="" loading="lazy" width="1800" height="1125">
   </section>}
   {close === 'short' && <section class="close short" aria-labelledby="close-h"><h2 id="close-h" class="l">{home.close.title}</h2><div><p class="lead">{home.close.text}</p><p class="go"><a class="btn coral" href="/contact/">Book a call</a></p></div></section>}
@@ -22,7 +22,7 @@ const { close = 'short' } = Astro.props;
   <div class="end">
     <dl>
       <div><dt>© {new Date().getFullYear()}</dt><dd>AMPLIFIED LTD, company 08589016</dd></div>
-      <div><dt>Framework</dt><dd>G-Cloud 15, RM1557.15</dd></div>
+      <div><dt>Framework</dt><dd>G-Cloud 15, Lot 3</dd></div>
       <div><dt>Hosting</dt><dd>UK, Microsoft Azure</dd></div>
     </dl>
     <ul>{[["Privacy", "privacy"], ["Terms", "terms"], ["Modern slavery", "modern-slavery"], ["Accessibility", "accessibility"]].map(([n, h]) => <li><a href={`/${h}/`}>{n}</a></li>)}</ul>

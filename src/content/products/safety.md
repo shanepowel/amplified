@@ -4,7 +4,6 @@ order: 7
 shelf: "run"
 line: "See who is on site and what needs attention."
 available: true
-lot: "[[2b]]"
 headline: "See who is on site and what needs attention"
 intro: "Safety brings the people, equipment and checks on a live site into one view, so the person responsible can see a problem early enough to do something about it."
 does:
