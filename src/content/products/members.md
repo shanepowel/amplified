@@ -20,6 +20,10 @@ fits:
   - "Employers running staff benefits or catering"
   - "Clubs, venues and membership bodies"
   - "Organisations managing concessions"
+needs: "A list of members, what each can have and where they claim it."
+instead:
+  when: "you mainly want to answer members’ questions"
+  product: "answers"
 related:
   - "answers"
   - "desk"

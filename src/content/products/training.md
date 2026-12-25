@@ -20,6 +20,10 @@ fits:
   - "Learning and development teams"
   - "Customer-facing teams"
   - "Anyone who has to evidence training for compliance"
+needs: "One conversation your people find hard, and an idea of what good looks like."
+instead:
+  when: "people need to look the answer up, not practise it"
+  product: "knowledge"
 related:
   - "answers"
   - "knowledge"

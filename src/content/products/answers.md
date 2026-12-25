@@ -22,6 +22,10 @@ fits:
   - "Customer service teams"
   - "Membership and support organisations"
   - "Internal teams answering the same question every week"
+needs: "The documents people should get answers from, and someone who knows which are out of date."
+instead:
+  when: "the hard part is getting a request to the right person"
+  product: "desk"
 related:
   - "knowledge"
   - "desk"

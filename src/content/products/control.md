@@ -20,6 +20,10 @@ fits:
   - "Consultancies and agencies delivering software for clients"
   - "Engineering leaders whose teams already use AI to write code"
   - "Organisations that have to show an auditor what changed and why"
+needs: "Read access to one code repository, and someone who can sign for the work."
+instead:
+  when: "you want to check code against rules, without quotes or signatures"
+  product: "standards"
 related:
   - "standards"
   - "workbench"

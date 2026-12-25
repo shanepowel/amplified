@@ -3,6 +3,7 @@ export const settings = (await getEntry('settings', 'settings'))!.data;
 export const home = (await getEntry('home', 'home'))!.data;
 export const about = (await getEntry('about', 'about'))!.data;
 export const how = (await getEntry('how', 'how'))!.data;
+export const store = (await getEntry('store', 'store'))!.data;
 export const buying = (await getEntry('publicSector', 'public-sector'))!.data;
 export const people = (await getCollection('people')).map((x) => x.data);
 const by = (a: any, b: any) => a.data.order - b.data.order;

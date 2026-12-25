@@ -22,6 +22,10 @@ fits:
   - "Security and architecture leads"
   - "Organisations with older core systems"
   - "Teams putting AI agents to work for the first time"
+needs: "One system to begin with, and the person responsible for its security."
+instead:
+  when: "you want to check changes to code, not actions in live systems"
+  product: "control"
 related:
   - "control"
   - "standards"

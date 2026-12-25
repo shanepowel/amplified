@@ -70,6 +70,8 @@ export function start() {
     t.forEach((x, i) => { x.addEventListener('click', () => go(i), on); x.addEventListener('keydown', (e) => { const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; const n = k ? (i + k + t.length) % t.length : e.key === 'Home' ? 0 : e.key === 'End' ? t.length - 1 : -1; if (n >= 0) { e.preventDefault(); go(n, true); } }, on); });
   });
 
+  if ($('[data-store],[data-compare]')) import('./store.js').then((m) => stop.signal.aborted || m.startStore(on));
+
   // Jobs: open a late hire and bill it
   $$('[data-jobs]').forEach((r) => {
     const rows = $$('[data-row]', r); let sum = 0;
@@ -95,6 +97,8 @@ export function start() {
   // Contact: the form writes the email, the person sends it
   $$('[data-contact]').forEach((r) => {
     const form = $('form', r), mail = r.dataset.contact, pick = new URLSearchParams(location.search).get('about'); if (pick) { const o = $$('option', form).find((x) => x.value === pick); if (o) o.selected = true; }
+    const picked = (new URLSearchParams(location.search).get('products') || '').split(',').map((x) => $(`option[data-id="${CSS.escape(x)}"]`, form)?.value).filter(Boolean); // from the shortlist page
+    if (picked.length) $('textarea', form).value = `We’re interested in ${picked.length > 1 ? `${picked.slice(0, -1).join(', ')} and ${picked.at(-1)}` : picked[0]}.\n\n`;
     form.addEventListener('submit', (e) => {
       e.preventDefault(); const d = new FormData(form), g = (k) => (d.get(k) || '').toString().trim();
       const body = [g('message'), '', g('name'), g('organisation'), g('route') && `Buying route: ${g('route')}`].filter((x, i) => x || i === 1).join('\n');

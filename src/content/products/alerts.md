@@ -20,6 +20,10 @@ fits:
   - "Operations teams running many connected systems"
   - "Businesses that depend on overnight or third-party feeds"
   - "Support leads who want to know before the phone rings"
+needs: "A list of the connections you rely on, and who should hear when one stops."
+instead:
+  when: "you want to tell customers what is down"
+  product: "status"
 related:
   - "status"
   - "desk"

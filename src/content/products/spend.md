@@ -20,6 +20,10 @@ fits:
   - "Procurement and finance teams"
   - "Auditors and compliance officers"
   - "Public bodies that have to publish their reasons"
+needs: "One recent supplier decision, with its quotes and invoices."
+instead:
+  when: "the spending you have to explain is on software changes"
+  product: "control"
 related:
   - "control"
   - "connect"

@@ -7,6 +7,7 @@
   --t-giant:clamp(3.9rem,11.6vw,13rem);--t-xl:clamp(3.2rem,7.4vw,8rem);--t-l:clamp(2.6rem,5.4vw,5.8rem);--t-m:clamp(2rem,3.5vw,3.6rem);--t-s:clamp(1.45rem,2vw,2.1rem);--t-lead:clamp(1.15rem,1.45vw,1.45rem)
 }
 *,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;background:var(--white)}
 body{margin:0;font-family:'Kumbh Sans Variable','Kumbh Sans','Century Gothic',sans-serif;font-size:1.125rem;line-height:1.5;color:var(--ink);background:var(--white);overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}

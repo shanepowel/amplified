@@ -22,6 +22,10 @@ fits:
   - "Architecture and platform teams"
   - "Engineering groups bringing several codebases under one roof"
   - "Anyone inheriting a system from a supplier"
+needs: "The standards you have now, in whatever shape, and a repository to check."
+instead:
+  when: "you have to show who approved a change, not only whether it met the rules"
+  product: "control"
 related:
   - "control"
   - "workbench"

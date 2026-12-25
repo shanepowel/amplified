@@ -20,6 +20,10 @@ fits:
   - "Scaffolding, access and plant hire"
   - "Construction and specialist contractors"
   - "Any firm whose crews work away from the office"
+needs: "Your price book, your current jobs and your customer list."
+instead:
+  when: "you mainly need to know who is on site and what has been checked"
+  product: "safety"
 related:
   - "safety"
   - "survey"

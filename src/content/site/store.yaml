@@ -1,0 +1,80 @@
+text: Fifteen products, each built for one job. People who have done it before set yours up and train your team.
+ask: Which of these sounds like you?
+# What a visitor might say, and what we would point them to. The first product is the one to start with.
+needs:
+  - id: jobs-money
+    says: We’re losing money on jobs
+    answer: Start with Jobs. It shows hire that has run over and changes nobody billed. Spend checks what your own suppliers charge you.
+    products: [jobs, spend]
+  - id: ai-code
+    says: AI is writing our code
+    answer: Start with Standards, which checks each change against your own rules. Control records who approved it, and Workbench puts both in the developer’s editor.
+    products: [standards, control, workbench]
+  - id: same-questions
+    says: We answer the same questions all day
+    answer: Start with Answers, which replies from your own documents. Knowledge keeps those documents right, and Desk passes on whatever still needs a person.
+    products: [answers, knowledge, desk]
+  - id: on-site
+    says: Our people work on site
+    answer: Start with Safety to see who is there and what is overdue. Survey handles inspections where there is no signal, and Jobs follows the work through to the invoice.
+    products: [safety, survey, jobs]
+  - id: auditor
+    says: An auditor wants to know why
+    answer: Control keeps the reasons and signatures behind each software change. Spend does the same for each supplier you choose.
+    products: [control, spend]
+  - id: last-to-know
+    says: We’re the last to hear when it breaks
+    answer: Start with Alerts, which notices when something that should have happened has not. Status will then tell your customers, once it is ready.
+    products: [alerts, status]
+  - id: benefits
+    says: We run benefits or memberships
+    answer: That is Members. One scan shows what this person can have today, and records it.
+    products: [members]
+  - id: agents
+    says: We want AI to use our systems
+    answer: That is Connect, which is still on its way. Tell us what you want AI to reach and we’ll talk through what you can do now.
+    products: [connect]
+  - id: practice
+    says: We have to prove people are ready
+    answer: That is Training, which is still on its way. Tell us which conversations matter most and we’ll show you how it is taking shape.
+    products: [training]
+inside:
+  title: Look inside
+  text: Every product, with example data. You can try three of them yourself.
+together:
+  title: Some of them feed each other
+  text: Start with one. If you add the next, it picks up what the first already knows.
+sets:
+  - name: Answering people
+    text: For service desks, membership teams and anyone running a shared inbox.
+    steps:
+      - { product: knowledge, does: "holds the pages, written once" }
+      - { product: answers, does: "replies from them, and says when it can’t" }
+      - { product: desk, does: "sends the rest to the right team" }
+  - name: Work on site
+    text: For contractors, hire firms and specialist trades.
+    steps:
+      - { product: jobs, does: "wins the work and schedules it" }
+      - { product: safety, does: "opens a site from the job" }
+      - { product: answers, does: "answers questions about the job" }
+  - name: Building with AI
+    text: For engineering teams, and the people who answer for them.
+    steps:
+      - { product: standards, does: "sets the rules a change must meet" }
+      - { product: workbench, does: "shows them beside the code" }
+      - { product: control, does: "records who approved the result" }
+included:
+  title: Included with every product
+  items:
+    - title: People to set it up
+      text: They fit it to how you work, using your own data and your own words.
+    - title: Training
+      text: Your team learns to run it, so you don’t need us to.
+    - title: A choice of hosting
+      text: In the UK on Microsoft Azure, in your own cloud or on your own machines.
+    - title: Your data, kept yours
+      text: Encrypted, held apart from other customers’ and ready to export.
+    - title: Control over access
+      text: Set for each person, with an audit trail from the first day.
+    - title: One sign-in
+      text: All fifteen share a platform, so a second product doesn’t mean starting again.

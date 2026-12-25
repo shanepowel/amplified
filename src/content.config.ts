@@ -15,7 +15,7 @@ export const collections = {
   products: defineCollection({ loader: md('products'), schema: z.object({
     name: z.string(), order: z.number(), price: z.string().optional(), /* leave out until it is agreed; nothing shows while it is empty */ lot: z.string(), screenshot: picture, shelf: z.enum(['build', 'run', 'answer']), line: z.string().max(70),
     available: z.boolean(), headline: z.string(), intro: z.string(), does: z.array(block).min(3).max(5),
-    fits: z.array(z.string()).min(2), related: z.array(reference('products')).min(2).max(3), platformName: z.string() }) }),
+    fits: z.array(z.string()).min(2), needs: z.string(), instead: z.object({ when: z.string(), product: reference('products') }), related: z.array(reference('products')).min(2).max(3), platformName: z.string() }) }),
   engagements: defineCollection({ loader: md('engagements'), schema: z.object({
     name: z.string(), order: z.number(), question: z.string(), price: z.string().optional(), lot: z.string(), weeks: z.number(), length: z.string(), after: z.string(), line: z.string(),
     headline: z.string(), who: z.string(), checks: z.array(z.string()).length(3), problem: z.string(),
@@ -42,6 +42,9 @@ export const collections = {
     shift: z.object({ title: z.string(), paragraphs: z.array(z.string()) }),
     products: z.object({ title: z.string(), text: z.string(), items: z.array(z.object({ id: z.enum(['control', 'jobs', 'answers']), question: z.string(), text: z.string() })).length(3) }),
     store: block, gcloud: block, engagements: block, people: block, close: block, sectors: z.object({ title: z.string() }), work: z.object({ title: z.string() }), thinking: z.object({ title: z.string() }) }) }),
+  store: defineCollection({ loader: one('store'), schema: z.object({ text: z.string(), ask: z.string(),
+    needs: z.array(z.object({ id: z.string(), says: z.string().max(46), answer: z.string(), products: z.array(reference('products')).min(1) })), inside: block, together: block,
+    sets: z.array(z.object({ name: z.string(), text: z.string(), steps: z.array(z.object({ product: reference('products'), does: z.string() })).length(3) })), included: z.object({ title: z.string(), items: z.array(block) }) }) }),
   how: defineCollection({ loader: one('how'), schema: z.object({ headline: z.string(), intro: z.string(), steps: z.array(z.object({ title: z.string(), text: z.string(), ai: z.string() })).length(3), honest: block }) }),
   about: defineCollection({ loader: one('about'), schema: z.object({ headline: z.string(), intro: z.string(), origin: z.string(), name: z.string(), values: z.array(block) }) }),
 };

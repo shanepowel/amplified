@@ -20,6 +20,10 @@ fits:
   - "Developers using AI assistants every day"
   - "Teams picking up unfamiliar or older code"
   - "Leads who want standards applied without policing them"
+needs: "VS Code and a codebase. It doesn’t have to be tidy."
+instead:
+  when: "you lead the team and want the record more than the tools"
+  product: "control"
 related:
   - "control"
   - "standards"

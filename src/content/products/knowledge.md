@@ -20,6 +20,10 @@ fits:
   - "Teams with too many shared drives"
   - "Support and documentation leads"
   - "Anyone preparing content for AI"
+needs: "The pages people look for most, wherever they are kept."
+instead:
+  when: "you have the content and want it to answer people directly"
+  product: "answers"
 related:
   - "answers"
   - "desk"

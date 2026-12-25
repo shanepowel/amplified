@@ -1,0 +1,12 @@
+---
+// Sits at the bottom of the store once something is on the shortlist
+import Mark from './Mark.astro'; import { products } from '../data/site';
+---
+<div class="bar" data-bar hidden role="region" aria-label="Your shortlist"><div class="ms" aria-hidden="true">{products.map((p) => <span data-in={p.id} hidden><Mark id={p.id} tone="dark" size={34} /></span>)}</div><p><b data-n>0</b> <span data-nw>products</span> on your shortlist</p><button type="button" class="txt" data-clear>Clear</button><a class="btn coral" href="/store/shortlist/">Compare<span>&nbsp;and share</span></a></div>
+<p class="vh" role="status" data-said></p>
+<style>
+.bar{position:fixed;inset:auto 0 0;z-index:40;background:var(--ink);color:#fff;display:flex;align-items:center;gap:14px 24px;padding:10px var(--pad);animation:up .28s var(--out);view-transition-name:shortbar}@keyframes up{from{transform:translateY(100%)}}
+.ms{display:flex;gap:10px;overflow:hidden}.ms span{flex:none}p b{font-weight:600}.txt{margin-left:auto;padding:0 8px;text-decoration:underline;text-underline-offset:.22em}.btn{min-height:52px;padding:0 24px}
+:global(body:has([data-bar]:not([hidden]))){padding-bottom:74px;scroll-padding-bottom:90px}
+@media (max-width:760px){.ms{display:none}.btn span{display:none}.bar{gap:6px;padding-block:8px}p:not(.vh){line-height:1.2;font-size:1rem;max-width:9em}.btn{padding:0 20px;font-size:1rem}}@media print{.bar{display:none}}
+</style>

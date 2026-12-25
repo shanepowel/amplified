@@ -20,6 +20,10 @@ fits:
   - "Principal contractors and site managers"
   - "Scaffolding and specialist trades"
   - "Health and safety leads across several sites"
+needs: "Your live sites, the people on them and their certificates."
+instead:
+  when: "you need to quote, hire and invoice as well"
+  product: "jobs"
 related:
   - "jobs"
   - "survey"

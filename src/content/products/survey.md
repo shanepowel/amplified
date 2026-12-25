@@ -20,6 +20,10 @@ fits:
   - "Inspection and maintenance teams"
   - "Auditors and assessors who travel"
   - "Asset owners with sites in awkward places"
+needs: "One form your team fills in on paper or in a spreadsheet."
+instead:
+  when: "you need to see a whole live site, not one inspection at a time"
+  product: "safety"
 related:
   - "safety"
   - "jobs"

@@ -41,3 +41,11 @@
 - **Header:** pointing at a product shows its screen. Search answers problems as well as names ("helpdesk" finds Desk).
 - **Footer:** works as a supplier record: company number, framework, hosting and offices, for people filling in evaluation forms. One compact block with the logo at header size. The oversized logo and email were removed because they pushed the footer to two screens.
 - **No prices** until they are agreed.
+
+## Version 4, December 2026: the store
+
+- **The store is a place:** three shelves in one unbroken wall, with every product standing on it and people beside them. The wall is the index, so nothing is a card.
+- **Start from what people say:** nine plain statements, each with a straight answer that names one product to start with. Picking one closes the shelves that don't apply. Each has its own link, such as `/store/?for=on-site`.
+- **A shortlist, because nobody buys alone:** visitors can compare products side by side, share a link, print it or send it to us. It is kept in their browser, not on our side.
+- **Sets only where products really connect:** Safety opens sites from Jobs, Answers hands over to Desk, Knowledge feeds Answers.
+- **Honest routing:** every product page says what we need to start, and when to choose a different product.

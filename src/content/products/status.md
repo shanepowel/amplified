@@ -20,6 +20,10 @@ fits:
   - "Software and platform businesses"
   - "Public services people rely on"
   - "Managed service providers with many clients"
+needs: "Access to your monitoring, and a list of services your customers would recognise."
+instead:
+  when: "you want to hear about a failure before your customers do"
+  product: "alerts"
 related:
   - "alerts"
   - "desk"

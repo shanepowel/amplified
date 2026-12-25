@@ -20,6 +20,10 @@ fits:
   - "Service desks spread across several tools"
   - "Organisations that have merged support teams"
   - "Anyone running a shared inbox"
+needs: "Access to the helpdesks you use now, and a sample of recent requests."
+instead:
+  when: "most of your requests are the same few questions"
+  product: "answers"
 related:
   - "answers"
   - "knowledge"
