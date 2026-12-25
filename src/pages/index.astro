@@ -31,7 +31,7 @@ const [lead, ...rest] = cases.filter((c) => !c.data.product); const users = case
 <section class="sec on-plaster" aria-labelledby="as-h"><div class="head ah"><h2 id="as-h" class="l">{home.assistant.title}</h2><div><p class="lead">{home.assistant.text}</p><a class="txt" href="/how-we-build/#mcp">How it works, and what MCP is</a></div></div><Ask /></section>
 
 <section class="sec on-white st" aria-labelledby="st-h">
-  <div class="sh"><h2 id="st-h" class="xl">{home.store.title}</h2><div><p class="lead">{home.store.text}</p><a class="txt" href="/store/">Compare all fifteen</a></div></div>
+  <div class="sh"><h2 id="st-h" class="xl">{home.store.title}</h2><div><p class="lead">{home.store.text}</p><a class="txt" href="/store/">Compare all sixteen</a></div></div>
   <div class="ix">{shelves.map((s) => <div><h3 class="s">{s.name}</h3><ul>{products.filter((p) => p.data.shelf === s.id).map((p) => <li><a href={`/store/${p.id}/`}><img src={`/media/g-${p.id}-450.webp`} alt="" width="96" height="96" loading="lazy" style={`view-transition-name:p-${p.id}`}><span><b>{p.data.name}</b>{!p.data.available && <em> (coming soon)</em>}<span>{p.data.line}</span></span></a></li>)}</ul></div>)}</div>
 </section>
 

@@ -13,8 +13,6 @@ does:
     text: "One set of rules travels with you across repositories and teams."
   - title: "Drift, caught early"
     text: "See where a codebase is moving away from its own architecture while it is still cheap to correct."
-  - title: "One look, kept consistent"
-    text: "Compare the components your teams use for the same job, choose one, and keep to it."
   - title: "Room for your own"
     text: "Add the rules only your organisation has."
 fits:
@@ -28,7 +26,7 @@ instead:
 ask: "Does this change break any of our rules?"
 related:
   - "control"
+  - "style"
   - "workbench"
-  - "connect"
-platformName: "EmberGuidance / EmberDNA, with Prism"
+platformName: "EmberGuidance / EmberDNA"
 ---

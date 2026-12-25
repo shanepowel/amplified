@@ -1,10 +1,10 @@
 ---
-// The Amp Store wall: three shelves, five products on each, one continuous picture per shelf.
+// The Amp Store wall: three shelves, one continuous picture per shelf.
 import Plus from './ui/Plus.astro'; import { products, shelves } from '../data/site';
 ---
 <div class="wall" data-wall>{shelves.map((s) => <section class:list={['shelf', s.id]} id={s.id} aria-labelledby={`h-${s.id}`} data-shelf style={`--bg:${s.bg}`}>
   <div class="edge"><h2 class="m" id={`h-${s.id}`}>{s.name}</h2><p>{s.line}</p></div>
-  <ul>{products.filter((p) => p.data.shelf === s.id).map((p) => <li data-item={p.id}>
+  <ul style={`--n:${products.filter((p) => p.data.shelf === s.id).length}`}>{products.filter((p) => p.data.shelf === s.id).map((p) => <li data-item={p.id}>
     <a href={`/store/${p.id}/`}><img src={`/media/s-${p.id}-400.webp`} srcset={`/media/s-${p.id}-400.webp 400w, /media/s-${p.id}.webp 800w`} sizes="(max-width:699px) 50vw, (max-width:1099px) 33vw, 17vw" alt="" width="400" height="400" loading={s.id === 'build' ? 'eager' : 'lazy'} style={`view-transition-name:p-${p.id}`}><span class="tx"><b>{p.data.name}</b>{!p.data.available && <>{' '}<em>(coming soon)</em></>}<span class="ln">{p.data.line}</span></span></a>
     <Plus id={p.id} name={p.data.name} /></li>)}</ul>
 </section>)}</div>
@@ -12,7 +12,7 @@ import Plus from './ui/Plus.astro'; import { products, shelves } from '../data/s
 .wall{display:flex;flex-direction:column}
 .shelf{background:var(--bg);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,5fr);scroll-margin-top:84px;overflow:clip}.build{color:#fff}
 .edge{padding:clamp(20px,2.2vw,36px) 12px clamp(22px,2vw,32px) var(--pad);display:flex;flex-direction:column;justify-content:flex-end;gap:10px}.edge h2{font-size:clamp(1.7rem,2.35vw,2.9rem)}.edge p{line-height:1.35;max-width:13em}
-ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}li{position:relative;min-width:0}
+ul{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}li{position:relative;min-width:0}
 a{display:block;height:100%;text-decoration:none;outline-offset:-6px}img{width:100%;aspect-ratio:1;transition:transform .35s var(--out)}
 .tx{display:block;position:relative;padding:0 14px clamp(22px,2vw,32px) clamp(14px,1.4vw,24px);margin-top:-4px}b{font-weight:400;font-size:clamp(1.35rem,1.75vw,2rem);line-height:1.1;letter-spacing:-.04em}em{font-style:normal;font-size:1rem;display:inline-block;white-space:nowrap;margin-right:.2em}.ln{display:block;margin-top:7px;font-size:1.0625rem;line-height:1.35;max-width:14em}
 li :global(.plus){position:absolute;top:clamp(8px,.9vw,16px);right:clamp(8px,.9vw,16px)}
@@ -20,6 +20,6 @@ li :global(.plus){position:absolute;top:clamp(8px,.9vw,16px);right:clamp(8px,.9v
 .shelf[data-shut]{order:1;grid-template-columns:minmax(0,1fr)}.shelf[data-shut] ul,.shelf[data-shut] p{display:none}.shelf[data-shut] .edge{padding-block:14px}.shelf[data-shut] h2{font-size:1.25rem;letter-spacing:-.02em}
 li[data-off] img{opacity:.16}li[data-off] :global(.plus){opacity:0}li[data-off]:is(:hover,:focus-within) :global(.plus){opacity:1}li[data-off] img{transition:opacity .25s ease}
 @media (hover:hover) and (pointer:fine){li:hover img{transform:translateY(-2.5%) scale(1.03)}a:hover b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.16em}li[data-off]:hover img{opacity:.7}}
-@media (max-width:1099px){.shelf{grid-template-columns:repeat(3,minmax(0,1fr))}ul{display:contents}.edge{padding-left:var(--pad)}.edge h2{font-size:clamp(1.7rem,3.8vw,2.4rem)}b{font-size:1.5rem}}
+@media (max-width:1099px){.shelf{grid-template-columns:repeat(3,minmax(0,1fr))}ul{display:contents}.edge{padding-left:var(--pad)}.build .edge{grid-column:1/-1;padding-bottom:0}.edge h2{font-size:clamp(1.7rem,3.8vw,2.4rem)}b{font-size:1.5rem}}
 @media (max-width:699px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.edge{padding-right:8px}.edge h2{font-size:1.75rem}.tx{padding:0 10px 24px 16px}.ln{font-size:1rem}li[data-off]{display:none}.shelf:has([data-off]) .edge{grid-column:1/-1;padding-bottom:4px}.shelf:has([data-off]) .edge p{display:none}}
 </style>

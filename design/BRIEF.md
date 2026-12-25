@@ -61,3 +61,4 @@
 - **Two kinds of movement, never mixed:** real infrastructure tinted in our colours, and our own model world with one thing moving. Always a pause button.
 - **One set of parts:** shared components have their own page, and the look is published as files so the products can wear it. Forms follow GOV.UK patterns.
 - **Homepage order:** products still lead. The three services moved up to fourth, straight after the results and what we believe.
+- **Sixteen products.** Style joins the Build shelf. Its mark is one shape used twice, because that is its job. Shelves no longer have to hold the same number of products.

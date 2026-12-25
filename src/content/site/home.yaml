@@ -3,7 +3,7 @@ hero:
     text: We build AI products for regulated organisations, and set them up with your team. Public sector buyers can bring us in through G-Cloud 15.
     link: See the products
     href: /store/
-  - title: One platform, fifteen products.
+  - title: One platform, sixteen products.
     text: Each does a single job, and does it properly. We fit it around the way you already work.
     link: How we work
     href: /how-we-work/
@@ -21,7 +21,7 @@ shift:
     - So that’s what we send people to do. We start with the relationship, because it’s what makes the rest go quickly.
 products:
   title: Have a go
-  text: Three of the fifteen, with example data. You can’t break them.
+  text: Three of the sixteen, with example data. You can’t break them.
   items:
     - id: control
       question: Who approved this change?
@@ -34,7 +34,7 @@ products:
       text: An assistant that works from your own documents, shows where each answer came from and says when it does not know.
 store:
   title: The Amp Store
-  text: Fifteen products on one platform, so your data, sign-in and billing stay in one place.
+  text: Sixteen products on one platform, so your data, sign-in and billing stay in one place.
 assistant:
   title: Works with the AI you already use
   text: You may not need another screen. Ask the assistant you already have, and it uses our products on your behalf, with your permission and nobody else’s.

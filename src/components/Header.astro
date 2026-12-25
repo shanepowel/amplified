@@ -12,7 +12,7 @@ const first = products.find((p) => here === `/store/${p.id}/`) ?? products[0];
           <div class="panel" id="p-products" data-pane inert>
             {shelves.map((s) => <div class="col"><p class="h">{s.name}</p><ul>{products.filter((p) => p.data.shelf === s.id).map((p) => <li><a href={`/store/${p.id}/`} data-peek={p.id} data-line={p.data.line} aria-current={here === `/store/${p.id}/` ? 'page' : undefined}><img src={`/media/g-${p.id}-450.webp`} alt="" width="48" height="48" loading="lazy"><span><b>{p.data.name}</b>{!p.data.available && <em> (soon)</em>}<span class="ln">{p.data.line}</span></span></a></li>)}</ul></div>)}
             <div class="peek" aria-hidden="true"><img data-peek-img data-src={`/media/scr-${first.id}.webp`} alt="" width="760" height="490"><p class="s" data-peek-name>{first.data.name}</p><p data-peek-line>{first.data.line}</p></div>
-            <div class="foot"><a class="txt" href="/store/">See all fifteen products</a><button type="button" class="txt" data-find>Not sure which one? Search by problem</button></div>
+            <div class="foot"><a class="txt" href="/store/">See all sixteen products</a><button type="button" class="txt" data-find>Not sure which one? Search by problem</button></div>
           </div></li>
         <li><button type="button" data-panel="p-services" aria-expanded="false" aria-controls="p-services" class:list={{ on: at('/how-we-') }}>Services</button>
           <div class="panel sv" id="p-services" data-pane inert>

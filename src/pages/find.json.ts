@@ -1,7 +1,7 @@
 // What the search box looks through. Built once, with the site.
 import { products, engagements, cases, articles, sectors, buying, full } from '../data/site';
 const extra: Record<string, string> = { // words people use that the pages do not
-  control: 'audit approval sign off governance who approved ai changes evidence tender', standards: 'code quality rules compliance architecture drift design system', workbench: 'vs code ide editor developer legacy bug', alerts: 'monitoring outage silent failure integration down feed',
+  control: 'audit approval sign off governance who approved ai changes evidence tender', standards: 'code quality rules compliance architecture drift', style: 'design system brand consistent look colours components ui rebrand reskin theme figma', workbench: 'vs code ide editor developer legacy bug', alerts: 'monitoring outage silent failure integration down feed',
   connect: 'mcp agents legacy systems api security integrate permissions', jobs: 'crm invoice quote hire margin scaffolding construction trades sales pipeline cis', safety: 'health safety site construction hazards rams check in', survey: 'inspection forms offline mobile audit', members: 'loyalty membership benefits qr voucher canteen',
   spend: 'procurement supplier due diligence credit check invoice fraud audit', answers: 'chatbot assistant customer service faq bot policy', desk: 'helpdesk tickets support routing jira servicenow zendesk', knowledge: 'wiki documents intranet search confluence sharepoint', training: 'learning onboarding coaching roleplay compliance', status: 'uptime status page incidents' };
 const rows = [

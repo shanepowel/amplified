@@ -1,6 +1,6 @@
 # Amplified website
 
-Astro site. 52 pages, no database. Built files can be hosted anywhere (Vercel is the simplest).
+Astro site. 53 pages, no database. Built files can be hosted anywhere (Vercel is the simplest).
 
     npm install
     npm run dev       # http://localhost:4321
