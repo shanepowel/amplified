@@ -6,7 +6,7 @@ const chats = [
   { q: 'Which hires have run over, and what can we bill?', used: [['jobs', 'Listed hire past its return date'], ['jobs', 'Checked what has already been invoiced']], a: 'Three have run over: Mill Lane by 18 days, Dock Road by 9 and St Ann’s School by 4. None of the extra time has been billed. It comes to £3,390.', do: 'Draft the three invoices', done: 'Three drafts are waiting in Jobs. Nothing has gone to a customer.' },
   { q: 'Who approved change F-211, and did it work?', used: [['control', 'Opened the record for F-211'], ['control', 'Read the result of its test']], a: 'The client and your delivery lead both signed it. The test was that every total matches the ledger, and it passed. J. Okoro reviewed what the AI wrote.', do: 'Save the record for our auditor', done: 'Saved, with both signatures and the test result.' }];
 ---
-<div class="ask" data-ask>
+<div class="ask" data-chat>
   <div class="q" role="group" aria-label="Choose a question">{chats.map((c, i) => <button type="button" data-ask-q aria-pressed={i === 0 ? 'true' : 'false'}>{c.q}</button>)}</div>
   <div class="win"><div class="tb"><b>Your assistant</b><span>Example data</span></div><div class="log" aria-live="polite">{chats.map((c, i) => <div data-ask-a hidden={i > 0}><p class="me">{c.q}</p>
     <ul class="us">{c.used.map(([p, t]) => <li data-bit><Mark id={p} size={26} /><span><b>{nameOf(p)}</b> {t}</span></li>)}</ul>

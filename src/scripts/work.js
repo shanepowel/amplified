@@ -10,7 +10,7 @@ export function films(on, clean) {
   all.forEach((f) => { io.observe(f); $('[data-film-toggle]', f).addEventListener('click', () => { off = !off; try { localStorage.setItem(KEY, off ? '1' : '0'); } catch { /* fine */ } apply(); }, on); }); clean.push(() => io.disconnect());
 }
 export function ask(on, clean) {
-  $$('[data-ask]').forEach((r) => {
+  $$('[data-chat]').forEach((r) => {
     const q = $$('[data-ask-q]', r), a = $$('[data-ask-a]', r); let t = []; const halt = () => { t.forEach(clearTimeout); t = []; }; clean.push(halt);
     const go = (i) => { halt(); q.forEach((x, j) => x.setAttribute('aria-pressed', String(i === j))); a.forEach((x, j) => (x.hidden = i !== j)); $('[data-ask-do]', a[i]).hidden = false; $('[data-ask-done]', a[i]).hidden = true; const bits = $$('[data-bit]', a[i]); if (still.matches) return bits.forEach((b) => b.removeAttribute('data-wait')); bits.forEach((b, k) => { b.setAttribute('data-wait', ''); t.push(setTimeout(() => b.removeAttribute('data-wait'), 350 + k * 520)); }); };
     q.forEach((b, i) => b.addEventListener('click', () => go(i), on));
