@@ -1,0 +1,11 @@
+---
+// A form field the GOV.UK way: label above, hint under the label, error beside the thing that is wrong
+const { name, label, hint = '', kind = 'text', required = false, error = `Enter ${label.toLowerCase()}`, ...rest } = Astro.props; const d = [hint && `${name}-h`, `${name}-e`].filter(Boolean).join(' ');
+---
+<div class="field" data-field><label for={name}>{label}</label>{hint && <p class="hint" id={`${name}-h`}>{hint}</p>}<p class="err" id={`${name}-e`} hidden><span class="vh">Error: </span>{error}</p>
+{kind === 'textarea' ? <textarea id={name} name={name} aria-describedby={d} data-need={required ? error : undefined} rows="5" {...rest}></textarea> : kind === 'select' ? <select id={name} name={name} aria-describedby={d} {...rest}><slot /></select> : <input id={name} name={name} type={kind} aria-describedby={d} data-need={required ? error : undefined} {...rest}>}</div>
+<style>
+label{display:block;font-weight:600;margin-bottom:8px}.hint{color:var(--muted);margin:-4px 0 8px}.err{color:#A9213A;font-weight:600;margin-bottom:8px}
+input,select,textarea{width:100%;font:inherit;color:inherit;background:var(--white);border:1.5px solid #7E6687;border-radius:0;padding:13px 15px;min-height:54px}textarea{resize:vertical}:is(input,select,textarea):focus-visible{outline:3px solid var(--purple);outline-offset:0;border-color:var(--purple)}select{appearance:none;background:linear-gradient(45deg,transparent 50%,var(--ink) 50%) calc(100% - 23px) 55%/7px 7px no-repeat,linear-gradient(-45deg,transparent 50%,var(--ink) 50%) calc(100% - 17px) 55%/7px 7px no-repeat,#fff}
+.field:has(.err:not([hidden])){border-left:5px solid #A9213A;padding-left:16px}.field:has(.err:not([hidden])) :is(input,textarea){border-color:#A9213A}
+</style>

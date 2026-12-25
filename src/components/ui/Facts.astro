@@ -1,0 +1,11 @@
+---
+// A short list of facts people need to check or copy: label on the left, answer on the right. Not for prose.
+import T from './T.astro';
+type Fact = [string, string, string?]; const { items, tone = 'plaster', label = '8em' } = Astro.props as { items: Fact[]; tone?: 'plaster' | 'dark' | 'plain'; label?: string };
+---
+<dl class:list={['facts', tone]} style={`--label:${label}`}>{items.map(([k, v, h]) => <div><dt>{k}</dt><dd>{h ? <a href={h}>{v}</a> : <T t={v} />}</dd></div>)}</dl>
+<style>
+.facts div{display:grid;grid-template-columns:minmax(0,var(--label)) minmax(0,1fr);gap:16px;padding:15px 0;border-top:1px solid var(--line,#C3AECB)}.facts div:first-child{border-top:0}dt{color:var(--dt,#54405C)}dd{font-weight:600}a{text-underline-offset:.22em}
+.dark{--line:#8A5595;--dt:var(--on-dark)}.plain{--line:var(--rule);--dt:var(--muted)}
+@media (max-width:420px){.facts div{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>

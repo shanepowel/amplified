@@ -23,6 +23,7 @@ needs: "Access to the helpdesks you use now, and a sample of recent requests."
 instead:
   when: "most of your requests are the same few questions"
   product: "answers"
+ask: "What’s still open, and who has it?"
 related:
   - "answers"
   - "knowledge"

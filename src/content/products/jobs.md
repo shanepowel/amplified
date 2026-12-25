@@ -23,6 +23,7 @@ needs: "Your price book, your current jobs and your customer list."
 instead:
   when: "you mainly need to know who is on site and what has been checked"
   product: "safety"
+ask: "Which hires have run over, and what haven’t we billed?"
 related:
   - "safety"
   - "survey"

@@ -1,0 +1,24 @@
+/* Amplified theme. Load this, then use the variables. */
+:root{
+  --amp-ink:#2A1030; /* Text, and the darkest ground */
+  --amp-purple:#6A2A76; /* Large fields, figures and focus rings */
+  --amp-deep:#33113F; /* Closing sections */
+  --amp-coral:#EC5165; /* The one thing to press. Ink text on it, never white */
+  --amp-plaster:#F1E5F3; /* The default pale ground */
+  --amp-pale:#F8F3F9; /* Quiet sections */
+  --amp-white:#FFFFFF; /* Most of the page */
+  --amp-muted:#65516D; /* Second-rank text on white */
+  --amp-rule:#CDBFD3; /* Hairlines */
+  --amp-field:#7E6687; /* Edges of form fields */
+  --amp-on-dark:#E2D5E7; /* Second-rank text on dark */
+  --amp-passed:#0B6363; /* Passed, and nothing else */
+  --amp-failed:#A9213A; /* Failed or wrong, and nothing else */
+  --amp-shelf-build:#5E2369; /* Build software */
+  --amp-shelf-run:#E94A60; /* Run operations */
+  --amp-shelf-answer:#EFE6F2; /* Answer people */
+  --amp-font:'Kumbh Sans Variable','Kumbh Sans','Century Gothic',sans-serif;
+  --amp-radius:0;
+  --amp-ease:cubic-bezier(0.23,1,0.32,1);
+  --amp-quick:160ms;
+  --amp-move:300ms;
+}

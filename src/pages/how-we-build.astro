@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro'; import Film from '../components/ui/Film.astro'; import Board from '../components/Board.astro'; import Ask from '../components/Ask.astro'; import Button from '../components/ui/Button.astro'; import Mark from '../components/ui/Mark.astro'; import { build, home, products } from '../data/site';
+const reach = products.filter((p) => p.data.ask);
+---
+<Base title="How we build" description={build.intro}>
+<section class="top"><Film name="roads" eager /><div class="tx"><h1 class="xl">{build.headline}</h1><p class="lead">{build.intro}</p></div></section>
+<section class="sec on-ink" id="board"><div class="head bh"><h2 class="l">{build.board.title}</h2><p class="lead">{build.board.text}</p></div><Board /></section>
+<section class="sec on-white hb"><div class="st"><h2 class="l">{build.habits.title}</h2><p class="lead">{build.habits.text}</p></div><ul>{build.habits.items.map((x) => <li><h3 class="m">{x.title}</h3><p class="lead">{x.text}</p></li>)}</ul></section>
+<section class="sec on-plaster" id="mcp"><div class="head bh"><h2 class="l">{home.assistant.title}</h2><p class="lead">{home.assistant.text}</p></div><Ask /></section>
+<section class="mc"><div class="ex"><h2 class="l">{build.mcp.title}</h2><p class="lead">{build.mcp.text}</p><p><a class="txt" href="https://modelcontextprotocol.io">Read about it at the source</a></p></div><dl>{build.mcp.points.map((x) => <div><dt class="s">{x.title}</dt><dd>{x.text}</dd></div>)}</dl></section>
+<section class="sec on-white wy"><div class="head bh"><h2 class="l">{build.ways.title}</h2><p class="lead">{build.ways.text}</p></div><ul>{build.ways.items.map((x) => <li><b class="s">{x.title}</b><span>{x.text}</span></li>)}</ul></section>
+<section class="sec on-pale rq"><h2 class="m">Things you can ask today</h2><div><ul>{reach.map((p) => <li><a href={`/store/${p.id}/`}><Mark id={p.id} size={34} /><span class="s">{p.data.ask}</span><span>{p.data.name}</span></a></li>)}</ul><p class="go"><Button href="/contact/">Show me with my own data</Button></p></div></section>
+</Base>
+<style>
+.top{position:relative;color:#fff;background:var(--deep);min-height:min(calc(100svh - 84px),780px);display:grid}.top>:global(.film){position:absolute;inset:0}.top::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(29,10,34,.86),rgba(29,10,34,.35) 70%,rgba(29,10,34,.1));pointer-events:none}.tx{position:relative;z-index:2;align-self:end;padding:clamp(120px,16vw,240px) var(--pad) clamp(40px,4.6vw,76px);pointer-events:none}h1{max-width:9.2em;font-size:clamp(2.8rem,5.9vw,6.8rem)}.tx .lead{max-width:26em;margin-top:22px}
+.bh{margin-bottom:clamp(32px,3.8vw,60px)}
+.hb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:36px clamp(40px,6vw,104px);align-items:start}.st{position:sticky;top:130px}.st .lead{margin-top:18px;max-width:20em}.hb li{border-top:1px solid var(--rule);padding:clamp(20px,2.2vw,34px) 0 clamp(24px,2.6vw,42px)}.hb li .lead{margin-top:10px;max-width:32em;color:var(--muted)}
+.mc{display:grid;grid-template-columns:1fr 1fr;color:#fff;background:var(--purple)}.ex{padding:var(--sec) clamp(28px,4vw,72px) var(--sec) var(--pad)}.ex .lead{margin:22px 0 14px;max-width:30em}.mc dl{background:#5E2369;padding:var(--sec) var(--pad) var(--sec) clamp(28px,4vw,72px);display:grid;gap:30px;align-content:center}.mc dd{color:var(--on-dark);margin-top:4px;max-width:30em}
+.wy ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.wy li{background:var(--pale);padding:24px;min-height:clamp(180px,17vw,250px);display:flex;flex-direction:column;justify-content:space-between;gap:20px}.wy b{font-weight:400}
+.rq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:28px clamp(40px,6vw,104px)}.rq li a{display:grid;grid-template-columns:34px 1fr auto;gap:18px;align-items:center;min-height:72px;border-top:1px solid #C9B8D0;text-decoration:none}.rq a span:last-child{color:var(--muted)}.go{margin-top:30px}
+@media (hover:hover){.rq a:hover .s{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.16em}}
+@media (max-width:900px){.hb,.mc,.rq{grid-template-columns:minmax(0,1fr)}.st{position:static}.ex{padding:clamp(56px,8vw,80px) var(--pad) 28px}.mc dl{padding:32px var(--pad) 56px}.wy ul{grid-template-columns:1fr 1fr}.wy li{min-height:150px}}
+@media (max-width:480px){.wy ul{grid-template-columns:minmax(0,1fr)}.rq a span:last-child{display:none}.rq li a{grid-template-columns:34px 1fr}}
+</style>

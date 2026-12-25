@@ -1,6 +1,6 @@
 # Amplified website
 
-Astro site. 49 pages, no database. Built files can be hosted anywhere (Vercel is the simplest).
+Astro site. 52 pages, no database. Built files can be hosted anywhere (Vercel is the simplest).
 
     npm install
     npm run dev       # http://localhost:4321
@@ -13,9 +13,9 @@ Every page is made from files in `src/content`.
 | To change | Edit |
 |---|---|
 | Homepage | `site/home.yaml` |
-| How we work, About, sectors, contact details | `site/*.yaml` |
+| How we work, How we build, About, sectors, contact details | `site/*.yaml` |
 | A product | `products/<name>.md` |
-| Delivery Compass, Squad Blueprint, The Forge | `engagements/*.md` |
+| Map your AI, Shape your teams, Launch your programme | `engagements/*.md` |
 | Results | `cases/*.md` |
 | Articles | `articles/*.md` (the text goes under the second `---`) |
 
@@ -57,6 +57,30 @@ Product screens are drawn in `src/components/Screen.astro` with made-up data, an
 ### Brand kit
 
 `/brand/` and its download are built by `scripts/brand_kit.py` from the logos, marks and colours the site already uses, so they cannot drift apart. The note inside the download is `src/content/site/brand-kit.txt`.
+
+### Shared components
+
+`/brand/components/` shows every shared part with its rules. The parts are in `src/components/ui`. Check there before making a new one.
+
+`npm run theme` writes the look to `public/brand/theme` as CSS variables, W3C design tokens and a shadcn theme, so a product can load the same look. Change a colour in `scripts/theme.mjs` and in `src/styles/global.css`, then run `scripts/brand_kit.py`.
+
+### Moving pictures
+
+Films are in `public/film`: an `.mp4` and a `.webp` still for each. Use `<Film name="viaduct" />`. They are silent, play only while on screen, share one pause button and stay still for people who ask for less motion.
+
+| File | Where it came from |
+|---|---|
+| `viaduct` | Mixkit 2088 |
+| `crossing` | Mixkit 4299 |
+| `roads` | Mixkit 40668 |
+| `cranes` | Mixkit 4010 |
+| `sector-*` | Our own 3D scenes |
+
+Each of the four was marked "Mixkit Stock Video Free License" on 25 December 2026: free for commercial use, no credit needed. Many Mixkit clips are "Restricted" instead and can't be used here, so check the clip's own page before adding one.
+
+### Service names
+
+Services are named with a verb, following GOV.UK's naming guidance. The names used before December 2026 are kept as `method` and shown on each service page. Old addresses redirect in `vercel.json`.
 
 ### Search
 

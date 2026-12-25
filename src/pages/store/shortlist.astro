@@ -1,5 +1,5 @@
 ---
-import Base from '../../layouts/Base.astro'; import Mark from '../../components/Mark.astro'; import T from '../../components/T.astro'; import { products, shelves, store, nameOf } from '../../data/site';
+import Base from '../../layouts/Base.astro'; import Mark from '../../components/ui/Mark.astro'; import T from '../../components/ui/T.astro'; import { products, shelves, store, nameOf } from '../../data/site';
 type P = (typeof products)[number];
 const rows: [string, (p: P) => any][] = [['In one line', (p) => p.data.line], ['Made for', (p) => p.data.fits], ['What it does', (p) => p.data.does.map((d) => d.title)], ['What we need to start', (p) => p.data.needs], ['Works well with', (p) => p.data.related.map((r) => nameOf(r.id))], ['Ready', (p) => (p.data.available ? 'Yes' : 'Coming soon')]];
 ---

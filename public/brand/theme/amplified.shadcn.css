@@ -1,0 +1,66 @@
+/* Amplified theme for shadcn/ui and its Svelte and Vue ports. Paste over the variables in your global stylesheet. */
+:root {
+  --radius: 0rem;
+  --background: #FFFFFF;
+  --foreground: #2A1030;
+  --card: #FFFFFF;
+  --card-foreground: #2A1030;
+  --popover: #FFFFFF;
+  --popover-foreground: #2A1030;
+  --primary: #2A1030;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F1E5F3;
+  --secondary-foreground: #2A1030;
+  --muted: #F8F3F9;
+  --muted-foreground: #65516D;
+  --accent: #EC5165;
+  --accent-foreground: #2A1030;
+  --destructive: #A9213A;
+  --destructive-foreground: #FFFFFF;
+  --border: #CDBFD3;
+  --input: #7E6687;
+  --ring: #6A2A76;
+  --chart-1: #6A2A76;
+  --chart-2: #EC5165;
+  --chart-3: #A8476F;
+  --chart-4: #B98BC4;
+  --chart-5: #0B6363;
+  --sidebar: #F8F3F9;
+  --sidebar-foreground: #2A1030;
+  --sidebar-primary: #6A2A76;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #F1E5F3;
+  --sidebar-accent-foreground: #2A1030;
+  --sidebar-border: #CDBFD3;
+  --sidebar-ring: #6A2A76;
+  --font-sans: 'Kumbh Sans Variable','Kumbh Sans','Century Gothic',sans-serif;
+}
+.dark {
+  --background: #2A1030;
+  --foreground: #FFFFFF;
+  --card: #33113F;
+  --card-foreground: #FFFFFF;
+  --popover: #33113F;
+  --popover-foreground: #FFFFFF;
+  --primary: #EC5165;
+  --primary-foreground: #2A1030;
+  --secondary: #4A2454;
+  --secondary-foreground: #FFFFFF;
+  --muted: #3E1D47;
+  --muted-foreground: #E2D5E7;
+  --accent: #4A2454;
+  --accent-foreground: #FFFFFF;
+  --destructive: #FF8A98;
+  --destructive-foreground: #2A1030;
+  --border: #6E4F78;
+  --input: #9C82A5;
+  --ring: #EC5165;
+  --sidebar: #1D0A22;
+  --sidebar-foreground: #FFFFFF;
+  --sidebar-primary: #EC5165;
+  --sidebar-primary-foreground: #2A1030;
+  --sidebar-accent: #3E1D47;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #6E4F78;
+  --sidebar-ring: #EC5165;
+}

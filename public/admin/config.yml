@@ -26,8 +26,9 @@ collections:
       - { name: fits, label: "Who it is for", widget: list }
       - { name: needs, label: "What we need to start", widget: text }
       - { name: instead, label: "When to choose another", widget: object, fields: [{ name: when, label: "If… (starts with “you”)", widget: string }, { name: product, label: "Look at", widget: relation, collection: products, search_fields: [name], display_fields: [name], value_field: "{{slug}}" }] }
+      - { name: ask, label: "Something to ask it through an AI assistant (leave empty if it can’t be reached that way)", widget: string, required: false }
       - { name: related, label: "Works well with", widget: relation, collection: products, search_fields: [name], display_fields: [name], value_field: "{{slug}}", multiple: true }
-      - { name: platformName, label: "Working name in EmberNest today (not shown)", widget: string }
+      - { name: platformName, label: "Working name today (not shown)", widget: string }
   - name: engagements
     label: "How we work: pieces of work"
     label_singular: Piece of work
@@ -37,6 +38,9 @@ collections:
     format: yaml-frontmatter
     fields:
       - { name: name, label: "Name", widget: string }
+      - { name: method, label: "Our method behind it", widget: string }
+      - { name: phase, label: "Where it fits", widget: string }
+      - { name: first, label: "What happens first", widget: text }
       - { name: order, label: "Order", widget: number }
       - { name: weeks, label: "Weeks", widget: number }
       - { name: question, label: "The problem, in the client’s words", widget: string }
@@ -121,6 +125,7 @@ collections:
           - { name: store, label: "Store section", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }
           - { name: engagements, label: "Work with you", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }
           - { name: close, label: "Closing", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }
+          - { name: assistant, label: "Works with your AI", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }
           - { name: sectors, label: "Sectors", widget: object, fields: [{ name: title, label: "Title", widget: string }] }
           - { name: work, label: "Results", widget: object, fields: [{ name: title, label: "Title", widget: string }] }
           - { name: thinking, label: "Thinking", widget: object, fields: [{ name: title, label: "Title", widget: string }] }
@@ -142,7 +147,18 @@ collections:
           - { name: headline, label: "Headline", widget: string }
           - { name: intro, label: "Introduction", widget: text }
           - { name: steps, label: "Steps", widget: list, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }, { name: ai, label: "What AI does", widget: text }] }
+          - { name: pace, label: "How it goes", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }, { name: items, label: "Stages", widget: list, fields: [{ name: when, label: "When", widget: string }, { name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }] }
           - { name: honest, label: "Not the right choice", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }
+      - name: build
+        label: How we build
+        file: src/content/site/build.yaml
+        fields:
+          - { name: headline, label: "Headline", widget: string }
+          - { name: intro, label: "Introduction", widget: text }
+          - { name: board, label: "The board", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }
+          - { name: habits, label: "Habits", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }, { name: items, label: "Items", widget: list, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }] }
+          - { name: ways, label: "Ways to use it", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }, { name: items, label: "Items", widget: list, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }] }
+          - { name: mcp, label: "MCP", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }, { name: points, label: "Points", widget: list, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }] }
       - name: about
         label: About
         file: src/content/site/about.yaml

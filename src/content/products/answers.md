@@ -25,6 +25,7 @@ needs: "The documents people should get answers from, and someone who knows whic
 instead:
   when: "the hard part is getting a request to the right person"
   product: "desk"
+ask: "What did customers ask about most this week?"
 related:
   - "knowledge"
   - "desk"

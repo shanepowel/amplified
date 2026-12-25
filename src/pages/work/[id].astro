@@ -1,5 +1,5 @@
 ---
-import Base from '../../layouts/Base.astro'; import T from '../../components/T.astro'; import Screen from '../../components/Screen.astro'; import { cases, engagements, pic, after, full, nameOf } from '../../data/site';
+import Base from '../../layouts/Base.astro'; import T from '../../components/ui/T.astro'; import Screen from '../../components/Screen.astro'; import { cases, engagements, pic, after, full, nameOf } from '../../data/site';
 export const getStaticPaths = () => cases.filter((c) => c.data.page).map((c) => ({ params: { id: c.id }, props: { c } }));
 const { c } = Astro.props; const d = c.data; const e = d.engagement && engagements.find((x) => x.id === d.engagement!.id); const next = cases[(cases.findIndex((x) => x.id === c.id) + 1) % cases.length];
 ---

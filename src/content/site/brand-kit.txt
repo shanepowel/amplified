@@ -5,6 +5,8 @@ Logo       The full name. Use coral and purple on white or pale backgrounds, cor
 Symbol     The mark on its own, for small spaces such as avatars and browser tabs.
 Products   A mark, a lockup and an app icon for each product. SVG for print and web, PNG for slides.
 Colour     The palette as CSS and JSON.
+Theme      The full look as files a product can load: CSS variables, design tokens in the W3C format,
+           and a theme for shadcn/ui and its Svelte and Vue ports.
 
 Clear space: leave the height of the "m" in the logo on every side.
 Smallest size: 96 pixels or 25 mm wide for the logo, 16 pixels for the symbol.
@@ -12,7 +14,14 @@ Smallest size: 96 pixels or 25 mm wide for the logo, 16 pixels for the symbol.
 Typeface: Kumbh Sans, free from Google Fonts under the Open Font Licence.
 https://fonts.google.com/specimen/Kumbh+Sans
 
+Voice: straight, quick, warm and current. Short words, UK spelling, sentence case. Write to one person.
+Say the awkward thing early. If a competitor could say it, write something else.
+
+Movement: real places tinted from ink through purple to coral, or our own model world. One thing moves,
+silently, with a pause button, and it stays still for anyone who has asked for less motion.
+
 Names: write "Amplified Control" the first time, then "Control". Always a capital, never "Amp Control".
+Services start with a verb: Map your AI, Shape your teams, Launch your programme.
 
 Please don't redraw, recolour, stretch, tilt or outline the marks, or add shadows to them.
 

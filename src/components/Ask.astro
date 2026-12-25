@@ -1,0 +1,25 @@
+---
+// Someone asks their own AI assistant, and it uses Amplified products to answer. Example data throughout.
+import Mark from './ui/Mark.astro'; import { nameOf } from '../data/site';
+const chats = [
+  { q: 'What needs me on site this morning?', used: [['safety', 'Looked up overdue inspections'], ['safety', 'Checked certificates that are about to expire'], ['safety', 'Listed equipment not scanned back']], a: 'Three things at Mill Lane. Tower 3 hasn’t been inspected and it’s due at 08:00. Two scaffolders’ certificates run out before Monday. And the generator was last seen on Tuesday.', do: 'Give the tower inspection to Dev', done: 'Done. Dev has the inspection for 08:00, and Safety shows it was you who asked.' },
+  { q: 'Which hires have run over, and what can we bill?', used: [['jobs', 'Listed hire past its return date'], ['jobs', 'Checked what has already been invoiced']], a: 'Three have run over: Mill Lane by 18 days, Dock Road by 9 and St Ann’s School by 4. None of the extra time has been billed. It comes to £3,390.', do: 'Draft the three invoices', done: 'Three drafts are waiting in Jobs. Nothing has gone to a customer.' },
+  { q: 'Who approved change F-211, and did it work?', used: [['control', 'Opened the record for F-211'], ['control', 'Read the result of its test']], a: 'The client and your delivery lead both signed it. The test was that every total matches the ledger, and it passed. J. Okoro reviewed what the AI wrote.', do: 'Save the record for our auditor', done: 'Saved, with both signatures and the test result.' }];
+---
+<div class="ask" data-ask>
+  <div class="q" role="group" aria-label="Choose a question">{chats.map((c, i) => <button type="button" data-ask-q aria-pressed={i === 0 ? 'true' : 'false'}>{c.q}</button>)}</div>
+  <div class="win"><div class="tb"><b>Your assistant</b><span>Example data</span></div><div class="log" aria-live="polite">{chats.map((c, i) => <div data-ask-a hidden={i > 0}><p class="me">{c.q}</p>
+    <ul class="us">{c.used.map(([p, t]) => <li data-bit><Mark id={p} size={26} /><span><b>{nameOf(p)}</b> {t}</span></li>)}</ul>
+    <p class="it lead" data-bit>{c.a}</p>
+    <div class="go" data-bit><button type="button" class="yes" data-ask-do>{c.do}</button><p data-ask-done hidden>{c.done}</p></div></div>)}</div></div>
+</div>
+<style>
+.ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:4px}.q{display:grid;gap:4px;align-content:start}.q button{padding:22px 24px;min-height:92px;background:var(--white);font-size:clamp(1.2rem,1.5vw,1.5rem);line-height:1.22;letter-spacing:-.025em;transition:background-color .2s ease,color .2s ease}.q button[aria-pressed=true]{background:var(--purple);color:#fff}
+.win{background:var(--white);min-height:clamp(420px,38vw,540px);display:flex;flex-direction:column}.tb{display:flex;justify-content:space-between;gap:16px;padding:16px clamp(18px,2.6vw,40px);border-bottom:1px solid var(--rule)}.tb b{font-weight:600}.tb span{color:var(--muted)}
+.log{flex:1;padding:clamp(20px,2.6vw,40px)}.log>div{display:grid;gap:20px;justify-items:start}.me{justify-self:end;background:var(--ink);color:#fff;padding:12px 18px;max-width:24em}
+.us{display:grid;gap:4px;width:min(100%,34em)}.us li{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:center;background:var(--pale);padding:9px 14px}.us b{font-weight:600}.it{max-width:30em}
+.yes{min-height:50px;padding:11px 20px;text-align:left;line-height:1.35;font-weight:600;background:var(--coral);color:var(--ink);transition:transform .16s var(--out)}.yes:active{transform:scale(.975)}.go p{border-left:5px solid var(--purple);padding:6px 0 6px 16px;max-width:30em}
+[data-bit]{transition:opacity .3s ease,transform .3s var(--out)}[data-bit][data-wait]{opacity:0;transform:translateY(6px)}
+@media (hover:hover){.q button[aria-pressed=false]:hover{background:#E3D2E7}}
+@media (max-width:860px){.ask{grid-template-columns:minmax(0,1fr)}.q button{min-height:60px;padding:14px 18px;font-size:1.125rem}}
+</style>

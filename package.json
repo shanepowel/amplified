@@ -12,7 +12,8 @@
     "check": "astro check",
     "preview": "astro preview",
     "preview:pack": "astro build && node scripts/pack-preview.mjs",
-    "placeholders": "node scripts/placeholders.mjs"
+    "placeholders": "node scripts/placeholders.mjs",
+    "theme": "node scripts/theme.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

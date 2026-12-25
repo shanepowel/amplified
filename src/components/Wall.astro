@@ -1,6 +1,6 @@
 ---
 // The Amp Store wall: three shelves, five products on each, one continuous picture per shelf.
-import Plus from './Plus.astro'; import { products, shelves } from '../data/site';
+import Plus from './ui/Plus.astro'; import { products, shelves } from '../data/site';
 ---
 <div class="wall" data-wall>{shelves.map((s) => <section class:list={['shelf', s.id]} id={s.id} aria-labelledby={`h-${s.id}`} data-shelf style={`--bg:${s.bg}`}>
   <div class="edge"><h2 class="m" id={`h-${s.id}`}>{s.name}</h2><p>{s.line}</p></div>

@@ -25,6 +25,7 @@ needs: "The standards you have now, in whatever shape, and a repository to check
 instead:
   when: "you have to show who approved a change, not only whether it met the rules"
   product: "control"
+ask: "Does this change break any of our rules?"
 related:
   - "control"
   - "workbench"

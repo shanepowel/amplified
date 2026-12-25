@@ -1,0 +1,5 @@
+---
+// One button, three looks. "coral" on dark grounds, "line" for the second choice. Say what happens: "Book a call", never "Submit".
+const { href, look = 'ink', type = 'button', ...rest } = Astro.props; const c = ['btn', { coral: look === 'coral', line: look === 'line' }];
+---
+{href ? <a class:list={c} href={href} {...rest}><slot /></a> : <button class:list={c} type={type} {...rest}><slot /></button>}

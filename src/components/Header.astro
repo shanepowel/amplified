@@ -14,10 +14,10 @@ const first = products.find((p) => here === `/store/${p.id}/`) ?? products[0];
             <div class="peek" aria-hidden="true"><img data-peek-img data-src={`/media/scr-${first.id}.webp`} alt="" width="760" height="490"><p class="s" data-peek-name>{first.data.name}</p><p data-peek-line>{first.data.line}</p></div>
             <div class="foot"><a class="txt" href="/store/">See all fifteen products</a><button type="button" class="txt" data-find>Not sure which one? Search by problem</button></div>
           </div></li>
-        <li><button type="button" data-panel="p-services" aria-expanded="false" aria-controls="p-services" class:list={{ on: at('/how-we-work') }}>Services</button>
+        <li><button type="button" data-panel="p-services" aria-expanded="false" aria-controls="p-services" class:list={{ on: at('/how-we-') }}>Services</button>
           <div class="panel sv" id="p-services" data-pane inert>
             {engagements.map((e) => <a class="svc" href={`/how-we-work/${e.id}/`}><span class="q">{e.data.question}</span><span class="wk" aria-hidden="true">{Array.from({ length: 8 }, (_, i) => <i class:list={{ f: i < e.data.weeks }}></i>)}</span><b>{e.data.name}</b><span>{e.data.length}</span></a>)}
-            <div class="side"><a href="/how-we-work/"><b>How we work</b><span>What our people do, and what we leave to AI.</span></a><a href="/public-sector/"><b>Buying for the public sector</b><span>Our consulting is on G-Cloud 15, under Lot 3.</span></a></div>
+            <div class="side"><a href="/how-we-work/"><b>How we work</b><span>What our people do, and what we leave to AI.</span></a><a href="/how-we-build/"><b>How we build</b><span>AI agents, MCP and the habits behind them.</span></a><a href="/public-sector/"><b>Buying for the public sector</b><span>Our consulting is on G-Cloud 15, under Lot 3.</span></a></div>
           </div></li>
         {nav.map(([n, h]) => <li><a href={h} aria-current={at(h) ? 'page' : undefined}>{n}</a></li>)}
       </ul>
@@ -36,6 +36,7 @@ const first = products.find((p) => here === `/store/${p.id}/`) ?? products[0];
   <nav aria-label="Main, mobile">
     <details name="menu"><summary>Products</summary>{shelves.map((s) => <><p>{s.name}</p><ul>{products.filter((p) => p.data.shelf === s.id).map((p) => <li><a href={`/store/${p.id}/`}><img src={`/media/g-${p.id}-450.webp`} alt="" width="36" height="36" loading="lazy">{p.data.name}</a></li>)}</ul></>)}<a class="all" href="/store/">See all products</a></details>
     <details name="menu"><summary>Services</summary><ul class="one">{engagements.map((e) => <li><a href={`/how-we-work/${e.id}/`}>{e.data.name}, {e.data.length.toLowerCase()}</a></li>)}</ul><a class="all" href="/how-we-work/">How we work</a></details>
+    <a class="big" href="/how-we-build/">How we build</a>
     {nav.map(([n, h]) => <a class="big" href={h}>{n}</a>)}
     <a class="big" href="/public-sector/">G-Cloud 15</a>
     <button type="button" class="big" data-close data-find>Search</button>

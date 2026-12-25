@@ -1,0 +1,129 @@
+{
+  "$description": "Amplified design tokens, in the W3C community group format",
+  "colour": {
+    "ink": {
+      "$type": "color",
+      "$value": "#2A1030",
+      "$description": "Text, and the darkest ground"
+    },
+    "purple": {
+      "$type": "color",
+      "$value": "#6A2A76",
+      "$description": "Large fields, figures and focus rings"
+    },
+    "deep": {
+      "$type": "color",
+      "$value": "#33113F",
+      "$description": "Closing sections"
+    },
+    "coral": {
+      "$type": "color",
+      "$value": "#EC5165",
+      "$description": "The one thing to press. Ink text on it, never white"
+    },
+    "plaster": {
+      "$type": "color",
+      "$value": "#F1E5F3",
+      "$description": "The default pale ground"
+    },
+    "pale": {
+      "$type": "color",
+      "$value": "#F8F3F9",
+      "$description": "Quiet sections"
+    },
+    "white": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$description": "Most of the page"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "#65516D",
+      "$description": "Second-rank text on white"
+    },
+    "rule": {
+      "$type": "color",
+      "$value": "#CDBFD3",
+      "$description": "Hairlines"
+    },
+    "field": {
+      "$type": "color",
+      "$value": "#7E6687",
+      "$description": "Edges of form fields"
+    },
+    "on-dark": {
+      "$type": "color",
+      "$value": "#E2D5E7",
+      "$description": "Second-rank text on dark"
+    },
+    "passed": {
+      "$type": "color",
+      "$value": "#0B6363",
+      "$description": "Passed, and nothing else"
+    },
+    "failed": {
+      "$type": "color",
+      "$value": "#A9213A",
+      "$description": "Failed or wrong, and nothing else"
+    },
+    "shelf-build": {
+      "$type": "color",
+      "$value": "#5E2369",
+      "$description": "Build software"
+    },
+    "shelf-run": {
+      "$type": "color",
+      "$value": "#E94A60",
+      "$description": "Run operations"
+    },
+    "shelf-answer": {
+      "$type": "color",
+      "$value": "#EFE6F2",
+      "$description": "Answer people"
+    }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "$value": [
+        "Kumbh Sans",
+        "Century Gothic",
+        "sans-serif"
+      ]
+    }
+  },
+  "radius": {
+    "none": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      }
+    }
+  },
+  "motion": {
+    "quick": {
+      "$type": "duration",
+      "$value": {
+        "value": 160,
+        "unit": "ms"
+      }
+    },
+    "move": {
+      "$type": "duration",
+      "$value": {
+        "value": 300,
+        "unit": "ms"
+      }
+    },
+    "ease": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.23,
+        1,
+        0.32,
+        1
+      ]
+    }
+  }
+}

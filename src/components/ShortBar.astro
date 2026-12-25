@@ -1,6 +1,6 @@
 ---
 // Sits at the bottom of the store once something is on the shortlist
-import Mark from './Mark.astro'; import { products } from '../data/site';
+import Mark from './ui/Mark.astro'; import { products } from '../data/site';
 ---
 <div class="bar" data-bar hidden role="region" aria-label="Your shortlist"><div class="ms" aria-hidden="true">{products.map((p) => <span data-in={p.id} hidden><Mark id={p.id} tone="dark" size={34} /></span>)}</div><p><b data-n>0</b> <span data-nw>products</span> on your shortlist</p><button type="button" class="txt" data-clear>Clear</button><a class="btn coral" href="/store/shortlist/">Compare<span>&nbsp;and share</span></a></div>
 <p class="vh" role="status" data-said></p>

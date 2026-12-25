@@ -35,9 +35,78 @@
           "value": "public, max-age=3600, stale-while-revalidate=86400"
         }
       ]
+    },
+    {
+      "source": "/film/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
     }
   ],
   "redirects": [
+    {
+      "source": "/how-we-work/delivery-compass",
+      "destination": "/how-we-work/map-your-ai/",
+      "permanent": false
+    },
+    {
+      "source": "/how-we-work/delivery-compass/",
+      "destination": "/how-we-work/map-your-ai/",
+      "permanent": false
+    },
+    {
+      "source": "/engagements/delivery-compass",
+      "destination": "/how-we-work/map-your-ai/",
+      "permanent": false
+    },
+    {
+      "source": "/engagements/delivery-compass/",
+      "destination": "/how-we-work/map-your-ai/",
+      "permanent": false
+    },
+    {
+      "source": "/how-we-work/squad-blueprint",
+      "destination": "/how-we-work/shape-your-teams/",
+      "permanent": false
+    },
+    {
+      "source": "/how-we-work/squad-blueprint/",
+      "destination": "/how-we-work/shape-your-teams/",
+      "permanent": false
+    },
+    {
+      "source": "/engagements/squad-blueprint",
+      "destination": "/how-we-work/shape-your-teams/",
+      "permanent": false
+    },
+    {
+      "source": "/engagements/squad-blueprint/",
+      "destination": "/how-we-work/shape-your-teams/",
+      "permanent": false
+    },
+    {
+      "source": "/how-we-work/the-forge",
+      "destination": "/how-we-work/launch-your-programme/",
+      "permanent": false
+    },
+    {
+      "source": "/how-we-work/the-forge/",
+      "destination": "/how-we-work/launch-your-programme/",
+      "permanent": false
+    },
+    {
+      "source": "/engagements/the-forge",
+      "destination": "/how-we-work/launch-your-programme/",
+      "permanent": false
+    },
+    {
+      "source": "/engagements/the-forge/",
+      "destination": "/how-we-work/launch-your-programme/",
+      "permanent": false
+    },
     {
       "source": "/insights",
       "destination": "/thinking/",

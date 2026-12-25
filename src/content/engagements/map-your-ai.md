@@ -1,10 +1,13 @@
 ---
-name: "Delivery Compass"
+name: "Map your AI"
+method: "Delivery Compass"
+phase: "Discovery, or whenever somebody asks what AI you are running"
+first: "In the first fortnight we find it: the tools you bought, the tools you built and the ones nobody mentioned."
 order: 1
 weeks: 8
 length: "Eight weeks"
 after: ""
-line: "Find every use of AI, rate the risk and agree who oversees it."
+line: "Find every use of AI, rate the risk and agree who answers for it."
 question: "We don’t know what AI is running here"
 lot: "3"
 headline: "Find out what AI you are running, and who is responsible for it"
@@ -13,7 +16,7 @@ checks:
   - "AI tools are in active use and nobody has a clean list of what is running where."
   - "Delivery, architecture, risk and compliance do not agree on how AI is overseen day to day."
   - "A regulator, auditor or board has started asking questions that a policy cannot answer."
-problem: "The acceptable-use policy gets written and filed. Meanwhile ChatGPT is open in browsers, Copilot is writing code that ships to production, and teams are building their own tools without architectural review. Delivery Compass treats that as a delivery problem, and gives you the operational picture a policy cannot."
+problem: "The acceptable-use policy gets written, signed and filed. Meanwhile ChatGPT is open in forty browser tabs, Copilot is writing code that ships, and somebody in finance has built an agent they are rather proud of. You can’t govern what you can’t see. So we go and look."
 deliverables:
   - "A structured discovery of AI use, including the tools nobody declared"
   - "Each use rated for data sensitivity, decision impact and regulatory exposure"

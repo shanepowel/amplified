@@ -23,6 +23,7 @@ needs: "One recent supplier decision, with its quotes and invoices."
 instead:
   when: "the spending you have to explain is on software changes"
   product: "control"
+ask: "What do we know about this supplier?"
 related:
   - "control"
   - "connect"

@@ -57,6 +57,7 @@ for f in glob.glob('public/brand/*.svg'):
     b = os.path.basename(f); s = open(f).read(); kit[('Logo/' if b.startswith('logo') else 'Symbol/') + b] = s
     p = cairosvg.svg2png(bytestring=s.encode(), output_height=320 if b.startswith('logo') else 1024); kit[('Logo/' if b.startswith('logo') else 'Symbol/') + b[:-3] + 'png'] = p; open('public/brand/' + b[:-3] + 'png', 'wb').write(p)
 
+for f in glob.glob('public/brand/theme/*'): kit['Theme/' + os.path.basename(f)] = open(f).read()
 css = open('src/styles/global.css').read(); tok = {k: v for k, v in re.findall(r'--([a-z-]+):(#[0-9A-Fa-f]{3,6})', css)}
 kit['Colour/amplified-colours.css'] = ':root{\n' + ''.join(f'  --amplified-{k}: {v};\n' for k, v in tok.items()) + '}\n'
 kit['Colour/amplified-colours.json'] = json.dumps(tok, indent=2)

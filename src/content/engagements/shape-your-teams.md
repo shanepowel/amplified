@@ -1,5 +1,8 @@
 ---
-name: "Squad Blueprint"
+name: "Shape your teams"
+method: "Squad Blueprint"
+phase: "Alpha to beta, when one good team has to become several"
+first: "In week one we watch how the work really moves, then tell you where it gets stuck."
 order: 2
 weeks: 6
 length: "Six weeks"
@@ -13,7 +16,7 @@ checks:
   - "You run a delivery or engineering function of fifty people or more in a regulated sector or major public programme."
   - "Your squads have grown faster than your operating model, and dependencies are starting to bite."
   - "A restructure, merger or change of leadership has left accountabilities and decision rights unclear."
-problem: "Past fifty people, the informal ways of working that got you here stop working. Dependencies multiply, and senior leaders end up firefighting in stand-ups when they should be steering. Most redesigns produce slides nobody opens three months later. This one produces a model your teams run on."
+problem: "Past fifty people, the way of working that got you here stops working. Everyone is waiting for someone. Senior people firefight in stand-ups when they should be steering. AI makes it more obvious, because the code now arrives faster than anyone can decide what to do with it. We redesign how the teams fit together, with the people in them."
 deliverables:
   - "A diagnostic of squad design, accountability, dependencies and decision rights"
   - "Workshops with your delivery leadership to design the target model"

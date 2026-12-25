@@ -1,7 +1,7 @@
 ---
 // An illustrative screen for each product, drawn in HTML so it stays sharp and easy to edit.
 // When there is a real screenshot, set `screenshot` on the product and it is used instead.
-import { products } from '../data/site'; import Mark from './Mark.astro';
+import { products } from '../data/site'; import Mark from './ui/Mark.astro';
 const { id, label = true, view = '' } = Astro.props; // view="pipeline" shows the sales side of Jobs
 const p = products.find((x) => x.id === id)!; const pipe = view === 'pipeline';
 const nav: Record<string, string[]> = {

@@ -72,6 +72,8 @@ export function start() {
 
   if ($('[data-store],[data-compare]')) import('./store.js').then((m) => stop.signal.aborted || m.startStore(on));
 
+  if ($('[data-film],[data-ask],[data-board]')) import('./work.js').then((m) => { if (stop.signal.aborted) return; m.films(on, clean); m.ask(on, clean); m.board(on, clean); });
+
   // Jobs: open a late hire and bill it
   $$('[data-jobs]').forEach((r) => {
     const rows = $$('[data-row]', r); let sum = 0;
@@ -100,7 +102,11 @@ export function start() {
     const picked = (new URLSearchParams(location.search).get('products') || '').split(',').map((x) => $(`option[data-id="${CSS.escape(x)}"]`, form)?.value).filter(Boolean); // from the shortlist page
     if (picked.length) $('textarea', form).value = `We’re interested in ${picked.length > 1 ? `${picked.slice(0, -1).join(', ')} and ${picked.at(-1)}` : picked[0]}.\n\n`;
     form.addEventListener('submit', (e) => {
-      e.preventDefault(); const d = new FormData(form), g = (k) => (d.get(k) || '').toString().trim();
+      e.preventDefault();
+      // Errors the GOV.UK way: a summary at the top that links to each field, and the message beside the field
+      const need = $$('[data-need]', form), bad = need.filter((x) => !x.value.trim()), sum = $('[data-errors]', r); need.forEach((x) => { const b = bad.includes(x); $(`#${x.id}-e`, form).hidden = !b; x.setAttribute('aria-invalid', String(b)); });
+      sum.hidden = !bad.length; if (bad.length) { $('ul', sum).replaceChildren(...bad.map((x) => { const li = document.createElement('li'), a = document.createElement('a'); a.href = `#${x.id}`; a.textContent = x.dataset.need; a.addEventListener('click', (ev) => { ev.preventDefault(); x.focus(); }); li.append(a); return li; })); sum.focus(); return; }
+      const d = new FormData(form), g = (k) => (d.get(k) || '').toString().trim();
       const body = [g('message'), '', g('name'), g('organisation'), g('route') && `Buying route: ${g('route')}`].filter((x, i) => x || i === 1).join('\n');
       location.href = `mailto:${mail}?subject=${encodeURIComponent(g('about') || 'Hello from the website')}&body=${encodeURIComponent(body)}`; $('[data-sent]', r).hidden = false;
     }, on);

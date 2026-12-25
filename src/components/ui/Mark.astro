@@ -1,6 +1,6 @@
 ---
 // The flat mark for a product: two pieces, drawn from the same lines as its 3D tile
-import marks from '../data/marks.json';
+import marks from '../../data/marks.json';
 const { id, tone = 'light', size = 48 } = Astro.props;
 const c = ({ light: ['#60266A', '#F85C71'], dark: ['#FFFFFF', '#F85C71'], ink: ['#2A1030', '#2A1030'], white: ['#FFFFFF', '#FFFFFF'] } as Record<string, string[]>)[tone];
 ---

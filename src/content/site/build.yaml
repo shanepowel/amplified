@@ -1,0 +1,45 @@
+headline: AI does most of the typing. People answer for all of it.
+intro: This is how we build our own products, and how we would work with your team. It is quick, and you can see everything.
+board:
+  title: Go on, slow it down
+  text: This is roughly what a morning looks like. AI agents pick up small jobs, build them and test them, several at a time. Then they stop and wait for a person. That is you.
+habits:
+  title: Six habits worth stealing
+  text: None of this is secret. Use it with us or without us.
+  items:
+    - title: Give AI small jobs
+      text: One change, with one test that proves it. Big, vague requests are where AI goes wrong, and where people stop checking.
+    - title: Write the rules down once
+      text: Keep them beside the code, where every assistant reads them before it starts. Then nobody has to repeat themselves in a prompt.
+    - title: Believe the test
+      text: AI always sounds sure. A test that passes is better evidence than a confident paragraph.
+    - title: Keep a person on the big calls
+      text: If it can’t be undone, spends money or reaches a customer, somebody with a name says yes.
+    - title: Count the cost
+      text: Put the AI bill beside the work it paid for. It settles a lot of arguments.
+    - title: Don’t marry a model
+      text: A better one will be along soon. Build so you can swap it on a Tuesday afternoon.
+ways:
+  title: Use it from wherever you already are
+  text: The same products and the same permissions, whichever door you come in by.
+  items:
+    - title: In the app
+      text: Open it in a browser, like anything else.
+    - title: In your AI assistant
+      text: Ask Claude, ChatGPT, Copilot or Gemini, through MCP.
+    - title: In your editor
+      text: Workbench puts the rules and the work beside the code.
+    - title: From the command line
+      text: For the people who would rather type. There’s an API as well.
+mcp:
+  title: What on earth is MCP?
+  text: The Model Context Protocol is an open standard that lets an AI assistant use other software. Think of it as a plug socket. Before it, every connection between an assistant and a system was wired by hand. Now they share a socket, and it belongs to an open foundation, not to one AI company.
+  points:
+    - title: Your assistant, your choice
+      text: Claude, ChatGPT, Copilot and Gemini all speak it. Change your mind next year and nothing has to be rebuilt.
+    - title: Only what you allow
+      text: Each connection gets its own list of what it may read and do. It doesn’t borrow somebody’s full access.
+    - title: Close to home if you need it
+      text: Connect over the internet, or run it on your own machine.
+    - title: Your older systems too
+      text: Connect, which is on its way, gives the systems you already have the same socket, with a person approving the risky parts.

@@ -23,6 +23,7 @@ needs: "Your live sites, the people on them and their certificates."
 instead:
   when: "you need to quote, hire and invoice as well"
   product: "jobs"
+ask: "Who is on site, and which inspections are overdue?"
 related:
   - "jobs"
   - "survey"

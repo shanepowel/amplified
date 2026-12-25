@@ -23,6 +23,7 @@ needs: "The pages people look for most, wherever they are kept."
 instead:
   when: "you have the content and want it to answer people directly"
   product: "answers"
+ask: "What do we say about ending a hire early?"
 related:
   - "answers"
   - "desk"

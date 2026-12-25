@@ -51,3 +51,13 @@
 - **Honest routing:** every product page says what we need to start, and when to choose a different product.
 
 **Consulting first for the public sector (25 December 2026).** The G-Cloud 15 award is Lot 3 only, so that page sells the three services and states plainly that products are not on the agreement. Browne's Scaffolding and Tubz Brands have agreed to be named.
+
+## Version 5, December 2026: a voice, and things that move
+
+- **Four words for the voice:** straight, quick, warm, current. Each has a "not this" and a "this" on the brand page. The test for any line is whether a competitor could say it.
+- **Fast, because we start with the people:** the site used to say AI made us quick. It now says why that is safe: the relationship comes first, something rough arrives early, and people approve what matters.
+- **Services are verbs:** Map your AI, Shape your teams, Launch your programme. GOV.UK names services after what the user does, and our public sector buyers live by that.
+- **Show modern working, don't claim it:** visitors ask an assistant a question and see which product it used, and they are the person who approves work on the board. MCP is explained once, in plain words.
+- **Two kinds of movement, never mixed:** real infrastructure tinted in our colours, and our own model world with one thing moving. Always a pause button.
+- **One set of parts:** shared components have their own page, and the look is published as files so the products can wear it. Forms follow GOV.UK patterns.
+- **Homepage order:** products still lead. The three services moved up to fourth, straight after the results and what we believe.

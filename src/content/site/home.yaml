@@ -4,11 +4,11 @@ hero:
     link: See the products
     href: /store/
   - title: One platform, fifteen products.
-    text: Each does a single job. We set it up around the way you already work.
+    text: Each does a single job, and does it properly. We fit it around the way you already work.
     link: How we work
     href: /how-we-work/
   - title: Then it runs without us.
-    text: Your team keeps the product, and knows how to use it.
+    text: Your team keeps the product, knows how to use it, and has our number.
     link: See our customers
     href: /work/
 work:
@@ -16,12 +16,12 @@ work:
 shift:
   title: AI has changed what a consultancy is for.
   paragraphs:
-    - Research, analysis and first drafts used to take a team several weeks. AI now does much of that in an afternoon, and most clients know it.
-    - What it cannot do is decide what matters in your organisation, win over the people who have to use the thing, or answer for the result.
-    - So we build the product and bring the judgement with it.
+    - The research and the first draft used to take a team several weeks. AI now does much of it in an afternoon. You know that. We’d rather say it out loud.
+    - It still can’t decide what matters to you, win over the people who have to use the thing, or answer for the result.
+    - So that’s what we send people to do. We start with the relationship, because it’s what makes the rest go quickly.
 products:
-  title: See what you would be buying
-  text: Three of the fifteen, with example data. Try them.
+  title: Have a go
+  text: Three of the fifteen, with example data. You can’t break them.
   items:
     - id: control
       question: Who approved this change?
@@ -35,6 +35,9 @@ products:
 store:
   title: The Amp Store
   text: Fifteen products on one platform, so your data, sign-in and billing stay in one place.
+assistant:
+  title: Works with the AI you already use
+  text: You may not need another screen. Ask the assistant you already have, and it uses our products on your behalf, with your permission and nobody else’s.
 sectors:
   title: Where we work
 gcloud:
@@ -42,7 +45,7 @@ gcloud:
   text: Start with our consulting. We are on G-Cloud 15 for cloud support services, and everything an evaluator needs is on one page.
 engagements:
   title: Where people usually start
-  text: Three pieces of work, each with an end date, a price agreed up front and a product your team keeps.
+  text: Three pieces of work, named after what they do. Each has an end date, a price agreed up front and something your team keeps.
 people:
   title: Who you will work with
   text: The people who sell you the work are the people who do it.
@@ -50,4 +53,4 @@ thinking:
   title: Thinking
 close:
   title: Tell us what you’re trying to fix.
-  text: The first call is thirty minutes, without slides. If we’re not the right people, we’ll say so.
+  text: Thirty minutes, no slides. Bring the messy version. If we’re not the right people, we’ll say so.

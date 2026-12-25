@@ -23,6 +23,7 @@ needs: "Read access to one code repository, and someone who can sign for the wor
 instead:
   when: "you want to check code against rules, without quotes or signatures"
   product: "standards"
+ask: "Which changes are waiting for a signature?"
 related:
   - "standards"
   - "workbench"

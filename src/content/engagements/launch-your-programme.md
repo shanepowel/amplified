@@ -1,5 +1,8 @@
 ---
-name: "The Forge"
+name: "Launch your programme"
+method: "The Forge"
+phase: "The four weeks before delivery begins"
+first: "In week one we settle who decides what, which is the argument most programmes put off."
 order: 3
 weeks: 4
 length: "Four weeks"
@@ -13,7 +16,7 @@ checks:
   - "You are launching a major programme in a regulated sector or in government in the next four to twelve weeks."
   - "Getting governance, suppliers or cadence wrong would mean regulatory exposure, disputes or board scrutiny."
   - "You are the accountable owner, and you can lock decisions before delivery starts."
-problem: "Most large programmes are still working themselves out three months after delivery was meant to begin. Governance is half defined, the supplier model has flaws nobody has named, and decisions that belonged at launch are being made badly under pressure. The Forge settles them in the four weeks before you start."
+problem: "Three months in, most large programmes are still working out how they work. Governance is half defined. The supplier model has a flaw everyone knows about and nobody has said out loud. We spend four weeks having those conversations early, while they are still cheap."
 deliverables:
   - "Governance design: decision rights, escalation, board cadence and reporting"
   - "An operating model across delivery, suppliers, risk and assurance"

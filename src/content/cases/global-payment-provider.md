@@ -33,5 +33,5 @@ results:
   - "Stronger cohesion across the merged organisation"
   - "Over 12% higher productivity within four months"
 close: "The governance and delivery model was ratified by the board during the engagement."
-engagement: "squad-blueprint"
+engagement: "shape-your-teams"
 ---
