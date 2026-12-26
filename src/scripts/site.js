@@ -29,10 +29,13 @@ export function start() {
   $('[data-scrim]', hd).addEventListener('click', () => show(null), on);
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { const b = open; if (hd.contains(document.activeElement)) b.focus(); show(null); } }, on);
   hd.addEventListener('focusout', (e) => { if (open && e.relatedTarget && !hd.contains(e.relatedTarget)) show(null); }, on);
-  // Products menu: the picture follows whichever product you are on
-  const pic = $('[data-peek-img]', hd), wake = () => { if (!pic.getAttribute('src')) pic.src = pic.dataset.src; };
-  $('[data-panel=p-products]', hd).addEventListener('pointerenter', wake, on); $('[data-panel=p-products]', hd).addEventListener('focus', wake, on);
-  $$('[data-peek]', hd).forEach((a) => ['pointerenter', 'focus'].forEach((ev) => a.addEventListener(ev, () => { const src = `/media/scr-${a.dataset.peek}.webp`; if (pic.getAttribute('src') !== src) pic.src = src; $('[data-peek-name]', hd).textContent = $('b', a).textContent; $('[data-peek-line]', hd).textContent = a.dataset.line; }, on)));
+  // Shelf panes, in the menu and on the home page: the object and the line follow whichever product you are on
+  $$('[data-shelfpane]').forEach((pane) => {
+    const pic = $('[data-peek-img]', pane), line = $('[data-peek-line]', pane), src = (id) => `/media/s-${id}${'big' in pic.dataset ? '' : '-400'}.webp`; let ready = false, want;
+    const wake = () => { if (ready) return; ready = true; $$('[data-peek]', pane).forEach((a) => { new Image().src = src(a.dataset.peek); }); }; // about 5 KB each, fetched once someone shows interest
+    pane.addEventListener('pointerenter', wake, on);
+    $$('[data-peek]', pane).forEach((a) => ['pointerenter', 'focus'].forEach((ev) => a.addEventListener(ev, async () => { wake(); want = a; const n = new Image(); n.src = src(a.dataset.peek); await n.decode().catch(() => {}); if (want !== a) return; pic.src = n.src; line.textContent = a.dataset.line; }, on)));
+  });
 
   // Search: by name, by problem or by the words people actually use. Opens with / or Ctrl K
   const find = $('#find'), q = $('#fq'), out = $('#fr'); let all = null, hits = [], sel = 0;

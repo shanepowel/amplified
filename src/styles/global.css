@@ -40,4 +40,4 @@ main:focus{outline:none}
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.24s;animation-timing-function:ease}
 ::view-transition-group(*){animation-duration:.42s;animation-timing-function:var(--inout)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}@view-transition{navigation:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}@view-transition{navigation:none}}

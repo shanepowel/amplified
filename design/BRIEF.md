@@ -62,3 +62,13 @@
 - **One set of parts:** shared components have their own page, and the look is published as files so the products can wear it. Forms follow GOV.UK patterns.
 - **Homepage order:** products still lead. The three services moved up to fourth, straight after the results and what we believe.
 - **Sixteen products.** Style joins the Build shelf. Its mark is one shape used twice, because that is its job. Shelves no longer have to hold the same number of products.
+
+## Version 6, December 2026: one thing at a time
+
+- **Why:** the store listed the same sixteen products up to four times on one page (ten statements, the wall, "Look inside", the sets), and the menu and the home page listed them again. The words were fine. There were too many of them at once.
+- **The store is a stage:** choose a shelf, then a product, and see one object at full size with one line about it. "Look inside" swaps the object for its screen. The wall, the "Look inside" section and the sets are gone; their content lives on the stage, in "Start from the problem" and on each product page.
+- **Nothing is hidden from people who want a list:** "All sixteen" shows every product with its line, as plain text.
+- **Signature, in small:** each object arrives as two halves that slide together, like the logo. It runs only when someone chooses a product, and not at all with reduced motion on.
+- **Shelves look the same everywhere:** three blocks of colour with names only, in the Products menu, on the home page, in the phone menu and at the top of the stage. Point at a name and its object appears.
+- **Header:** four links instead of five (Thinking moved to the footer, the phone menu and search). Search is a visible question. Book a call is a solid block built into the corner.
+- **Directions considered on paper, not prototyped:** (A) one product on a stage; (B) one long wall you scroll sideways, which hides how much is left and is awkward with a keyboard; (C) a plain index with a picture on hover, which is calm but wastes the objects and has no equivalent on a phone. A was built, and C survives as "All sixteen".

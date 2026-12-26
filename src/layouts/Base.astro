@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import font from '@fontsource-variable/kumbh-sans/files/kumbh-sans-latin-wght-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { settings, logo, plain } from '../data/site';
@@ -17,6 +18,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
 <link rel="canonical" href={url}>
 <meta property="og:title" content={full}><meta property="og:description" content={desc}><meta property="og:type" content="website"><meta property="og:url" content={url}><meta property="og:image" content={new URL(share, Astro.site)}>
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#F1E5F3">
+<link rel="preload" href={font} as="font" type="font/woff2" crossorigin>
 <link rel="icon" href={logo.icon} type="image/svg+xml">
 <script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: settings.name, url: Astro.site, email: settings.email, description: settings.description, address: { '@type': 'PostalAddress', streetAddress: '7 Bell Yard', addressLocality: 'London', postalCode: 'WC2A 2JR', addressCountry: 'GB' } })} />
 <script type="speculationrules" is:inline>{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/admin/*"}}]},"eagerness":"moderate"}]}</script>

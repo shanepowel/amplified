@@ -112,7 +112,7 @@ The search box reads `/find.json`, made with the site. Words people use that the
 
 ## The Amp Store
 
-- Wording, the "which sounds like you?" answers and the sets are in `src/content/site/store.yaml`. Put text with a comma in quotes.
+- Wording, the "Start from the problem" answers are in `src/content/site/store.yaml`. Put text with a comma in quotes.
 - Shelf pictures are `public/media/s-<product>.webp` (800px) and `s-<product>-400.webp`. Each sits on the shelf's exact colour, so they join up without a seam.
 - The shortlist is `src/scripts/store.js`. It lives in the visitor's browser; a shared link carries the list in its address.
 

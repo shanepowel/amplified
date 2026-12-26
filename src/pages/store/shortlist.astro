@@ -26,4 +26,6 @@ thead th{font-weight:400;padding:0 20px 22px 0;vertical-align:top}.im{display:bl
 table,thead,tbody{display:block;width:max(100%,calc(var(--n,2)*172px));min-width:0!important}tr{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));max-width:none}thead>tr>td{display:none}thead th,tbody td{min-width:0;padding-right:16px}tbody th{grid-column:1/-1;width:auto;position:static;padding:14px 0 0}tbody th span{position:sticky;left:0}tbody td{border:0;padding-top:4px}}
 @media (max-width:620px){.same ul{grid-template-columns:minmax(0,1fr)}}
 @media print{.go,.pick,.rm,.note{display:none!important}.top{padding:0 0 16px}h1{font-size:28pt}.tw{overflow:visible;padding:0}table{font-size:9pt}.im{max-width:90px}tr{break-inside:avoid}.same{padding:16px 0}:global(header.hd),:global(footer){display:none!important}thead th,tbody td{min-width:0}}
+/* The list is only known in the browser, so hold the page until it is drawn. Stops it jumping as it loads. */
+@media (scripting:enabled){[data-compare]:not([data-ready]){visibility:hidden;min-height:100svh}}
 </style>
