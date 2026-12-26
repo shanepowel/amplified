@@ -15,8 +15,9 @@ collections:
     fields:
       - { name: name, label: "Name (after “Amplified”)", widget: string }
       - { name: order, label: "Order in the store", widget: number }
-      - { name: shelf, label: "Shelf", widget: select, options: [{label: "Build software", value: build}, {label: "Run operations", value: run}, {label: "Answer people", value: answer}] }
+      - { name: shelf, label: "Shelf", widget: select, options: [{label: "Build with AI", value: build}, {label: "Run operations", value: run}, {label: "Help people", value: answer}] }
       - { name: line, label: "One line for the store", widget: string }
+      - { name: tag, label: "Two or three words for the menu", widget: string }
       - { name: available, label: "Available now", widget: boolean }
       - { name: price, label: "Price (nothing shows while this is empty)", widget: string, required: false }
       - { name: screenshot, label: "Real screenshot (replaces the drawn screen)", widget: image, required: false }
@@ -135,10 +136,8 @@ collections:
         fields:
           - { name: text, label: "Introduction", widget: text }
           - { name: ask, label: "Question above the choices", widget: string }
+          - { name: next, label: "Line beside the choices", widget: text }
           - { name: needs, label: "What a visitor might say", widget: list, fields: [{ name: id, label: "Short id (used in links)", widget: string }, { name: says, label: "They say", widget: string }, { name: answer, label: "We point them to", widget: text }, { name: products, label: "Products, best first", widget: relation, collection: products, search_fields: [name], display_fields: [name], value_field: "{{slug}}", multiple: true }] }
-          - { name: inside, label: "Look inside", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }
-          - { name: together, label: "Sets: heading", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }
-          - { name: sets, label: "Sets", widget: list, fields: [{ name: name, label: "Name", widget: string }, { name: text, label: "Who it is for", widget: text }, { name: steps, label: "Three products, in order", widget: list, fields: [{ name: product, label: "Product", widget: relation, collection: products, search_fields: [name], display_fields: [name], value_field: "{{slug}}" }, { name: does, label: "What it does in the set", widget: string }] }] }
           - { name: included, label: "Included with every product", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: items, label: "Items", widget: list, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }] }
       - name: how
         label: How we work

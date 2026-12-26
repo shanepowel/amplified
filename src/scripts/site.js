@@ -6,40 +6,55 @@ export function start() {
   const stop = new AbortController(), on = { signal: stop.signal }; clean.push(() => stop.abort());
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  // Header: stays put, and turns white once the page moves
-  const hd = $('[data-header]'), hero = $('[data-hero]');
-  const bar = () => hd.toggleAttribute('data-solid', scrollY > 24);
-  addEventListener('scroll', bar, { ...on, passive: true }); bar();
+  // Header: steps out of the way going down the page, and comes straight back going up
+  const hd = $('[data-header]'), hero = $('[data-hero]'); let lastY = scrollY;
+  const bar = () => { const y = Math.max(0, scrollY), d = y - lastY; if (Math.abs(d) < 8) return; lastY = y; hd.toggleAttribute('data-away', d > 0 && y > 320 && !open); };
+  addEventListener('scroll', bar, { ...on, passive: true });
+  // The logo's two corners close around the word you point at, then return to the page you are on
+  const row = $('[data-links]', hd), cn = $('[data-corners]', hd), words = $$(':scope > li > :is(a,button)', row);
+  const frame = (w) => { cn.toggleAttribute('data-on', !!w); if (w) { cn.style.setProperty('--a', `${w.offsetLeft + 2}px`); cn.style.setProperty('--b', `${w.offsetLeft + w.offsetWidth - 13}px`); } };
+  const home = () => frame(tabs.find((t) => t === open) || words.find((w) => w.matches('[aria-current],.on')));
   // Header menus: click or keyboard opens them; a mouse resting on the word does too
-  const tabs = $$('[data-panel]', hd); let wait, open = null;
+  const tabs = $$('[data-panel]', hd), tray = $('[data-tray]', hd); let wait, open = null;
   const show = (b) => {
     if (b === open) return; hd.toggleAttribute('data-swap', !!(b && open)); open = b; hd.toggleAttribute('data-open', !!b);
-    tabs.forEach((t) => { const p = document.getElementById(t.dataset.panel), yes = t === b; t.setAttribute('aria-expanded', String(yes)); p.toggleAttribute('data-on', yes); p.inert = !yes; });
+    tabs.forEach((t) => { const p = document.getElementById(t.dataset.panel), yes = t === b; t.setAttribute('aria-expanded', String(yes)); p.toggleAttribute('data-on', yes); p.inert = !yes; if (yes) { tray.style.setProperty('--full', `${p.offsetHeight}px`); tray.style.setProperty('--open', `${p.offsetHeight}px`); } });
+    if (!b) tray.style.setProperty('--open', '0px'); home();
   };
   const soon = (f, ms) => { clearTimeout(wait); wait = setTimeout(f, ms); }; let pinned = false; // a menu opened by click or key stays until it is dismissed; one opened by hover closes when the mouse leaves
   tabs.forEach((t) => {
     t.addEventListener('click', () => { clearTimeout(wait); const shut = open === t && pinned; pinned = !shut; show(shut ? null : t); }, on);
     t.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') soon(() => { pinned = false; show(t); }, open ? 60 : 130); }, on);
   });
-  $$('.logo, .desk > ul > li > a', hd).forEach((a) => a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && open) soon(() => pinned || show(null), 160); }, on));
+  $$('.logo, .l > li > a, .find, .talk', hd).forEach((a) => a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && open) soon(() => pinned || show(null), 160); }, on));
   hd.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') soon(() => pinned || show(null), 220); }, on);
   hd.addEventListener('pointerenter', () => { if (open) clearTimeout(wait); }, on);
   $$('[data-pane]', hd).forEach((p) => p.addEventListener('pointerenter', () => clearTimeout(wait), on));
   $('[data-scrim]', hd).addEventListener('pointerenter', () => soon(() => pinned || show(null), 160), on);
   $('[data-scrim]', hd).addEventListener('click', () => show(null), on);
+  // The menus sit after the links in the page, so Tab is led from the word into its menu, and out again to the next word
+  hd.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab' || !open) return; const now = document.activeElement, links = $$('a,button', document.getElementById(open.dataset.panel)), t = open, next = words[words.indexOf(t) + 1];
+    const to = now === t && !e.shiftKey ? links[0] : now === links[0] && e.shiftKey ? t : now === links.at(-1) && !e.shiftKey ? next : null;
+    if (to) { e.preventDefault(); if (to === next) show(null); to.focus(); }
+  }, on);
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { const b = open; if (hd.contains(document.activeElement)) b.focus(); show(null); } }, on);
   hd.addEventListener('focusout', (e) => { if (open && e.relatedTarget && !hd.contains(e.relatedTarget)) show(null); }, on);
-  // Products menu: the picture follows whichever product you are on
-  const pic = $('[data-peek-img]', hd), wake = () => { if (!pic.getAttribute('src')) pic.src = pic.dataset.src; };
-  $('[data-panel=p-products]', hd).addEventListener('pointerenter', wake, on); $('[data-panel=p-products]', hd).addEventListener('focus', wake, on);
-  $$('[data-peek]', hd).forEach((a) => ['pointerenter', 'focus'].forEach((ev) => a.addEventListener(ev, () => { const src = `/media/scr-${a.dataset.peek}.webp`; if (pic.getAttribute('src') !== src) pic.src = src; $('[data-peek-name]', hd).textContent = $('b', a).textContent; $('[data-peek-line]', hd).textContent = a.dataset.line; }, on)));
+  words.forEach((w) => ['pointerenter', 'focus'].forEach((ev) => w.addEventListener(ev, () => frame(w), on))); row.addEventListener('pointerleave', home, on); row.addEventListener('focusout', home, on); home(); document.fonts?.ready.then(home);
+  // Shelf panes, in the menu and on the home page: the object follows whichever product you are on
+  $$('[data-shelfpane]').forEach((pane) => {
+    const pic = $('[data-peek-img]', pane), src = (id) => `/media/s-${id}${'big' in pic.dataset ? '' : '-400'}.webp`; let ready = false, want;
+    const wake = () => { if (ready) return; ready = true; $$('[data-peek]', pane).forEach((a) => { new Image().src = src(a.dataset.peek); }); }; // about 5 KB each, fetched once someone shows interest
+    pane.addEventListener('pointerenter', wake, on);
+    $$('[data-peek]', pane).forEach((a) => ['pointerenter', 'focus'].forEach((ev) => a.addEventListener(ev, async () => { wake(); want = a; const n = new Image(); n.src = src(a.dataset.peek); await n.decode().catch(() => {}); if (want !== a) return; pic.src = n.src; }, on)));
+  });
 
   // Search: by name, by problem or by the words people actually use. Opens with / or Ctrl K
   const find = $('#find'), q = $('#fq'), out = $('#fr'); let all = null, hits = [], sel = 0;
   const draw = () => {
     const words = q.value.toLowerCase().split(/[^a-z0-9]+/).filter((x) => x.length > 1 && !/^(the|and|our|we|is|to|of|in|for|my|it|are|do|how|what|who|can|with|on)$/.test(x));
     hits = !words.length ? all.filter((r) => ['Service', 'Buying'].includes(r.k) || ['control', 'jobs', 'answers'].includes(r.i))
-      : all.map((r) => { let n = 0; for (const x of words) { const st = x.length > 4 ? x.replace(/(ing|ed|es|s)$/, '') : x, T = r.t.toLowerCase(), D = r.d.toLowerCase(), W = ` ${r.w.toLowerCase()}`; n += T.includes(st) ? 8 : D.includes(st) ? 4 : W.includes(' ' + st) ? 2 : -0.8; } return [n + (r.k === 'Product' ? 0.6 : r.k === 'Article' ? -1 : 0), r]; }).filter((x) => x[0] > 0.6).sort((a, b) => b[0] - a[0]).map((x) => x[1]).slice(0, 7);
+      : all.map((r) => { let n = 0; for (const x of words) { const st = x.length > 4 ? x.replace(/(ing|ed|es|s)$/, '') : x, T = r.t.toLowerCase(), D = r.d.toLowerCase(), W = ` ${r.w.toLowerCase()}`; n += T.includes(st) ? 8 : D.includes(st) ? 4 : W.includes(' ' + st) ? 2 : -0.8; } return [n + (r.k === 'Product' ? 2.6 : r.k === 'Article' ? -1 : 0), r]; }).filter((x) => x[0] > (x[1].k === 'Product' ? 2.6 : 0.6)).sort((a, b) => b[0] - a[0]).map((x) => x[1]).slice(0, 7);
     sel = 0; out.replaceChildren(...hits.map((r, i) => { const li = document.createElement('li'), a = document.createElement('a'), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }; li.id = `f${i}`; li.setAttribute('role', 'option'); a.href = r.h; a.tabIndex = -1; const im = el('img', r.i ? '' : 'sy'); im.src = r.i ? `/media/g-${r.i}-450.webp` : '/brand/mark-coral-purple.svg'; im.alt = ''; a.append(im, el('b', '', r.t), el('span', 'd', r.d), el('span', 'k', r.k)); li.append(a); li.addEventListener('pointermove', () => { if (sel !== i) { sel = i; mark(); } }); return li; }));
     if (!hits.length) out.append(Object.assign(document.createElement('li'), { className: 'none', textContent: 'Nothing matches that. Try one word, such as invoices, audit or helpdesk.' }));
     $('[data-count]', find).textContent = hits.length ? `${hits.length} results` : 'No results'; mark();

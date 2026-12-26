@@ -7,5 +7,5 @@ const { id, name, words = false } = Astro.props;
 .plus{display:grid;place-items:center;width:44px;height:44px;flex:none;color:inherit;transition:background-color .16s ease,color .16s ease,opacity .16s ease,transform .16s var(--out)}.plus:active{transform:scale(.92)}.plus svg{grid-area:1/1}.plus .t{stroke-dasharray:26;stroke-dashoffset:26;transition:stroke-dashoffset .22s var(--out)}.plus .p{transition:opacity .12s ease}
 .plus[aria-pressed=true]{background:var(--ink);color:#fff}.build .plus[aria-pressed=true]{background:#fff;color:var(--ink)}.plus[aria-pressed=true] .p{opacity:0}.plus[aria-pressed=true] .t{stroke-dashoffset:0}
 @media (hover:hover){.plus:not([aria-pressed=true]):hover{background:color-mix(in srgb,currentColor 16%,transparent)}}
-.plus.words{display:inline-flex;align-items:center;width:auto;min-height:60px;height:60px;padding:0 26px 0 12px;font-weight:600;letter-spacing:-.012em;box-shadow:inset 0 0 0 1.5px currentColor}.plus.words[aria-pressed=true]{box-shadow:none}
+.plus.words{display:inline-flex;align-items:center;width:auto;min-height:52px;height:52px;padding:0 26px 0 12px;font-weight:600;letter-spacing:-.012em;box-shadow:inset 0 0 0 1.5px currentColor}.plus.words[aria-pressed=true]{box-shadow:none}
 </style>

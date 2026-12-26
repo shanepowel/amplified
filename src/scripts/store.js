@@ -1,4 +1,4 @@
-// The shortlist, and the "which sounds like you?" finder. The list lives in the visitor's own browser.
+// The stage, the shortlist and the problem finder. The list lives in the visitor's own browser.
 const KEY = 'amplified-shortlist';
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 export function startStore(on) {
@@ -39,20 +39,29 @@ export function startStore(on) {
   // If the browser won't let us copy, show the link to copy by hand
   function prompt2(b, l) { const i = Object.assign(document.createElement('input'), { value: l, readOnly: true, className: 'lk' }); i.setAttribute('aria-label', 'Link to this shortlist'); b.replaceWith(i); i.select(); }
 
-  // Which of these sounds like you?
-  const told = $('[data-told]'), wall = $('[data-wall]');
-  if (told) {
-    const picks = $$('[data-need]'); let now = null;
-    const show = (id) => {
-      now = id; const b = picks.find((x) => x.dataset.need === id), ids = b ? b.dataset.for.split(' ') : null;
-      picks.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); told.hidden = !b; $$('[data-answer]', told).forEach((a) => (a.hidden = a.dataset.answer !== id));
-      $$('[data-item]', wall).forEach((li) => li.toggleAttribute('data-off', !!ids && !ids.includes(li.dataset.item)));
-      $$('[data-shelf]', wall).forEach((s) => s.toggleAttribute('data-shut', !!ids && !$$('[data-item]:not([data-off])', s).length));
-    };
-    const go = (id) => { const u = new URL(location.href); id ? u.searchParams.set('for', id) : u.searchParams.delete('for'); history.replaceState(null, '', u); if (document.startViewTransition && !still.matches) document.startViewTransition(() => show(id)); else show(id); };
-    picks.forEach((b) => b.addEventListener('click', () => { go(now === b.dataset.need ? null : b.dataset.need); b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: still.matches ? 'auto' : 'smooth' }); }, on));
-    $$('[data-all]', told).forEach((b) => b.addEventListener('click', () => { const p = picks.find((x) => x.dataset.need === now); go(null); p?.focus({ preventScroll: true }); }, on));
-    const first = new URL(location.href).searchParams.get('for'); if (picks.some((x) => x.dataset.need === first)) show(first);
+  // Tabs. Click, or use the arrow keys, Home and End.
+  const tabs = (row, done = () => {}) => {
+    const t = $$('[role=tab]', row), go = (b, focus) => { t.forEach((x) => { const yes = x === b; x.setAttribute('aria-selected', String(yes)); x.tabIndex = yes ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !yes; }); if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: b.offsetLeft - row.offsetLeft - 20, behavior: still.matches ? 'auto' : 'smooth' }); if (focus) b.focus({ preventScroll: true }); done(b); };
+    t.forEach((x, i) => { x.addEventListener('click', () => go(x), on); x.addEventListener('keydown', (e) => { const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], n = k ? (i + k + t.length) % t.length : e.key === 'Home' ? 0 : e.key === 'End' ? t.length - 1 : -1; if (n >= 0) { e.preventDefault(); go(t[n], true); } }, on); });
+    return go;
+  };
+  // The stage: a shelf, then a product. The address follows, so any product can be linked to, such as /store/#jobs
+  const stage = $('[data-stage]');
+  if (stage) {
+    let quiet = true; const mark = (id) => { if (!quiet) history.replaceState(null, '', `${location.pathname}${location.search}#${id}`); };
+    const warm = (id) => $$(`#${id} .ob img`).forEach((i) => (i.loading = 'eager')); // about 12 KB a picture
+    const shelf = tabs($('.shelves', stage), (b) => { warm(b.dataset.shelf); mark(b.dataset.shelf); });
+    const pick = {}; $$('.rail [role=tablist]', stage).forEach((r) => { const go = tabs(r, (b) => mark(b.dataset.prod)); $$('[data-prod]', r).forEach((b) => (pick[b.dataset.prod] = () => { shelf($(`[data-shelf="${b.closest('.shelf').id}"]`, stage)); go(b); })); });
+    const open = () => { const id = location.hash.slice(1), b = $$('[data-shelf]', stage).find((x) => x.dataset.shelf === id); quiet = true; if (b) shelf(b); else if (pick[id]) { pick[id](); stage.scrollIntoView({ block: 'center' }); } quiet = false; };
+    addEventListener('hashchange', open, on); open();
+    const look = $$('[data-look]', stage); look.forEach((b) => b.addEventListener('click', () => { const yes = stage.toggleAttribute('data-inside'); look.forEach((x) => { x.setAttribute('aria-pressed', String(yes)); }); if (yes && matchMedia('(max-width:860px)').matches) $('.in', b.closest('.one')).scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' }); }, on));
+    (window.requestIdleCallback || setTimeout)(() => warm($('.shelf:not([hidden])', stage)?.id || 'build'));
   }
-  draw();
+  // Start from the problem. Old links such as /store/?for=on-site still open on the right answer.
+  const start = $('[data-start]');
+  if (start) {
+    let quiet = true; const go = tabs($('[role=tablist]', start), (b) => { if (quiet) return; const u = new URL(location.href); u.searchParams.set('for', b.dataset.need); u.hash = ''; history.replaceState(null, '', u); });
+    const first = $$('[data-need]', start).find((x) => x.dataset.need === new URL(location.href).searchParams.get('for')); if (first) { go(first); start.scrollIntoView(); } quiet = false;
+  }
+  draw(); page?.setAttribute('data-ready', '');
 }

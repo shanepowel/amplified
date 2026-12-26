@@ -3,6 +3,7 @@ name: "Members"
 order: 9
 shelf: "run"
 line: "Check a benefit or membership with one scan."
+tag: "Memberships"
 available: true
 headline: "Membership and benefits, checked with one scan"
 intro: "Give people what they are entitled to without a plastic card, a paper voucher or a spreadsheet at the till. Members checks a QR code and knows what this person can have today."

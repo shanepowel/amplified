@@ -1,5 +1,6 @@
 text: Sixteen products, each built for one job. People who have done it before set yours up and train your team.
-ask: Which of these sounds like you?
+ask: Start from the problem
+next: Start with one. If you add the next, it picks up what the first already knows.
 # What a visitor might say, and what we would point them to. The first product is the one to start with.
 needs:
   - id: jobs-money
@@ -42,31 +43,6 @@ needs:
     says: Our products don’t look related
     answer: That is Style. It reads your code, shows where the look has drifted and lets you set it once. Standards does the same job for how the code is written.
     products: [style, standards]
-inside:
-  title: Look inside
-  text: Every product, with example data. You can try three of them yourself.
-together:
-  title: Some of them feed each other
-  text: Start with one. If you add the next, it picks up what the first already knows.
-sets:
-  - name: Answering people
-    text: For service desks, membership teams and anyone running a shared inbox.
-    steps:
-      - { product: knowledge, does: "holds the pages, written once" }
-      - { product: answers, does: "replies from them, and says when it can’t" }
-      - { product: desk, does: "sends the rest to the right team" }
-  - name: Work on site
-    text: For contractors, hire firms and specialist trades.
-    steps:
-      - { product: jobs, does: "wins the work and schedules it" }
-      - { product: safety, does: "opens a site from the job" }
-      - { product: answers, does: "answers questions about the job" }
-  - name: Building with AI
-    text: For engineering teams, and the people who answer for them.
-    steps:
-      - { product: standards, does: "sets the rules a change must meet" }
-      - { product: workbench, does: "shows them beside the code" }
-      - { product: control, does: "records who approved the result" }
 included:
   title: Included with every product
   items:

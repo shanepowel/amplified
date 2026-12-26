@@ -3,6 +3,7 @@ name: "Spend"
 order: 10
 shelf: "run"
 line: "Show why you chose a supplier and what they charged."
+tag: "Supplier checks"
 available: true
 headline: "Defend every spending decision"
 intro: "When an auditor asks why a supplier was chosen, the answer is usually spread over inboxes and spreadsheets. Spend builds the file while the decision is being made, so it is ready when somebody asks."

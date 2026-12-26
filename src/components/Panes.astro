@@ -1,0 +1,24 @@
+---
+// The three shelves as three blocks of colour. Point at a name and its object takes the pane.
+// Used in the Products menu and on the home page, so the way in always looks the same.
+import { products, shelves } from '../data/site';
+const { size = 'menu' } = Astro.props; const here = Astro.url.pathname; const H = size === 'page' ? 'h3' : 'p';
+---
+<div class:list={['panes', size]}>{shelves.map((s) => { const kin = products.filter((p) => p.data.shelf === s.id), at = kin.find((p) => here === `/store/${p.id}/`) ?? kin[0]; return <div class={s.id} data-shelfpane style={`--bg:${s.bg}`}>
+  <H class="h"><a href={`/store/#${s.id}`}>{s.name}</a></H>
+  <ul>{kin.map((p) => <li><a href={`/store/${p.id}/`} data-peek={p.id} aria-current={here === `/store/${p.id}/` ? 'page' : undefined}><b>{p.data.name}</b><span>{p.data.tag}{!p.data.available && ', soon'}</span></a></li>)}</ul>
+  <img src={`/media/s-${at.id}${size === 'page' ? '' : '-400'}.webp`} alt="" width="400" height="400" loading="lazy" data-peek-img data-big={size === 'page' ? '' : undefined}>
+</div>; })}</div>
+<style>
+.panes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.panes>div{position:relative;background:var(--bg);padding:20px 20px 18px 22px;overflow:hidden;min-width:0;color:var(--ink)}.panes>.build{color:#fff}
+.h{position:relative;z-index:1;font-size:1rem;font-weight:600;line-height:1.3;margin-bottom:6px}.h a{display:inline-flex;align-items:center;min-height:32px;text-decoration:none}
+ul{position:relative;z-index:1;width:fit-content}li a{display:block;padding:6px 16px 7px 0;text-decoration:none}b{display:block;font-weight:400;font-size:1.25rem;line-height:1.1;letter-spacing:-.04em}li span{display:block;font-size:.9375rem;line-height:1.3;white-space:nowrap}
+[aria-current] b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+img{position:absolute;right:-7%;bottom:-3%;width:min(66%,310px);pointer-events:none}
+.page{gap:0}.page>div{padding:clamp(28px,2.8vw,44px) 24px clamp(26px,2.4vw,38px) clamp(20px,2vw,32px);min-height:clamp(480px,38vw,600px)}.page>div:first-child{padding-left:var(--pad)}.page .h{font-size:var(--t-s);font-weight:400;letter-spacing:-.035em;margin-bottom:12px}
+.page img{width:min(72%,430px);right:-10%;bottom:1%}
+@media (hover:hover){.h a:hover,li a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}}
+@media (max-width:1240px){.menu img{width:min(58%,310px)}}
+@media (max-width:980px){.page{grid-template-columns:minmax(0,1fr)}.page>div,.page>div:first-child{padding-inline:var(--pad);min-height:0}.page img{width:min(56%,360px);right:-5%;bottom:auto;top:50%;transform:translateY(-48%)}}
+</style>
