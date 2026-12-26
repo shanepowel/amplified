@@ -103,3 +103,9 @@ Every product also has a tag of two or three words for the menu, because a name 
 - **The two corners mean "you are here"** on every page: the header, the product rows, the problem finder and the sector list.
 - **The page ends as it begins.** The closing call and the footer are one floating slab, like the header.
 - **Lead with the products:** "We build AI products for regulated organisations, and our consultants set them up with your team."
+
+## Version 9, December 2026: nothing we can't show
+
+- **Every document we point to has a link.** The old source lists named reports that were wrong, vague or could not be found. They are now two to four real documents under "Further reading", because that is what they are. The build refuses an entry without a link.
+- **Facts carry a date.** An article whose facts change shows when it was updated.
+- **We don't hold up other people's programmes as wins** unless the public record agrees.

@@ -23,12 +23,14 @@ faq:
     answer: "A PO Community of Practice is a structured peer learning environment that provides ongoing support, challenge, and shared knowledge between POs operating in similar governance-heavy contexts. It differs from a social group or ad hoc meeting. It is facilitated, focused on shared challenges like governance navigation and regulatory compliance, and includes contributions from governance and regulatory functions. Organisations that invest in this consistently develop PO capability faster and sustain it more effectively than those relying on training alone."
   - question: "How long does it take to develop effective PO capability in a governance-heavy environment?"
     answer: "The training component of PO capability development can be delivered in days or weeks. But the capability to operate effectively as a PO in a governance-heavy environment typically takes six to twelve months of practise, coaching, and peer learning to develop. The gap between completing training and operating effectively in role is where most PO development programmes fail to invest, the coaching and peer learning that bridges that gap is as important as the training itself."
+updated: 2026-12-26
 sources:
-  - label: "Scrum.org Professional Scrum Product Owner Standards (2024)"
-  - label: "Agile Business Consortium: Agile in Public Sector (2024)"
-  - label: "Cabinet Office Government Digital Service: Product Management in Government (2024)"
-  - label: "CIPD Learning and Development in Complex Organisations (2024)"
-  - label: "Infrastructure and Projects Authority: Digital Delivery Capability (2024)"
+  - label: "The Scrum Guide (2020)"
+    url: "https://scrumguides.org/scrum-guide.html"
+  - label: "Government Digital and Data Profession: Product manager role and skills"
+    url: "https://ddat-capability-framework.service.gov.uk/role/product-manager"
+  - label: "GOV.UK: Service Standard"
+    url: "https://www.gov.uk/service-manual/service-standard"
 ---
 ## Why the Standard Product Owner Model Fails
 

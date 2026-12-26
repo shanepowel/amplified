@@ -23,11 +23,14 @@ faq:
     answer: "The most common failure point is the squad-to-programme interface, the gap between the information squads generate naturally (burndown charts, sprint reviews) and the information programme governance consumes (RAG status, RAID logs, milestone trackers). Without a translation layer designed in from the start, this gap produces the conflict pattern where the PMO and delivery teams end up operating in entirely separate worlds."
   - question: "How should organisations sequence a structured agile adoption?"
     answer: "The correct sequence is: design the governance interface first, train both delivery teams and PMO leads second, pilot in one workstream third, learn and adapt before scaling fourth, and then scale the model, not just the squads, across the programme. Organisations that reverse this sequence, starting with squads and adding governance later, consistently produce larger versions of the same conflict."
+updated: 2026-12-26
 sources:
-  - label: "Agile Business Consortium: Agile in Regulated Environments (2024)"
-  - label: "Cabinet Office Government Functional Standard GovS 002: Project Delivery (2023)"
-  - label: "PMI Pulse of the Profession: Hybrid Project Management (2024)"
-  - label: "Infrastructure and Projects Authority: Transforming Infrastructure Performance (2023)"
+  - label: "Government Functional Standard GovS 002: Project Delivery, version 2.1 (2025)"
+    url: "https://www.gov.uk/government/publications/project-delivery-functional-standard"
+  - label: "Project Management Institute: Pulse of the Profession 2024: The Future of Project Work"
+    url: "https://www.pmi.org/learning/thought-leadership/pulse/future-of-project-work"
+  - label: "HM Treasury: Agile digital and IT projects: clarification of business case guidance (updated 2023)"
+    url: "https://www.gov.uk/government/publications/the-green-book-appraisal-and-evaluation-in-central-government/agile-digital-and-it-projects-clarification-of-business-case-guidance"
 ---
 ## The Problem with "Going Agile"
 

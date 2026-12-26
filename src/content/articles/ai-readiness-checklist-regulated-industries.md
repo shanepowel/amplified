@@ -19,14 +19,16 @@ faq:
     answer: "Data governance readiness is consistently the most common blocker. Most organisations know broadly what data they have, but not specifically enough for AI purposes. Questions about data quality, lineage, legal permissions, and accountability often surface for the first time during AI readiness assessment, and they take longer to resolve than almost any other gap."
   - question: "Does the AI readiness checklist need to be completed before starting any AI work?"
     answer: "The checklist is not a gate that must be fully passed before any AI activity begins. It is a sequencing tool. Running it early tells you which conditions are met, which are partially met, and which are absent, and therefore what work needs to happen in what order before a full AI implementation can proceed responsibly."
+updated: 2026-12-26
 sources:
-  - label: "EU AI Act Risk Classification and Compliance Requirements (2024)"
-  - label: "ICO GDPR Guidance on AI and Automated Decision-Making (2024)"
-  - label: "DSIT AI Governance Framework (2024)"
-  - label: "FCA AI and Machine Learning in Financial Services (2024)"
-  - label: "OFGEM AI Guidance for Energy Sector (2024)"
-  - label: "NCSC AI Cyber Security Guidance (2024)"
-  - label: "Infrastructure and Projects Authority AI Adoption Guidance (2024)"
+  - label: "Information Commissioner's Office: Guidance on AI and data protection"
+    url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/"
+  - label: "Financial Conduct Authority: AI Update (2024)"
+    url: "https://www.fca.org.uk/publication/corporate/ai-update.pdf"
+  - label: "Government Digital Service: AI Playbook for the UK Government (2025)"
+    url: "https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government"
+  - label: "EU AI Act: what the 2026 amendments changed, and the new dates (artificialintelligenceact.eu)"
+    url: "https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/"
 ---
 ## Why Readiness Matters More Than Ambition
 
@@ -50,7 +52,7 @@ Data is the foundation of AI. Before any AI capability can be deployed responsib
 
 **Is your data quality sufficient?** AI systems are only as reliable as the data they are trained and operated on. Systematic data quality issues, missing values, inconsistent labelling, biased sampling, will produce AI outputs that are unreliable in ways that are often difficult to detect. Has your data been assessed for quality against the specific requirements of your intended AI use cases?
 
-**Do you have a data lineage record?** Can you trace any piece of data in your AI system back to its source? This is not just good practice. It is increasingly a regulatory requirement, particularly for high-risk AI applications under the EU AI Act.
+**Do you have a data lineage record?** Can you trace any piece of data in your AI system back to its source? This is good practice everywhere, and for high-risk systems covered by the EU AI Act it becomes a legal requirement, from December 2027 for most of them.
 
 **Who is accountable for data governance?** Is there a named individual with authority over data quality, data classification, and data access decisions? Is that accountability embedded in the governance structure, not just in the job description?
 
@@ -84,13 +86,13 @@ The regulatory landscape for AI in regulated industries is no longer nascent. In
 
 ### Questions to ask
 
-**Have you classified your AI applications under the EU AI Act?** The EU AI Act's risk classification system determines the conformity assessment requirements, the technical documentation obligations, and the prohibited practices that apply to your intended AI use cases. High-risk AI applications, which include many use cases in infrastructure, financial services, and public sector, carry substantial compliance requirements. Have your use cases been classified?
+**Have you classified your AI applications under the EU AI Act?** The EU AI Act's risk classification system determines the conformity assessment requirements, the technical documentation obligations, and the prohibited practices that apply to your intended AI use cases. High-risk AI applications, which include many use cases in infrastructure, financial services, and public sector, carry substantial compliance requirements. The Act applies to UK organisations that place AI systems on the EU market or whose output is used there, and [the main high-risk obligations now start in December 2027](https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/). Have your use cases been classified?
 
-**Have you mapped your plans against sector-specific AI guidance?** OFGEM has published AI guidance for energy sector organisations. The FCA has explainability requirements that apply to AI in financial services. GDS has AI delivery standards for public sector. NCSC has AI security guidelines for critical infrastructure. Has your AI plan been mapped against the guidance specific to your sector?
+**Have you mapped your plans against sector-specific AI guidance?** Ofgem has [guidance on ethical AI use in energy](https://www.ofgem.gov.uk/guidance/ethical-ai-use-energy-sector). The FCA has set out [how its existing rules apply to AI](https://www.fca.org.uk/publication/corporate/ai-update.pdf). The Government Digital Service publishes [an AI playbook for government](https://www.gov.uk/government/publications/ai-playbook-for-the-uk-government). The NCSC has [guidelines for secure AI system development](https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development) that apply in any sector. Has your AI plan been mapped against the guidance specific to your sector?
 
-**Do you have a position on explainability?** Can you explain how your AI system reaches its outputs, in terms that a regulator, a court, or an affected party could understand? For high-risk AI applications, explainability is not aspirational. It is required.
+**Do you have a position on explainability?** Can you explain how your AI system reaches its outputs, in terms that a regulator, a court, or an affected party could understand? For high-risk systems covered by the EU AI Act, transparency to the people using the system will be a legal duty.
 
-**Have you conducted a Data Protection Impact Assessment?** Where AI processes personal data, a DPIA is required under GDPR. Has this been completed for your intended use cases, and have the findings been addressed?
+**Have you conducted a Data Protection Impact Assessment?** UK GDPR requires a DPIA where processing is likely to result in a high risk to people, and [the use of AI with personal data](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/) will usually meet that test. Has this been completed for your intended use cases, and have the findings been addressed?
 
 **Are your AI suppliers compliant?** If you are deploying AI capabilities built by third parties, are those suppliers compliant with applicable regulatory requirements? What due diligence has been conducted, and how is ongoing compliance monitored?
 

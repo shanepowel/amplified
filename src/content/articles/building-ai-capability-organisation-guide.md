@@ -23,13 +23,14 @@ faq:
     answer: "AI is evolving too rapidly for a one-off programme to maintain currency. The capability architecture must be updated continuously, at minimum annually for learning content, and on an ongoing basis for practitioners who need to stay current with AI regulatory developments. The EU AI Act, sector-specific AI guidance, and AI technical capabilities are all developing faster than traditional L&D cycles can accommodate."
   - question: "What is the first step in building AI capability in a regulated organisation?"
     answer: "The first step is a baseline assessment of current AI capability across all three layers (technical, leadership, and governance) and against the specific AI use cases the organisation intends to operate. Without this baseline, capability investment will be misdirected: organisations consistently over-invest in technical training and under-invest in leadership and governance capability, which is the inverse of what the risk profile requires."
+updated: 2026-12-26
 sources:
-  - label: "CIPD Future of Learning Report (2024)"
-  - label: "DSIT AI Skills in the Workforce (2024)"
-  - label: "McKinsey Global AI Survey (2024)"
-  - label: "Alan Turing Institute: AI Skills for Public Sector (2024)"
-  - label: "ACCA AI Governance and Finance Leadership (2024)"
-  - label: "IIA AI Auditing Framework (2024)"
+  - label: "The Alan Turing Institute: AI Skills for Business Competency Framework"
+    url: "https://iuk-business-connect.org.uk/opportunities/ai-skills-for-business-competency-framework-and-resources/"
+  - label: "Institute of Internal Auditors: Artificial Intelligence Auditing Framework (2024)"
+    url: "https://www.theiia.org/en/content/tools/professional/2023/the-iias-updated-ai-auditing-framework/"
+  - label: "Dr Nisreen Ameen for GOV.UK: AI skills for the UK workforce (2025)"
+    url: "https://www.gov.uk/government/publications/ai-skills-for-the-uk-workforce/report-overview"
 ---
 ## The Capability Gap That AI Creates
 

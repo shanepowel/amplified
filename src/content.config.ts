@@ -29,7 +29,7 @@ export const collections = {
   articles: defineCollection({ loader: md('articles'), schema: z.object({
     title: z.string(), order: z.number(), standfirst: z.string(), minutes: z.number(), sector: z.enum(sectorIds), image: picture, date: z.coerce.date(),
     draft: z.boolean().default(false), author: z.string().optional(), /* kept, not shown on the page */ takeaways: z.array(z.string()).default([]), faq: z.array(z.object({ question: z.string(), answer: z.string() })).default([]),
-    sources: z.array(z.object({ label: z.string().min(3), url: z.string().url().optional() })).default([]) }) }),
+    updated: z.coerce.date().optional(), sources: z.array(z.object({ label: z.string().min(3), url: z.string().url() })).default([]) /* no link, no listing */ }) }),
   legal: defineCollection({ loader: md('legal'), schema: z.object({ title: z.string(), updated: z.string() }) }),
   sectors: defineCollection({ loader: file('src/content/site/sectors.yaml'), schema: z.object({ id: z.enum(sectorIds), image: picture, name: z.string(), line: z.string(), product: reference('products'), article: reference('articles'), result: reference('cases').optional() }) }),
   people: defineCollection({ loader: file('src/content/site/people.yaml'), schema: z.object({ id: z.string(), name: z.string(), role: z.string(), line: z.string(), image: picture }) }),

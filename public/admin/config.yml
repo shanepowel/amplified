@@ -109,7 +109,8 @@ collections:
       - { name: author, label: "Author (not shown)", widget: string, required: false }
       - { name: takeaways, label: "In short", widget: list, required: false }
       - { name: faq, label: "Questions people ask", widget: list, required: false, fields: [{ name: question, label: "Question", widget: string }, { name: answer, label: "Answer", widget: text }] }
-      - { name: sources, label: "Sources", widget: list, required: false, fields: [{ name: label, label: "Source", widget: string }, { name: url, label: "Link", widget: string, required: false }] }
+      - { name: updated, label: "Updated (only when the facts change)", widget: datetime, time_format: false, format: YYYY-MM-DD, required: false }
+      - { name: sources, label: "Further reading (only documents you have opened)", widget: list, required: false, fields: [{ name: label, label: "Publisher, title and year", widget: string }, { name: url, label: "Link", widget: string }] }
       - { name: body, label: "Article", widget: markdown, required: false }
   - name: site
     label: Site wording

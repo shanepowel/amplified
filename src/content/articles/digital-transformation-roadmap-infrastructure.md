@@ -21,12 +21,14 @@ faq:
     answer: "Effective quick wins meet three criteria: they deliver measurable value within a timescale that fits the programme governance cycle; they are small enough to deliver without significant contract changes or procurement activity; and they are designed with the governance interface built in from the start, so the digital output is immediately auditable and accountable."
   - question: "Why do infrastructure transformation programmes struggle to scale?"
     answer: "The most common scaling failure is deploying digital technology without simultaneously scaling the governance interface, the structures that make the digital capability accountable within the programme governance model. As the digital footprint grows faster than the governance structures can accommodate it, the governance function becomes increasingly peripheral to the actual delivery of the programme."
+updated: 2026-12-26
 sources:
-  - label: "Infrastructure and Projects Authority: Digital Delivery in Infrastructure Programmes (2024)"
-  - label: "Cabinet Office Government Commercial Function: Digital Procurement Standards (2024)"
-  - label: "HM Treasury Green Book (2022)"
-  - label: "IPA Project Delivery Capability Framework (2024)"
-  - label: "PMI Digital Transformation in Complex Programmes (2024)"
+  - label: "HM Treasury: The Green Book (2026)"
+    url: "https://www.gov.uk/government/publications/the-green-book-appraisal-and-evaluation-in-central-government"
+  - label: "Infrastructure and Projects Authority: Transforming Infrastructure Performance: Roadmap to 2030 (2021)"
+    url: "https://www.gov.uk/government/publications/transforming-infrastructure-performance-roadmap-to-2030"
+  - label: "Infrastructure and Projects Authority: Data Analytics and AI in Government Project Delivery (2024)"
+    url: "https://www.gov.uk/government/publications/data-analytics-and-ai-in-government-project-delivery"
 ---
 ## Why Infrastructure Transformation Roadmaps Are Different
 

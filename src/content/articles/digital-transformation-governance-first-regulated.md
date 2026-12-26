@@ -20,16 +20,17 @@ faq:
   - question: "How long does governance-first transformation take compared to conventional approaches?"
     answer: "Governance-first transformation takes longer at the design stage but significantly less time overall. Programmes that skip governance design at the outset consistently spend months or years in the retrofitting cycle: re-engaging regulators, re-designing accountability structures around already-deployed technology, and rebuilding organisational trust. The upfront investment in governance design eliminates this cycle entirely."
   - question: "What regulatory obligations apply to digital transformation in regulated industries?"
-    answer: "The applicable obligations vary by sector and use case, but typically include GDPR and data protection requirements, sector-specific regulations (OFGEM, FCA, GDS standards, NCSC), the EU AI Act where transformation includes AI capabilities, and audit and accountability requirements embedded in contracts and funding conditions. These must be mapped comprehensively before the transformation scope is set."
+    answer: "The applicable obligations vary by sector and use case, but typically include GDPR and data protection requirements, sector-specific regulations and guidance (from Ofgem, the FCA, GDS or the NCSC, for example), the EU AI Act where AI systems reach the EU market, and audit and accountability requirements embedded in contracts and funding conditions. These must be mapped comprehensively before the transformation scope is set."
   - question: "Who should own the digital transformation governance model?"
     answer: "Formal accountability for the governance model should sit at the appropriate level of the organisation, typically the programme sponsor or executive director, with clear delegation of responsibility through the programme governance structure. The model must connect to the organisation's existing accountability framework, not operate as a parallel structure. This accountability must be documented, not assumed."
+updated: 2026-12-26
 sources:
-  - label: "Cabinet Office Government Transformation Strategy (2024)"
-  - label: "Infrastructure and Projects Authority Digital Delivery Standards (2024)"
-  - label: "EU AI Act (2024)"
-  - label: "ICO GDPR Guidance on Digital Services (2024)"
-  - label: "DSIT UK Digital Strategy (2024)"
-  - label: "FCA Digital Transformation in Financial Services (2024)"
+  - label: "National Audit Office: Digital transformation in government: addressing the barriers to efficiency (2023)"
+    url: "https://www.nao.org.uk/reports/digital-transformation-in-government-addressing-the-barriers-to-efficiency/"
+  - label: "Government Functional Standard GovS 002: Project Delivery, version 2.1 (2025)"
+    url: "https://www.gov.uk/government/publications/project-delivery-functional-standard"
+  - label: "Information Commissioner's Office: Guidance on AI and data protection"
+    url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/"
 ---
 ## The Governance Paradox in Digital Transformation
 
@@ -69,7 +70,7 @@ A governance model for digital transformation in a regulated industry must addre
 
 **How are changes to the transformed capability governed?** Digital systems evolve. New features are added. Data flows change. Integrations are built. In a regulated environment, each of these changes may have governance implications. How is change in the digital capability managed, documented, and reviewed against regulatory and accountability requirements?
 
-**How are the regulatory obligations of the new digital environment mapped?** The organisation's regulatory obligations do not disappear in a digital environment. They apply in new ways. GDPR applies to personal data processed by the new digital systems. Sector-specific regulations apply to the decisions the new systems inform. The EU AI Act may apply if the transformation includes AI capabilities. Have these obligations been mapped to the new digital environment?
+**How are the regulatory obligations of the new digital environment mapped?** The organisation's regulatory obligations do not disappear in a digital environment. They apply in new ways. GDPR applies to personal data processed by the new digital systems. Sector-specific regulations apply to the decisions the new systems inform. The EU AI Act may apply if the transformation includes AI and you operate in the EU or your system's output is used there. Have these obligations been mapped to the new digital environment?
 
 **How is the governance model itself maintained?** The regulatory environment changes. Organisational accountability structures evolve. New technology capabilities create new governance questions. The governance model for the transformed capability must be a living document, not a one-time design exercise.
 

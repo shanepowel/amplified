@@ -9,7 +9,7 @@ author: "James Hardcastle"
 takeaways:
   - "Mainstream AI governance frameworks are designed for tech-native organisations, not for infrastructure, energy, or public sector delivery environments."
   - "The PMO and programme governance layer is almost always missing from AI implementation plans, creating audit and accountability gaps from day one."
-  - "Regulated industries face a specific set of standards, including FCA Consumer Duty, OFGEM AI guidance, and NCSC security requirements, that generic AI frameworks do not address."
+  - "Regulated industries have rules and guidance of their own, including the FCA's Consumer Duty, Ofgem's AI guidance and the NCSC's AI security guidelines, that generic AI frameworks do not address."
   - "The most common failure mode is not technology failure. It is the absence of accountability structures that can interrogate and override AI outputs."
   - "AI governance must be built before implementation begins, not retrofitted once problems emerge."
 faq:
@@ -18,18 +18,21 @@ faq:
   - question: "What is the PMO blind spot in AI governance?"
     answer: "Most AI governance frameworks focus on data governance, model governance, and output monitoring. They consistently omit programme governance, the layer that infrastructure PMOs care about most. When AI outputs feed into programme decisions without flowing through the PMO governance layer, those decisions become unauditable in the way that regulated programmes require."
   - question: "Which regulations apply to AI in infrastructure and energy organisations?"
-    answer: "Key regulations include the EU AI Act (risk classification for high-risk applications), OFGEM AI guidance for energy sector organisations, FCA Consumer Duty explainability requirements, NCSC AI security guidelines for critical national infrastructure, and DSIT's UK AI Governance Framework. Each carries specific obligations that generic frameworks do not address."
+    answer: "It depends on your sector and where you operate. UK data protection law applies wherever personal data is used. The FCA's Consumer Duty applies to firms serving retail customers. Ofgem's guidance on ethical AI use and the NCSC's guidelines for secure AI system development are good practice rather than law. The EU AI Act applies if you place an AI system on the EU market, or its output is used in the EU, and its main high-risk obligations now start in December 2027."
   - question: "What does a proper AI governance framework for infrastructure look like?"
     answer: "It must integrate with programme governance structures, be mapped to sector-specific regulatory obligations, address explainability at board level, be designed before implementation begins, and include a clear accountability chain for AI failure. Critically, it must be built alongside a capability development programme so that the governance structures are actually exercised by people with the knowledge to operate them."
   - question: "How should infrastructure organisations sequence AI adoption?"
     answer: "The correct sequence is: assess governance readiness first, design the governance framework second, identify use cases that can be responsibly adopted within that framework third, then implement. This feels slower but is faster in practice. It avoids the retrofitting cycle, regulatory intervention, and programme disruption that results from deploying without a governance foundation."
+updated: 2026-12-26
 sources:
-  - label: "OFGEM AI Guidance for Energy Sector (2024)"
-  - label: "FCA Consumer Duty Explainability Requirements (2024)"
-  - label: "NCSC AI Security Guidelines for Critical Infrastructure (2024)"
-  - label: "EU AI Act Risk Classification Framework (2024)"
-  - label: "DSIT UK AI Governance Framework (2024)"
-  - label: "ISO/IEC 42001 AI Management System Standard"
+  - label: "Ofgem: Ethical AI use in the energy sector (first published 2025, version 2 May 2026)"
+    url: "https://www.ofgem.gov.uk/guidance/ethical-ai-use-energy-sector"
+  - label: "National Cyber Security Centre: Guidelines for secure AI system development (2023)"
+    url: "https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development"
+  - label: "European Commission: AI Act Explorer, the full text of the EU AI Act"
+    url: "https://ai-act-service-desk.ec.europa.eu/en/ai-act-explorer"
+  - label: "EU AI Act: what the 2026 amendments changed, and the new dates (artificialintelligenceact.eu)"
+    url: "https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/"
 ---
 ## The Problem Nobody Is Naming
 
@@ -59,9 +62,9 @@ The AI consultancy that does not understand this is not just selling you an inco
 
 ## The Regulatory Landscape Is Not Optional
 
-Infrastructure and energy organisations operate under sector-specific regulatory frameworks that carry real consequences. OFGEM has published AI guidance for energy sector organisations. The FCA Consumer Duty has explainability requirements that apply wherever AI influences customer-facing decisions. NCSC has issued AI security guidelines that are directly relevant to critical national infrastructure. The EU AI Act, now in force, carries a risk classification system that places certain infrastructure AI applications in the high-risk category.
+Infrastructure and energy organisations operate under sector-specific regulatory frameworks that carry real consequences. Ofgem has published [good practice guidance on using AI in the energy sector](https://www.ofgem.gov.uk/guidance/ethical-ai-use-energy-sector). The FCA's Consumer Duty expects firms to give retail customers information they can understand, and that does not change when AI is involved. The NCSC has issued [guidelines for anyone building AI systems](https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development), which operators of critical infrastructure can hold their suppliers to. The EU AI Act treats AI used as a safety component in critical infrastructure, such as the supply of water, gas or electricity, as high risk. It reaches UK organisations that place systems on the EU market or whose output is used there, and [its main high-risk obligations now apply from December 2027](https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/).
 
-These are not aspirational standards. They are regulatory expectations that will be tested in audit and, in some cases, in enforcement.
+Some of this is law and some is good practice. Either way, it is what an auditor or a regulator will reach for when they ask how you made a decision.
 
 Generic AI governance frameworks, even well-designed ones, do not map to these sector-specific requirements. They address general principles, bias and fairness, explainability, data provenance, model monitoring, without addressing the specific standards that your regulator will apply to your organisation, in your sector, for your type of AI use.
 

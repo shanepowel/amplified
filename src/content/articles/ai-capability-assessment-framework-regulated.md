@@ -21,13 +21,16 @@ faq:
     answer: "In regulated industries, the correct sequence is governance and leadership capability first, regulatory capability second, and technical capability in parallel. This sequence reflects the risk profile: governance and leadership capability gaps create the most significant risk of consequential AI governance failure, and they take the longest to develop because they require behavioural and cultural change alongside knowledge acquisition."
   - question: "How often should AI capability assessments be repeated?"
     answer: "AI capability requirements evolve as AI technology and the regulatory environment develop. Regulatory capability should be reassessed at least annually, given the pace of regulatory change. Technical capability should be assessed on a similar cycle as technology development. Leadership and governance capability can be assessed on a longer cycle, but not more than two years. Treating capability assessment as a one-time exercise produces capability that quickly falls behind the environment."
+updated: 2026-12-26
 sources:
-  - label: "DSIT AI Skills in the Workforce (2024)"
-  - label: "Alan Turing Institute AI Governance Capability Framework (2024)"
-  - label: "IIA Global Internal Audit Standards on AI (2024)"
-  - label: "EU AI Act Governance Requirements (2024)"
-  - label: "ACCA AI Audit and Assurance Framework (2024)"
-  - label: "ISO/IEC 42001 AI Management System Competence Requirements"
+  - label: "Institute of Internal Auditors: Artificial Intelligence Auditing Framework (2024)"
+    url: "https://www.theiia.org/en/content/tools/professional/2023/the-iias-updated-ai-auditing-framework/"
+  - label: "The Alan Turing Institute: AI Skills for Business Competency Framework"
+    url: "https://iuk-business-connect.org.uk/opportunities/ai-skills-for-business-competency-framework-and-resources/"
+  - label: "ISO/IEC 42001:2023, AI management systems"
+    url: "https://www.iso.org/standard/42001"
+  - label: "European Commission: AI Act Explorer, the full text of the EU AI Act"
+    url: "https://ai-act-service-desk.ec.europa.eu/en/ai-act-explorer"
 ---
 ## Why Most AI Capability Assessments Are Incomplete
 

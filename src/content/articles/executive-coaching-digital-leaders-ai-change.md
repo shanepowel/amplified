@@ -23,13 +23,12 @@ faq:
     answer: "Effective engagements typically run for six to twelve months, with regular coaching sessions supplemented by structured peer learning and deliberate practice. The leadership capabilities required for AI-driven transformation are not developed in short programmes. They require sustained engagement that builds cognitive frameworks and decision patterns over time, and integrates with the leader's actual programme work rather than being conducted separately."
   - question: "Who should receive executive coaching for digital leadership in a regulated organisation?"
     answer: "Priority should be given to the leaders whose AI governance capability most affects the organisation's ability to adopt AI responsibly: programme directors and sponsors with AI in their delivery scope, senior PMO leads with AI governance responsibility, executive committee members with AI in their portfolio, and board members with responsibility for overseeing AI risk. The return on coaching investment is disproportionate at these levels because the capability gaps here have the most consequential organisational effect."
+updated: 2026-12-26
 sources:
-  - label: "ICF Global Coaching Study (2024)"
-  - label: "CIPD Digital Leadership Development (2024)"
-  - label: "Alan Turing Institute AI Leadership and Governance (2024)"
-  - label: "IPA Senior Leadership Capability in Complex Programmes (2024)"
-  - label: "ACCA Leadership in the Age of AI (2024)"
-  - label: "DSIT Digital Leadership for the Public Sector (2024)"
+  - label: "International Coaching Federation: Global Coaching Study (2025)"
+    url: "https://coachingfederation.org/resources/research/global-coaching-study/"
+  - label: "The Alan Turing Institute: AI Skills for Business Competency Framework"
+    url: "https://iuk-business-connect.org.uk/opportunities/ai-skills-for-business-competency-framework-and-resources/"
 ---
 ## The Leadership Gap in AI-Driven Transformation
 

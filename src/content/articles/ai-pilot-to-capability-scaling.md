@@ -21,13 +21,16 @@ faq:
     answer: "The correct sequence is: evaluate the pilot governance model honestly, design the governance framework for scale before extending the technology, re-assess regulatory risk for the scaled deployment, build capability to operate the scaled governance model, pilot the governance model in a controlled environment, then scale technology and governance simultaneously. Reversing this sequence, scaling technology before governance, is the most common cause of the scaling trap."
   - question: "How can organisations maintain meaningful human oversight as AI scale increases?"
     answer: "The oversight paradox is that the need for oversight increases with scale while the feasibility of close oversight decreases. The governance response is risk-based oversight (concentrating human review on highest-stakes outputs), exception-based monitoring (flagging outputs outside defined parameters), audit-trail design that enables retrospective review, and governance metrics that give the oversight function reliable visibility without reviewing every individual output."
+updated: 2026-12-26
 sources:
-  - label: "EU AI Act Governance and Oversight Requirements (2024)"
-  - label: "OECD AI Principles: From Principles to Practice (2024)"
-  - label: "NIST AI Risk Management Framework (2024)"
-  - label: "Alan Turing Institute: Responsible AI at Scale (2024)"
-  - label: "ISO/IEC 42001 AI Management System Standard"
-  - label: "DSIT AI Governance Framework (2024)"
+  - label: "NIST: AI Risk Management Framework, AI RMF 1.0 (2023)"
+    url: "https://www.nist.gov/itl/ai-risk-management-framework"
+  - label: "ISO/IEC 42001:2023, AI management systems"
+    url: "https://www.iso.org/standard/42001"
+  - label: "OECD: AI Principles (2019, updated 2024)"
+    url: "https://www.oecd.org/en/topics/ai-principles.html"
+  - label: "European Commission: AI Act Explorer, the full text of the EU AI Act"
+    url: "https://ai-act-service-desk.ec.europa.eu/en/ai-act-explorer"
 ---
 ## The Scaling Trap
 
@@ -53,7 +56,7 @@ Designing the governance framework for scaled AI deployment in a regulated organ
 
 **Accountability at scale.** At pilot scale, accountability is typically informal, a small team knows who is responsible for what. At organisation-wide scale, accountability must be formally documented, connected to the organisation's existing accountability framework, and maintained as the AI capability evolves. This means named accountable owners for each AI application, documented escalation paths, and formal oversight structures that can function without close oversight from the original pilot team.
 
-**Regulatory risk assessment at scale.** The EU AI Act's risk classification, sector-specific AI guidance, and data protection obligations all apply differently at scale. An AI application that presents low regulatory risk in a pilot with a small number of known users may present significantly higher regulatory risk when deployed to a broader population or applied to more consequential decisions. The regulatory risk assessment must be refreshed for the scaled deployment, not carried over from the pilot.
+**Regulatory risk assessment at scale.** Data protection obligations, sector-specific AI guidance and, where it applies to you, the EU AI Act's risk classification all look different at scale. An AI application that presents low regulatory risk in a pilot with a small number of known users may present significantly higher regulatory risk when deployed to a broader population or applied to more consequential decisions. The regulatory risk assessment must be refreshed for the scaled deployment, not carried over from the pilot.
 
 **Human oversight at scale.** The hardest aspect of scaling AI governance is maintaining meaningful human oversight as the volume of AI-assisted decisions grows. At pilot scale, a supervisor can review every AI output. At organisation-wide scale, this is not feasible. The governance model for scale must define what proportion of AI outputs requires human review, what the escalation process is for AI outputs that fall outside defined parameters, and how the human oversight is documented and audited.
 
