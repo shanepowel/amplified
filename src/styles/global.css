@@ -2,14 +2,20 @@
 :root{
   --ink:#2A1030;--purple:#6A2A76;--deep:#33113F;--coral:#EC5165;--plaster:#F1E5F3;--pale:#F8F3F9;--white:#fff;
   --muted:#65516D;--rule:#CDBFD3;--on-dark:#E2D5E7;--rule-dark:#6E4F78;--passed:#0B6363;
-  --h:88px;--pad:clamp(20px,4.4vw,72px);--gap:clamp(20px,2.4vw,40px);--sec:clamp(72px,8vw,136px);
+  --h:88px;--pad:clamp(20px,4.4vw,72px);--gap:clamp(20px,2.4vw,40px);--sec:clamp(56px,6vw,104px);
   --out:cubic-bezier(.23,1,.32,1);--inout:cubic-bezier(.77,0,.175,1);
-  --t-giant:clamp(3.9rem,11.6vw,13rem);--t-xl:clamp(3.2rem,7.4vw,8rem);--t-l:clamp(2.6rem,5.4vw,5.8rem);--t-m:clamp(2rem,3.5vw,3.6rem);--t-s:clamp(1.45rem,2vw,2.1rem);--t-lead:clamp(1.15rem,1.45vw,1.45rem)
+  /* One scale for the whole site. Pages use these and set no sizes of their own.
+     giant: one word or figure that is the subject   xl: page titles   l: sections   m: parts   s: names and rows   lead: introductions */
+  --t-giant:clamp(3.25rem,6.6vw,7rem);--t-xl:clamp(2.375rem,4.6vw,5rem);--t-l:clamp(1.875rem,3.2vw,3.5rem);--t-m:clamp(1.5rem,2.2vw,2.375rem);--t-s:clamp(1.1875rem,1.5vw,1.5rem);--t-lead:clamp(1.0625rem,1.25vw,1.25rem);
+  --top:clamp(36px,4vw,64px);
+  /* The two corners of the logo, used wherever something is selected */
+  --corners:linear-gradient(currentColor,currentColor) 0 9px/11px 3px no-repeat,linear-gradient(currentColor,currentColor) 0 9px/3px 11px no-repeat,linear-gradient(#EC5165,#EC5165) 100% calc(100% - 9px)/11px 3px no-repeat,linear-gradient(#EC5165,#EC5165) 100% calc(100% - 9px)/3px 11px no-repeat;
+  --corners-coral:linear-gradient(currentColor,currentColor) 0 9px/11px 3px no-repeat,linear-gradient(currentColor,currentColor) 0 9px/3px 11px no-repeat,linear-gradient(#fff,#fff) 100% calc(100% - 9px)/11px 3px no-repeat,linear-gradient(#fff,#fff) 100% calc(100% - 9px)/3px 11px no-repeat
 }
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;background:var(--white)}
-body{margin:0;font-family:'Kumbh Sans Variable','Kumbh Sans','Century Gothic',sans-serif;font-size:1.125rem;line-height:1.5;color:var(--ink);background:var(--white);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:'Kumbh Sans Variable','Kumbh Sans','Century Gothic',sans-serif;font-size:1rem;line-height:1.55;color:var(--ink);background:var(--white);overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
 h1,h2,h3{font-weight:400;text-wrap:balance}p,dd,li{text-wrap:pretty}
 img,canvas,svg{display:block;max-width:100%}img{height:auto}
@@ -22,17 +28,17 @@ main:focus{outline:none}
 /* Page menus tuck under the header, and move up when it steps away */
 .toc{top:calc(var(--h) - 12px)!important;transition:top .32s var(--out)}body:has([data-away]) .toc{top:0!important}
 @media (max-width:1140px){:root{--h:76px}}
-.giant{font-size:var(--t-giant);line-height:.86;letter-spacing:-.068em;margin-left:-.045em}
-.xl{font-size:var(--t-xl);line-height:.93;letter-spacing:-.06em;margin-left:-.03em}
-.l{font-size:var(--t-l);line-height:.98;letter-spacing:-.054em;margin-left:-.02em}
-.m{font-size:var(--t-m);line-height:1.04;letter-spacing:-.047em}
-.s{font-size:var(--t-s);line-height:1.14;letter-spacing:-.035em}
+.giant{font-size:var(--t-giant);line-height:.94;letter-spacing:-.06em;margin-left:-.045em}
+.xl{font-size:var(--t-xl);line-height:1;letter-spacing:-.05em;margin-left:-.03em}
+.l{font-size:var(--t-l);line-height:1.04;letter-spacing:-.045em;margin-left:-.02em}
+.m{font-size:var(--t-m);line-height:1.12;letter-spacing:-.036em}
+.s{font-size:var(--t-s);line-height:1.25;letter-spacing:-.025em}
 .lead{font-size:var(--t-lead);line-height:1.45;letter-spacing:-.012em}
 .muted{color:var(--muted)}.narrow{max-width:27em}
-.sec{padding:var(--sec) var(--pad)}.sec.tight{padding-block:clamp(64px,7vw,112px)}
+.sec{padding:var(--sec) var(--pad)}.sec.tight{padding-block:clamp(48px,5vw,84px)}
 .on-white{background:var(--white)}.on-pale{background:var(--pale)}.on-plaster{background:var(--plaster)}.on-ink{background:var(--ink);color:var(--white)}.on-ink .muted,.on-ink .lead{color:var(--on-dark)}
 .head{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:28px clamp(40px,6vw,112px);align-items:end}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 30px;font-weight:600;font-size:1.125rem;letter-spacing:-.012em;text-decoration:none;background:var(--ink);color:var(--white);transition:transform .16s var(--out),background-color .2s ease}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;font-weight:600;font-size:1rem;letter-spacing:-.012em;text-decoration:none;background:var(--ink);color:var(--white);transition:transform .16s var(--out),background-color .2s ease}
 .btn:active{transform:scale(.975)}.btn.coral{background:var(--coral);color:var(--ink)}.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
 .txt{display:inline-flex;align-items:center;min-height:44px;font-weight:600;letter-spacing:-.012em}
 .ph{background:color-mix(in srgb,#EC5165 17%,transparent);color:inherit;text-decoration:underline dashed 1px;text-underline-offset:.24em;text-decoration-skip-ink:none;padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}

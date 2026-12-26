@@ -88,10 +88,18 @@
 | Place | Words |
 |---|---|
 | Line | AI products, and the people who make them work. |
-| What we are | An AI consultancy that builds its own products for regulated organisations. |
+| What we are | We build AI products for regulated organisations, and our consultants make them work. |
 | Shelves | Build with AI, Run operations, Help people |
 | Services | Map your AI, Shape your teams, Launch your programme |
 | Public sector | Our consulting is on G-Cloud 15. Products are not. |
 | Next step | Book a call, on every button and on the page it leads to |
 
 Every product also has a tag of two or three words for the menu, because a name such as Control says nothing on its own.
+
+## Version 8, December 2026: one scale, every page
+
+- **Smaller, and only seven sizes.** Page titles ran from 72 to 167 pixels at a 1440 screen, and body text was 18. Titles are now 66 everywhere (72 on the home page), sections 46, parts 32, names 22, introductions 18, text 16. One word or figure that is the subject of a view may be 95. The only larger pieces are the 38% on the home page and the type specimen in the brand kit. The sizes live in `src/styles/global.css`.
+- **One page top.** Title on the left, one short paragraph on the right, the same space around both.
+- **The two corners mean "you are here"** on every page: the header, the product rows, the problem finder and the sector list.
+- **The page ends as it begins.** The closing call and the footer are one floating slab, like the header.
+- **Lead with the products:** "We build AI products for regulated organisations, and our consultants make them work."

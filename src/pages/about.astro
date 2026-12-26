@@ -9,7 +9,7 @@ import Base from '../layouts/Base.astro'; import Film from '../components/ui/Fil
 <section class="of">{settings.offices.map((o, i) => <div class={i ? 'b' : 'a'}><h2 class="xl">{o.city}</h2><p class="lead">{o.address}</p></div>)}</section>
 </Base>
 <style>
-.top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px clamp(40px,6vw,104px);align-items:end;padding:clamp(56px,8vw,140px) var(--pad) clamp(40px,4.4vw,72px)}h1{max-width:7em}.pe{padding-top:clamp(48px,5vw,80px)}
+.top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px clamp(40px,6vw,104px);align-items:end;padding:var(--top) var(--pad)}h1{max-width:9em}.pe{padding-top:clamp(48px,5vw,80px)}
 .or{position:relative;color:#fff;background:var(--ink)}.or>:global(.film){position:absolute;inset:0}.or::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(29,10,34,.1) 10%,rgba(29,10,34,.9) 72%);pointer-events:none}.ov{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:36px clamp(40px,6vw,104px);align-items:end;padding:clamp(260px,34vw,520px) calc(var(--pad) + 56px) clamp(48px,5vw,80px) var(--pad);pointer-events:none}.vh2{margin-bottom:clamp(36px,4.4vw,68px)}.or .l{max-width:11em}
 dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,4.6vw,72px) clamp(28px,3.4vw,56px)}dd{margin-top:10px;max-width:22em}
 .of{display:grid;grid-template-columns:1fr 1fr}.of div{padding:clamp(28px,3vw,48px) var(--pad);min-height:320px;display:flex;flex-direction:column;justify-content:space-between}.a{background:var(--coral)}.b{background:var(--plaster)}

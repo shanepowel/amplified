@@ -18,11 +18,11 @@ const steps = [['Finding', 'A problem is found, by a scan or by a person.'], ['Q
 <style>
 .rec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(40px,6vw,112px);align-items:start}
 li{border-top:1px solid var(--rule-dark)}li button{display:block;width:100%;padding:17px 0;color:#BFA8C6;transition:color .2s ease}
-li button[aria-pressed=true]{color:#fff}.n{display:block;font-size:clamp(1.5rem,2.1vw,2.1rem);line-height:1.15;letter-spacing:-.035em}
+li button[aria-pressed=true]{color:#fff}.n{display:block;font-size:var(--t-s);line-height:1.15;letter-spacing:-.035em}
 .t{display:grid;max-width:22em;color:var(--on-dark);height:0;overflow:hidden;opacity:0;transition:opacity .2s ease}li button[aria-pressed=true] .t{height:auto;opacity:1;margin-top:8px}
 @media (hover:hover){li button:hover{color:#fff}}
 .doc{background:#fff;color:var(--ink);--x:clamp(20px,2.8vw,44px)}.tp{display:flex;justify-content:space-between;gap:24px;padding:var(--x) var(--x) 28px}.tp .muted{font-size:1rem;color:var(--muted)!important;flex:none}.tp>div{min-width:0}
-h3{font-size:clamp(1.6rem,2.5vw,2.5rem);line-height:1.1;letter-spacing:-.04em;margin-top:6px}
+h3{font-size:var(--t-m);line-height:1.1;letter-spacing:-.04em;margin-top:6px}
 dl>div{margin:0 var(--x);padding:19px 0;border-top:1px solid #DACFDF;display:grid;grid-template-columns:minmax(84px,1fr) minmax(0,4fr);gap:20px;min-height:74px;align-items:center}dt{font-weight:600}
 dl>div.ap{margin:0;padding:20px var(--x);min-height:118px;border:0;background:var(--pale);transition:background-color .35s ease}[data-step="2"] .ap,[data-step="3"] .ap,[data-step="4"] .ap,[data-step="5"] .ap{background:var(--plaster)}.ap+div{border-top:0}
 dl>div:last-child{padding-bottom:var(--x)}

@@ -16,8 +16,8 @@ const when = d.date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric'
 <section class="sec tight on-pale"><h2 class="m">Read next</h2><ul class="nx">{more.map((m) => <li><a href={`/thinking/${m.id}/`}><span class="s">{m.data.title}</span><span class="muted">{m.data.minutes} minute read</span></a></li>)}</ul></section>
 </Base>
 <style>
-.top{background:var(--plaster);padding:clamp(48px,6vw,96px) var(--pad) clamp(40px,4.4vw,68px)}.top div{max-width:calc(43rem + 12vw);margin-inline:auto;display:flex;flex-direction:column;gap:22px}h1{font-size:clamp(2.5rem,5vw,5.4rem);max-width:11em}.top .lead{max-width:30em}
-.body{max-width:calc(43rem + 2*var(--pad));margin-inline:auto;padding:clamp(56px,7vw,112px) var(--pad);font-size:1.1875rem;line-height:1.62}
+.top{background:var(--plaster);padding:var(--top) var(--pad)}.top div{max-width:calc(43rem + 12vw);margin-inline:auto;display:flex;flex-direction:column;gap:22px}h1{max-width:12em}.top .lead{max-width:30em}
+.body{max-width:calc(43rem + 2*var(--pad));margin-inline:auto;padding:var(--sec) var(--pad);font-size:1.0625rem;line-height:1.65}
 .body :global(h2){font-size:var(--t-m);line-height:1.08;letter-spacing:-.045em;margin:1.7em 0 .55em}.body :global(h3){font-size:var(--t-s);line-height:1.2;letter-spacing:-.03em;margin:1.6em 0 .4em}.body :global(p+p),.body :global(ul+p),.body :global(ol+p),.body :global(p+ul),.body :global(p+ol){margin-top:1em}
 .body :global(ul:not([class])),.body :global(ol){padding-left:1.2em}.body :global(ul:not([class])){list-style:square}.body :global(ol){list-style:decimal}.body :global(li+li){margin-top:.5em}.body :global(li)::marker{color:var(--purple)}
 .key{border-block:1.5px solid var(--ink);padding:26px 0 30px;margin-bottom:clamp(48px,5vw,80px)}.body .key h2{margin-top:0;font-size:var(--t-s)}
