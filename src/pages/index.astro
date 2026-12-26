@@ -1,5 +1,5 @@
 ---
-import Base from '../layouts/Base.astro'; import Film from '../components/ui/Film.astro'; import Ask from '../components/Ask.astro'; import Facts from '../components/ui/Facts.astro'; import Hero from '../components/Hero.astro'; import Sectors from '../components/Sectors.astro'; import Record from '../components/Record.astro'; import DemoJobs from '../components/DemoJobs.astro'; import DemoAnswers from '../components/DemoAnswers.astro'; import Finish from '../components/Finish.astro'; import T from '../components/ui/T.astro'; import People from '../components/People.astro'; import Panes from '../components/Panes.astro';
+import Base from '../layouts/Base.astro'; import Film from '../components/ui/Film.astro'; import Ask from '../components/Ask.astro'; import Facts from '../components/ui/Facts.astro'; import Hero from '../components/Hero.astro'; import Sectors from '../components/Sectors.astro'; import Record from '../components/Record.astro'; import DemoJobs from '../components/DemoJobs.astro'; import DemoAnswers from '../components/DemoAnswers.astro'; import World from '../components/World.astro'; import T from '../components/ui/T.astro'; import People from '../components/People.astro'; import Panes from '../components/Panes.astro';
 import { home, engagements, cases, articles, buying, nameOf, people, after } from '../data/site';
 const [lead, ...rest] = cases.filter((c) => !c.data.product); const users = cases.filter((c) => c.data.product);
 // Three products to try, then all of them through the assistant someone already has
@@ -7,6 +7,8 @@ const asks = [...home.products.items.map((x) => ({ question: x.question, text: x
 ---
 <Base overlay close="full">
 <Hero />
+
+<World title={home.engagements.title} text={home.engagements.text} />
 
 <section class="sec on-white res" aria-labelledby="work-h">
   <h2 id="work-h" class="vh">{home.work.title}</h2>
@@ -16,8 +18,6 @@ const asks = [...home.products.items.map((x) => ({ question: x.question, text: x
 </section>
 
 <section class="shift"><Film name="viaduct" /><div class="sx"><h2 class="l">{home.shift.title}</h2><div>{home.shift.paragraphs.map((p) => <p class="lead">{p}</p>)}<p><a class="txt" href="/how-we-build/">See how we build</a></p></div></div></section>
-
-<Finish title={home.engagements.title} text={home.engagements.text} />
 
 <section class="on-ink demo" aria-labelledby="pr-h" data-tabs>
   <div class="dh"><h2 id="pr-h" class="l">{home.products.title}</h2><p class="lead">{home.products.text}</p></div>

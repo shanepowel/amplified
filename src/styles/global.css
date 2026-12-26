@@ -53,5 +53,5 @@ main:focus{outline:none}
 @media (max-width:860px){.split,.head{grid-template-columns:minmax(0,1fr)}}
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.24s;animation-timing-function:ease}
-::view-transition-group(*){animation-duration:.42s;animation-timing-function:var(--inout)}
+::view-transition-group(*){animation-duration:.28s;animation-timing-function:var(--inout)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}@view-transition{navigation:none}}

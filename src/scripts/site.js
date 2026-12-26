@@ -44,6 +44,7 @@ export function start() {
   // Shelf panes, in the menu and on the home page: the object follows whichever product you are on
   $$('[data-shelfpane]').forEach((pane) => {
     const pic = $('[data-peek-img]', pane), src = (id) => `/media/s-${id}${'big' in pic.dataset ? '' : '-400'}.webp`; let ready = false, want;
+    if ('big' in pic.dataset) pane.addEventListener('click', (e) => { const id = e.target.closest('[data-peek]')?.dataset.peek; if (id && src(id) === pic.getAttribute('src')) pic.style.viewTransitionName = `p-${id}`; }, on); // it travels to the product's own page
     const wake = () => { if (ready) return; ready = true; $$('[data-peek]', pane).forEach((a) => { new Image().src = src(a.dataset.peek); }); }; // about 5 KB each, fetched once someone shows interest
     pane.addEventListener('pointerenter', wake, on);
     $$('[data-peek]', pane).forEach((a) => ['pointerenter', 'focus'].forEach((ev) => a.addEventListener(ev, async () => { wake(); want = a; const n = new Image(); n.src = src(a.dataset.peek); await n.decode().catch(() => {}); if (want !== a) return; pic.src = n.src; }, on)));

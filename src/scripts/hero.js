@@ -59,7 +59,7 @@ export async function startHero(root) {
   const z1 = low.position.z, wide = path(WIDE), tall = path(TALL), k = new Array(7), look = new Vector3();
   let W = 0, Hh = 0, p = -1, target = 0, raised = 0, t00 = 0, px = 0, py = 0, sx = 0, sy = 0, visible = true, raf = 0, last = 0;
   const size = () => { const r = canvas.getBoundingClientRect(); W = r.width; Hh = r.height; gl.setPixelRatio(Math.min(devicePixelRatio, W > 1600 ? 1.5 : 2)); gl.setSize(W, Hh, false); scroll(); if (p < 0) p = target; };
-  const scroll = () => { const r = root.getBoundingClientRect(); target = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight))); };
+  const scroll = () => { const r = root.getBoundingClientRect(); target = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight * ('hold' in root.dataset ? 1.7 : 1)))); };
   const show = (el, o, y) => { el.style.opacity = o.toFixed(3); el.style.transform = `translateY(${y.toFixed(1)}px)`; el.style.visibility = o < 0.02 ? 'hidden' : 'visible'; };
   function frame(now) {
     raf = visible ? requestAnimationFrame(frame) : 0;

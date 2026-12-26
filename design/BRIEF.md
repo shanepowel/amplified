@@ -125,3 +125,11 @@ Two directions were built as working pages, for the middle of the home page and 
 - Every page can be read with text at twice the size on a small phone.
 - The stand-in font takes the same room as ours, so the store page no longer moves when the font arrives.
 - Search: articles, questions, services and page trails are described for search engines, and `/llms.txt` summarises the site for AI assistants.
+
+## Direction C, December 2026: the logo is the work (preview, not live)
+
+The mark is three strokes and there are three pieces of work, and the two longest strokes are close to the right proportions already. So the opening scene ends on the logo, the logo unrolls into Map your AI, Shape your teams and Launch your programme at eight, six and four weeks, and you walk along each one week by week to the line they all finish on.
+
+- `src/scripts/world.js` draws it live, with real light and shadow. `src/components/World.astro` holds the words. The names and weeks come from the same content as the service pages, so a change to a plan changes the scene.
+- People who prefer less movement, have no 3D, or hold a phone sideways get the drawn finish line from Version 10.
+- Costs: about 5 KB more to download, and about four more screens of scrolling. The bar at the bottom jumps straight to any of the three.
