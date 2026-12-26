@@ -1,6 +1,7 @@
 // Not sent to visitors. scripts/film.py runs this to draw the frames in public/film.
 // The mark is three strokes and there are three pieces of work. Here the strokes unroll into the work, drawn to scale.
 import { WebGLRenderer, Scene, PerspectiveCamera, BufferGeometry, BufferAttribute, Mesh, MeshStandardMaterial, MeshBasicMaterial, ShadowMaterial, PlaneGeometry, BoxGeometry, SphereGeometry, CapsuleGeometry, InstancedMesh, Object3D, HemisphereLight, DirectionalLight, VSMShadowMap, CanvasTexture, SRGBColorSpace, Color, Vector3, Raycaster, Vector2 } from 'three';
+import { places } from './places.js';
 const N = 150, WEEK = 2.6, FIN = 9, clamp = (x) => Math.min(1, Math.max(0, x)), smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t;
 // Straight from public/brand/mark-*.svg. `hold` is the end that stays put while the rest unrolls.
 const STROKES = [
@@ -65,6 +66,7 @@ export async function startWorld(root) {
   const total = 34, skin = new MeshStandardMaterial({ roughness: 0.9 }), crowd = [parts[0], parts[1], parts[2], parts[2]].map((g) => { const m = new InstancedMesh(g, skin, total); m.castShadow = true; m.frustumCulled = false; scene.add(m); return m; });
   let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647); const people = Array.from({ length: total }, (_, i) => ({ bar: i < 15 ? i % 3 : -1, o: rnd(), lane: 0.3 + rnd() * 0.65, v: 0.5 + rnd() * 0.3, y: [6.2, 7.2, 8.2, 9.4, 10.6][i % 5] + rnd() * 0.8, back: rnd() > 0.6 }));
   const tint = ['#2A1030', '#3a1a44', '#2A1030', '#F4536A']; crowd.forEach((m, j) => people.forEach((_, i) => m.setColorAt(i, new Color(j === 1 ? '#e9c9bd' : tint[i % 9 === 0 ? 3 : i % 3]))));
+  const extra = places(scene, parts, skin, STROKES.map((d) => ({ c: d.c, ...line(d.d) })));
   const o3 = new Object3D(), v3 = new Vector3();
   const walk = (now, on, T) => { people.forEach((p, i) => {
     let x, y = p.y, z = 0, s = on, dir = p.back && p.bar < 0 ? -1 : 1; const run = now * 0.001 * p.v;
@@ -105,6 +107,15 @@ export async function startWorld(root) {
   addEventListener('scroll', scroll, o); addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { px = e.clientX / innerWidth - 0.5; py = 0.5 - e.clientY / innerHeight; } }, o);
   canvas.addEventListener('pointermove', (e) => { const i = hit(e); if (i !== hot) { hot = i; canvas.style.cursor = i < 0 ? '' : 'pointer'; bars.forEach((b, j) => b.m.material.emissive.set(j === i ? '#1c0820' : '#000')); } }, o); canvas.addEventListener('click', (e) => { const i = hit(e); if (i >= 0) go(i); }, o); rail.forEach((b, i) => b.addEventListener('click', () => go(i), o));
   const ro = new ResizeObserver(size); ro.observe(canvas); size(); const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) { scroll(); raf = requestAnimationFrame(frame); } }); io.observe(root); root.dataset.live = '';
-  root.world = { set(v, now = 9000) { cancelAnimationFrame(raf); visible = false; io.disconnect(); q = target = v; draw(now); }, F };
+  root.world = { set(v, now = 9000) { cancelAnimationFrame(raf); visible = false; io.disconnect(); q = target = v; draw(now); }, F,
+    place(name, u) { // one of the other pages' scenes, at a moment between 0 and 1
+      this.set(name === 'row' ? 0.5 : 0.98, 9000 + u * 9000); cam.clearViewOffset(); extra.clear(); [...bars.map((b) => b.m), ...decals.flat(), ...crowd, yours, goal].forEach((m) => (m.visible = true)); bars.forEach((b, j) => { b.m.position.y = 0; const [f, t, l] = decals[j]; f.position.y = b.y - 1.132; t.position.y = l.position.y = b.y; }); const a = W / Hh, T = a < 0.8, i = +name.slice(4); let c;
+      if (name.startsWith('walk')) { // one piece of work on its own, from its first week to the line
+        const b = bars[i], x = mix(b.x0 + (T ? 1 : 0.2), FIN - (T ? 4.6 : 3.4), u);
+        bars.forEach((v, j) => { v.aside = j < i ? -30 : 0; v.m.position.y = v.aside; const [f, t, l] = decals[j]; f.position.y = v.y - 1.132 + v.aside; t.position.y = l.position.y = v.y + v.aside; [[f, !T], [t, !T && j === i], [l, T && j === i]].forEach(([d, on]) => { d.visible = on; d.material.opacity = +on; }); });
+        yours.visible = !T; yours.material.opacity = 1; walk(9000 + u * 14000, 1, T); c = T ? [x - 8, b.y - 1.6, 8.5, x + 1.5, b.y - 0.2, 0.6, 26] : [x - 2.6, b.y - 8.2, 5.7, x - 0.4, b.y + 0.5, 0.5, 54]; const dx = T ? 0 : 0.15; cam.setViewOffset(W, Hh, -dx * W, (T ? 0.15 : -0.02) * Hh, W, Hh);
+      } else if (name === 'row') { yours.visible = false; c = a > 1.6 ? [-8.6, -23.5, 11.5, -1.5, 0.2, 0, 51] : [-13, -20, 21, -0.6, 0.6, 0, 46]; }
+      else { [...bars.map((b) => b.m), ...decals.flat(), ...crowd, yours, goal].forEach((m) => (m.visible = false)); c = extra[name](u, a > 1.6, goal); }
+      cam.position.set(c[0], c[1], c[2]); v3.set(c[3], c[4], c[5]); cam.aspect = a; cam.fov = (Math.atan(Math.tan((c[6] * Math.PI) / 360) / (T || !name.startsWith('walk') ? a : Math.min(a, 2))) * 360) / Math.PI; cam.updateProjectionMatrix(); cam.lookAt(v3); gl.render(scene, cam); } };
   const quit = () => { stop.abort(); ro.disconnect(); io.disconnect(); cancelAnimationFrame(raf); visible = false; }; canvas.addEventListener('webglcontextlost', () => { delete root.dataset.live; root.dataset.still = ''; quit(); }, o); return () => { quit(); gl.dispose(); };
 }

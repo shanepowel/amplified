@@ -141,3 +141,20 @@ The mark is three strokes and there are three pieces of work, and the two longes
 - The second scene (about 0.8 MB on a phone, 1.2 MB on a computer) downloads at the first scroll.
 - The service names and weeks are drawn into the frames. If they change, the build notices, says so and shows the drawn finish line until `scripts/film.py` is run again. It never shows an old plan.
 - People who prefer less movement, ask to save data, hold a phone sideways or use a browser without frame-by-frame video get the drawn version.
+
+## Version 12, December 2026: one world across the site
+
+The home page set up a world: plaster ground, three blocks, a finish line and people walking. The other pages now happen in it. Each scene says what its page says, so none of them is decoration.
+
+| Page | Scene | What it says |
+|---|---|---|
+| Services | The three blocks side by side, people walking to the line | Three pieces of work, three lengths, one finish |
+| Each service | Scroll along that service's own block, a card for each step | What happens in which week |
+| About | People walk in and stand as the logo | The company is its people |
+| How we build | Work turns coral and crosses the line only after a person approves it | AI does the typing, people answer for it |
+| Contact | Two blocks close up and two people meet on the join | A conversation, half way |
+| Articles | The modelled scene for the sector | Same world, no movement |
+
+**What was left alone, and why.** The services page does not repeat the home page's long scroll: people go there to compare. Public sector pages stay plain because evaluators are checking facts. The store and customer pages already had modelled objects.
+
+The short scenes are ordinary silent videos that play once, for under five seconds, then hold their last frame. The service walks use the same player as the home page. Each has a still or a plain version for people who prefer less movement, ask to save data, or use an older browser. Screen readers get the full week by week list either way.

@@ -1,13 +1,7 @@
 ---
 // The mark unrolls into the three pieces of work. Anyone without 3D, or who prefers less movement, gets the drawn version instead.
-import Finish from './Finish.astro'; import { engagements, nameOf } from '../data/site';
-import fs from 'node:fs'; import { print } from '../data/film';
-const { title, text } = Astro.props; const list = [...engagements].sort((a, b) => b.data.weeks - a.data.weeks);
-const work = list.map(({ data: d }) => ({ name: d.name, length: d.length, weeks: d.weeks, plan: d.plan.map(({ start, end, when, title }) => ({ start, end, when, title })) }));
-const filming = !!import.meta.env.PUBLIC_FILM, words = JSON.stringify(work), from = 'public/film/made-from.json';
-// The names and weeks are drawn into the frames. If they have changed since, show the drawn version, which is always right.
-const stale = !filming && (!fs.existsSync(from) || fs.readFileSync(from, 'utf8').trim() !== words);
-if (stale) console.warn('[film] The services have changed since the frames were drawn, so the home page shows the drawn version. Run scripts/film.py to update them.');
+import Finish from './Finish.astro'; import { nameOf } from '../data/site'; import { print, list, words, filming, stale } from '../data/film';
+const { title, text } = Astro.props;
 ---
 <section class="world" data-world data-join data-still={stale ? '' : undefined}>
   <script is:inline>if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.currentScript.parentElement.dataset.still = '';</script>

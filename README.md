@@ -61,12 +61,14 @@ Product screens are drawn in `src/components/Screen.astro` with made-up data, an
 
 ### The moving scenes
 
-The home page's 3D scenes are drawn ahead of time. After changing a service's name, length or weekly plan, run:
+The 3D scenes on the home, services, about, how we build and contact pages are drawn ahead of time. After changing a service's name, length or weekly plan, run:
 
     PUBLIC_FILM=1 npx astro build --outDir /tmp/film-dist
     python scripts/film.py
 
-It takes about 40 minutes without a graphics card. Until then the page shows a drawn version with the new details.
+It takes about an hour and a half without a graphics card. Until then those pages show a plain version with the new details. If it is stopped part way, add `--keep` to carry on.
+
+To redo only the short scenes, run `python scripts/film.py clips gather` (or `row`, `queue`, `meet`). The scenes themselves are in `src/film/places.js`.
 
 ### Prices
 

@@ -7,6 +7,7 @@ const month = (x: Date) => x.toLocaleDateString('en-GB', { month: 'long', year: 
 ---
 <Base title={d.short ?? d.title} description={d.standfirst} type="article" crumbs={[['Thinking', '/thinking/']]} schema={[{ '@type': 'Article', headline: d.title, description: d.standfirst, datePublished: d.date.toISOString().slice(0, 10), dateModified: (d.updated ?? d.date).toISOString().slice(0, 10), image: new URL(pic(d).src, Astro.site), mainEntityOfPage: new URL(Astro.url.pathname, Astro.site), citation: d.sources.map((s) => s.url) }, ...faq(d.faq)]}>
 <article><header class="top"><div><h1 class="xl">{d.title}</h1><p class="lead">{d.standfirst}</p><p>{when}, {d.minutes} minute read{d.draft && <>. <mark class="ph">Draft for you to edit</mark></>}</p></div></header>
+<img class="wide" src={pic(d).src} srcset={pic(d).set} sizes="100vw" alt="" width="1800" height="1200">
 <div class="body">
   {d.takeaways.length > 0 && <section class="key"><h2>In short</h2><ul>{d.takeaways.map((t) => <li>{t}</li>)}</ul></section>}
   <Content />
@@ -17,6 +18,7 @@ const month = (x: Date) => x.toLocaleDateString('en-GB', { month: 'long', year: 
 </Base>
 <style>
 .top{background:var(--plaster);padding:var(--top) var(--pad)}.top div{max-width:calc(43rem + 12vw);margin-inline:auto;display:flex;flex-direction:column;gap:22px}h1{max-width:12em}.top .lead{max-width:30em}
+.wide{display:block;width:100%;height:min(56svh,560px);object-fit:cover;object-position:50% 62%;background:var(--plaster)}@media (max-width:860px){.wide{height:62vw}}
 .body{max-width:calc(43rem + 2*var(--pad));margin-inline:auto;padding:var(--sec) var(--pad);font-size:1.0625rem;line-height:1.65}
 .body :global(h2){font-size:var(--t-m);line-height:1.08;letter-spacing:-.045em;margin:1.7em 0 .55em}.body :global(h3){font-size:var(--t-s);line-height:1.2;letter-spacing:-.03em;margin:1.6em 0 .4em}.body :global(p+p),.body :global(ul+p),.body :global(ol+p),.body :global(p+ul),.body :global(p+ol){margin-top:1em}
 .body :global(ul:not([class])),.body :global(ol){padding-left:1.2em}.body :global(ul:not([class])){list-style:square}.body :global(ol){list-style:decimal}.body :global(li+li){margin-top:.5em}.body :global(li)::marker{color:var(--purple)}

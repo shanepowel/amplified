@@ -1,8 +1,9 @@
 ---
-import Base from '../layouts/Base.astro'; import Film from '../components/ui/Film.astro'; import People from '../components/People.astro'; import { about, people, settings } from '../data/site';
+import Base from '../layouts/Base.astro'; import Film from '../components/ui/Film.astro'; import Clip from '../components/ui/Clip.astro'; import People from '../components/People.astro'; import { about, people, settings } from '../data/site';
 ---
 <Base title="About" description={about.intro}>
 <section class="top on-plaster"><h1 class="xl">{about.headline}</h1><p class="lead">{about.intro}</p></section>
+<div class="on-plaster"><Clip name="gather" soft /></div>
 <section class="sec on-white pe"><h2 class="m">The people you will work with</h2><People list={people} cols={3} /></section>
 <section class="or"><Film name="cranes" /><div class="ov"><p class="l">{about.name}</p><p class="lead">{about.origin}</p></div></section>
 <section class="sec on-white"><h2 class="l vh2">What we’re like to work with</h2><dl>{about.values.map((v) => <div><dt class="m">{v.title}</dt><dd>{v.text}</dd></div>)}</dl></section>

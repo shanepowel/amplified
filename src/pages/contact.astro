@@ -1,9 +1,10 @@
 ---
-import Base from '../layouts/Base.astro'; import T from '../components/ui/T.astro'; import Field from '../components/ui/Field.astro'; import Choices from '../components/ui/Choices.astro'; import { settings, home, products, engagements } from '../data/site';
+import Base from '../layouts/Base.astro'; import T from '../components/ui/T.astro'; import Clip from '../components/ui/Clip.astro'; import Field from '../components/ui/Field.astro'; import Choices from '../components/ui/Choices.astro'; import { settings, home, products, engagements } from '../data/site';
 ---
 <Base title="Book a call" description={home.close.text} close="none">
 <section class="ct" data-contact={settings.email}>
   <div class="bk"><h1 class="xl">Book a call</h1><p class="lead">{home.close.text}</p>
+    <div class="mt"><Clip name="meet" soft cuts={['strip']} /></div>
     {settings.bookingUrl ? <a class="btn" href={settings.bookingUrl}>Choose a time</a> : <div class="cal"><p><mark class="ph">Your booking calendar appears here once there is a link in the settings file.</mark></p></div>}
     <address><a href={`mailto:${settings.email}`}>{settings.email}</a><p><T t={settings.phone} /></p><button type="button" class="txt" data-copy>Copy the email address</button></address></div>
   <form novalidate><h2 class="m">Or write to us</h2>
@@ -18,10 +19,10 @@ import Base from '../layouts/Base.astro'; import T from '../components/ui/T.astr
 </Base>
 <style>
 .ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:calc(100svh)}.bk{background:var(--plaster);padding:var(--top) clamp(28px,4vw,64px) var(--top) var(--pad);display:flex;flex-direction:column;align-items:flex-start;gap:26px}.bk .lead{max-width:22em}
-.cal{width:100%;max-width:30em;min-height:230px;border:1.5px dashed #8A6A94;display:grid;place-items:center;padding:28px;text-align:center}.cal .ph{background:none;text-decoration:none}address{font-style:normal;margin-top:auto;display:grid;justify-items:start}address a{overflow-wrap:anywhere;font-size:var(--t-s);letter-spacing:-.035em;min-height:44px;display:flex;align-items:center}.txt{text-decoration:underline}
+.mt{align-self:stretch;margin:0 calc(clamp(28px,4vw,64px)*-1) 0 calc(var(--pad)*-1)}.cal{width:100%;max-width:30em;min-height:230px;border:1.5px dashed #8A6A94;display:grid;place-items:center;padding:28px;text-align:center}.cal .ph{background:none;text-decoration:none}address{font-style:normal;margin-top:auto;display:grid;justify-items:start}address a{overflow-wrap:anywhere;font-size:var(--t-s);letter-spacing:-.035em;min-height:44px;display:flex;align-items:center}.txt{text-decoration:underline}
 form{padding:clamp(40px,5vw,80px) var(--pad) clamp(40px,5vw,80px) clamp(28px,4vw,72px);display:grid;gap:24px;align-content:start;max-width:52rem}
 .es{border:4px solid #A9213A;padding:18px 20px}.es b{font-weight:600}.es a{color:#A9213A;font-weight:600;display:inline-flex;min-height:44px;align-items:center}
 .r2{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:end}
 form .btn{justify-self:start}.nt{color:var(--muted);max-width:34em}.sent{font-weight:600}
-@media (max-width:900px){.ct{grid-template-columns:minmax(0,1fr)}.bk,form{padding-inline:var(--pad)}}@media (max-width:520px){.r2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.ct{grid-template-columns:minmax(0,1fr)}.bk,form{padding-inline:var(--pad)}.mt{margin-inline:calc(var(--pad)*-1)}}@media (max-width:520px){.r2{grid-template-columns:minmax(0,1fr)}}
 </style>

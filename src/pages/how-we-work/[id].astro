@@ -1,5 +1,5 @@
 ---
-import Base from '../../layouts/Base.astro'; import Screen from '../../components/Screen.astro'; import Facts from '../../components/ui/Facts.astro';
+import Base from '../../layouts/Base.astro'; import Walk from '../../components/Walk.astro'; import Screen from '../../components/Screen.astro'; import Facts from '../../components/ui/Facts.astro';
 import { engagements, products, cases, after } from '../../data/site';
 export const getStaticPaths = () => engagements.map((e) => ({ params: { id: e.id }, props: { e } }));
 const { e } = Astro.props; const d = e.data;
@@ -10,9 +10,7 @@ const facts = [['For', d.who], ['Where it fits', d.phase], ['Length', d.length +
 <Base title={d.name} description={`${d.line} ${d.length}, with a fixed end date. Available through G-Cloud 15.`} crumbs={[['Services', '/how-we-work/']]} schema={[{ '@type': 'Service', name: d.name, description: d.line, areaServed: 'GB' }]}>
 <section class="top on-plaster"><div><p class="q lead">“{d.question}.”</p><h1 class="xl">{d.name}</h1><p class="m">{d.headline}</p></div><div class="fx"><Facts items={facts} /></div></section>
 <section class="sec on-white why"><p class="m">{d.problem}</p><p class="lead">{d.first}</p></section>
-<section class="sec on-ink"><h2 class="l">Week by week</h2>
-<div class="gantt" style={`--n:${d.weeks}`} aria-hidden="true"><div class="hdw">{Array.from({ length: d.weeks }, (_, i) => <span>{i + 1}</span>)}</div>{d.plan.map((p, i) => <div class="gr"><span style={`grid-column:${p.start}/${p.end + 1};--i:${i}`}>{p.title}</span></div>)}</div>
-<ol class="plan">{d.plan.map((p) => <li><p class="wh">{p.when}</p><h3 class="s">{p.title}</h3><p class="muted">{p.text}</p></li>)}</ol></section>
+<Walk id={e.id} d={d} />
 <section class="sec on-white have"><div><h2 class="l">What you’ll have at the end</h2><p class="lead">{d.handover}</p></div><ul>{d.deliverables.map((x) => <li>{x}</li>)}</ul></section>
 <section class="stay on-plaster"><div class="st"><h2 class="l">What stays running</h2><p class="lead">{d.leavesText}</p><ul>{leaves.map((l) => <li><a class="txt" href={`/store/${l.id}/`}>Amplified {l.data.name}</a></li>)}</ul><p class="gc">Buying through G-Cloud 15? The work stands on its own, and any product is bought separately.</p></div><Screen id={leaves[0].id} /></section>
 <section class="yn"><form class="on-pale" data-checks={JSON.stringify(say)}><h2 class="m">Is this you?</h2><fieldset><legend class="vh">Tick what applies</legend>{d.checks.map((x, i) => <label><input type="checkbox" name={`c${i}`}><span>{x}</span></label>)}</fieldset><output>{say[0]}</output></form><div class="on-white"><h2 class="m">It isn’t for you if</h2><ul>{d.notFor.map((x) => <li>{x}</li>)}</ul></div></section>
@@ -21,14 +19,11 @@ const facts = [['For', d.who], ['Where it fits', d.phase], ['Length', d.length +
 <style>
 .top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px clamp(40px,6vw,104px);align-items:end;padding:var(--top) var(--pad)}.q{margin-bottom:clamp(20px,2.6vw,40px)}h1{max-width:7em}.top .m{margin-top:18px;max-width:18em}
 .why{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:32px clamp(40px,6vw,104px);align-items:end}.why .m{line-height:1.25}.why .lead{border-left:6px solid var(--coral);padding-left:22px}
-.gantt{margin-top:clamp(36px,4.4vw,64px);background:linear-gradient(90deg,var(--rule-dark) 1px,transparent 1px) 0/calc(100%/var(--n)) 100%}.hdw,.gr{display:grid;grid-template-columns:repeat(var(--n),1fr)}.hdw span{padding:0 0 14px 12px;color:var(--on-dark);font-size:var(--t-s)}.gr{padding:3px 0}.gr span{background:var(--coral);color:var(--ink);font-weight:600;min-height:54px;padding:4px 12px;display:flex;align-items:center;white-space:nowrap}
-@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.gr span{animation:gr linear both;animation-timeline:view();animation-range:entry 0% cover 26%}@keyframes gr{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}}}
-.plan{margin-top:clamp(40px,4.6vw,72px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(28px,3.4vw,56px)}.wh{color:var(--on-dark)}.plan h3{margin:2px 0 8px}
 .have{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px clamp(40px,6vw,104px)}.have .lead{margin-top:22px}.have li{border-top:1px solid var(--rule);padding:16px 0}
 .stay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:40px clamp(32px,4vw,72px);align-items:center;padding:clamp(56px,6vw,104px) 0 clamp(56px,6vw,104px) var(--pad)}.st p{margin:20px 0 14px}.st .gc{border-top:1px solid #C3AECB;padding-top:16px;margin:20px 0 0;max-width:26em}.stay :global(figcaption){padding-right:var(--pad)}
 .yn{display:grid;grid-template-columns:1fr 1fr}.yn>*{padding:clamp(48px,5.6vw,96px) var(--pad)}.yn h2{margin-bottom:26px}.yn li{border-top:1px solid var(--rule);padding:18px 0}
 fieldset{border:0;margin:0;padding:0}label{display:grid;grid-template-columns:30px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--rule);cursor:pointer}input{appearance:none;width:30px;height:30px;margin:0;border:1.5px solid var(--ink);display:grid;place-items:center;cursor:pointer}input::after{content:'';width:16px;height:16px;background:var(--purple);transform:scale(.6);opacity:0;transition:transform .16s var(--out),opacity .12s ease}input:checked::after{transform:none;opacity:1}output{display:block;border-top:1.5px solid var(--ink);padding-top:18px;font-weight:600;font-size:var(--t-s);min-height:4.4em}
 .cs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.2fr);align-items:center;gap:20px clamp(32px,5vw,88px);background:var(--purple);color:#fff;text-decoration:none;padding:clamp(40px,4.6vw,76px) var(--pad)}.fg{font-size:var(--t-giant);line-height:.95;letter-spacing:-.06em}
 @media (hover:hover){.cs:hover .s{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.18em}}
-@media (max-width:900px){.top,.why,.have,.stay,.yn,.cs{grid-template-columns:minmax(0,1fr)}.top{min-height:0}.stay{padding-right:var(--pad)}.plan{grid-template-columns:minmax(0,1fr)}.gantt{display:none}}
+@media (max-width:900px){.top,.why,.have,.stay,.yn,.cs{grid-template-columns:minmax(0,1fr)}.top{min-height:0}.stay{padding-right:var(--pad)}}
 </style>

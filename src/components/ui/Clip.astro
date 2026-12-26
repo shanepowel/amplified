@@ -1,0 +1,26 @@
+---
+// A short modelled scene that plays once, then stays on its last frame. People who ask for less motion, or to save data, get that frame as a still.
+import { print } from '../../data/film';
+const { name, cuts = ['strip', 'square'], soft = false } = Astro.props; const v = print(name), wide = `/film/${name}-strip-last.webp?v=${v}`, tall = `/film/${name}-square-last.webp?v=${v}`, two = cuts.length > 1;
+---
+<div class:list={['clip', { two, soft }]} data-clip={name} data-v={v} data-two={two ? '' : undefined}>
+  <script is:inline>if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData)) document.currentScript.parentElement.dataset.play = '';</script>
+  <picture>{two && <source media="(max-width:700px)" srcset={tall} width="960" height="960" />}<img src={wide} alt="" width="1920" height="744" loading="lazy" decoding="async"></picture>
+  <video muted playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video>
+</div>
+<style>
+.clip{position:relative;overflow:hidden;background:var(--plaster);aspect-ratio:1920/744}.clip :is(img,video){position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}.clip video{display:none}
+.clip[data-play] video{display:block}.clip[data-play] img{visibility:hidden}
+/* Fades into the page above and below, so no edge shows */
+.soft{-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 94%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 94%,transparent)}
+@media (max-width:700px){.clip.two{aspect-ratio:1}}
+@media print{.clip[data-play] video{display:none}.clip[data-play] img{visibility:visible}}
+</style>
+<script>
+  for (const c of document.querySelectorAll<HTMLElement>('[data-clip][data-play]')) {
+    const v = c.querySelector('video')!, still = () => delete c.dataset.play, src = `/film/${c.dataset.clip}-${'two' in c.dataset && matchMedia('(max-width:700px)').matches ? 'square' : 'strip'}`;
+    v.muted = true; v.addEventListener('error', still);
+    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); v.poster = `${src}-first.webp?v=${c.dataset.v}`; v.src = `${src}.mp4?v=${c.dataset.v}`; v.preload = 'auto'; } }, { rootMargin: '500px' });
+    const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { seen.disconnect(); v.play().catch(still); } }, { threshold: 0.4 }); near.observe(c); seen.observe(c);
+  }
+</script>

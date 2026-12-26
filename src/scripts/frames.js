@@ -7,19 +7,19 @@ let kind; const pick = () => (kind ??= (async () => { if (!('VideoDecoder' in wi
 export async function film(canvas, scene, signal, begin = Promise.resolve()) { // `begin` holds the download until it is wanted
   if (navigator.connection?.saveData) throw new Error('This visitor asked to save data');
   const how = await pick(); if (!how) throw new Error('This browser can’t play the frames');
-  const pen = canvas.getContext('2d', { alpha: false }); let W = 0, H = 0, shape = '', data, at = [], have = 0, want = 0, fed = -1, last = -1, waiting = 0, shown = -1, late, dec, load, first, fail, picture;
+  const pen = canvas.getContext('2d', { alpha: false }); let W = 0, H = 0, shape = '', data, at = [], have = 0, want = 0, fed = -1, last = -1, waiting = 0, shown = -1, late, fresh = true, dec, load, first, fail, picture;
   const ready = new Promise((y, n) => { first = y; fail = n; });
   const paint = (f) => { // fill the space, keeping the middle
     const w = f.displayWidth ?? f.width, h = f.displayHeight ?? f.height, k = Math.max(W / w, H / h); pen.drawImage(f, (W - w * k) / 2, (H - h * k) / 2, w * k, h * k); };
   const open = () => { dec = new VideoDecoder({ output(f) { waiting--; if (f.timestamp === last || last - f.timestamp < 3) { paint(f); shown = f.timestamp; if (shown === last) { picture?.close(); picture = f.clone(); } } f.close(); first(); if (!waiting) { clearTimeout(late); pump(); } }, error: (e) => { fail(e); canvas.dispatchEvent(new CustomEvent('filmfail')); } }); dec.configure(how.config); };
   function pump() {
     if (waiting || signal.aborted || dec?.state !== 'configured') return; const to = Math.min(want, have - 1); if (to < 0 || to === fed) return;
-    const key = to - (to % GOP), from = to > fed && fed >= key ? fed + 1 : key; last = to; waiting = to - from + 1;
+    const key = to - (to % GOP), from = !fresh && to > fed && fed >= key ? fed + 1 : key; fresh = false; last = to; waiting = to - from + 1;
     for (let i = from; i <= to; i++) dec.decode(new EncodedVideoChunk({ type: i % GOP ? 'delta' : 'key', timestamp: i, data: data.subarray(at[i], at[i + 1]) })); fed = to;
-    late = setTimeout(() => { if (waiting) dec.flush().then(() => { fed = -1; waiting = 0; }).catch(() => {}); }, 150); // some decoders hold the last frame back until asked
+    late = setTimeout(() => { if (waiting && dec.state === 'configured') { fresh = true; dec.flush().catch(() => {}); } }, 150); // some decoders hold the last frame back until asked. After asking, the next one must stand alone
   }
   async function fetchShape(name) {
-    load?.abort(); load = new AbortController(); const mine = load; signal.addEventListener('abort', () => mine.abort(), { once: true }); shape = name; have = 0; at = []; data = null; fed = last = shown = -1; waiting = 0; clearTimeout(late); if (dec && dec.state !== 'closed') dec.close(); open();
+    load?.abort(); load = new AbortController(); const mine = load; signal.addEventListener('abort', () => mine.abort(), { once: true }); shape = name; have = 0; at = []; data = null; fed = last = shown = -1; waiting = 0; fresh = true; clearTimeout(late); if (dec && dec.state !== 'closed') dec.close(); open();
     const r = await fetch(`/film/${scene}-${name}.${how.ext}?v=${canvas.dataset.v ?? ''}`, { signal: mine.signal }); if (!r.ok) throw new Error(`Frames missing (${r.status})`);
     const rd = r.body.getReader(); let head = new Uint8Array(0), off = 0;
     for (;;) { const { done, value } = await rd.read(); if (done || mine.signal.aborted) break;

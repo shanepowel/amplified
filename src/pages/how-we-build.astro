@@ -1,10 +1,11 @@
 ---
-import Base from '../layouts/Base.astro'; import Film from '../components/ui/Film.astro'; import Board from '../components/Board.astro'; import Ask from '../components/Ask.astro'; import Button from '../components/ui/Button.astro'; import Mark from '../components/ui/Mark.astro'; import { build, home, products } from '../data/site';
+import Base from '../layouts/Base.astro'; import Film from '../components/ui/Film.astro'; import Clip from '../components/ui/Clip.astro'; import Board from '../components/Board.astro'; import Ask from '../components/Ask.astro'; import Button from '../components/ui/Button.astro'; import Mark from '../components/ui/Mark.astro'; import { build, home, products } from '../data/site';
 const reach = products.filter((p) => p.data.ask);
 ---
 <Base title="How we build" description={build.intro}>
 <section class="top"><Film name="roads" eager /><div class="tx"><h1 class="xl">{build.headline}</h1><p class="lead">{build.intro}</p></div></section>
 <section class="sec on-ink" id="board"><div class="head bh"><h2 class="l">{build.board.title}</h2><p class="lead">{build.board.text}</p></div><Board /></section>
+<Clip name="queue" />
 <section class="sec on-white hb"><div class="st"><h2 class="l">{build.habits.title}</h2><p class="lead">{build.habits.text}</p></div><ul>{build.habits.items.map((x) => <li><h3 class="m">{x.title}</h3><p class="lead">{x.text}</p></li>)}</ul></section>
 <section class="sec on-plaster" id="mcp"><div class="head bh"><h2 class="l">{home.assistant.title}</h2><p class="lead">{home.assistant.text}</p></div><Ask /></section>
 <section class="mc"><div class="ex"><h2 class="l">{build.mcp.title}</h2><p class="lead">{build.mcp.text}</p><p><a class="txt" href="https://modelcontextprotocol.io">Read about it at the source</a></p></div><dl>{build.mcp.points.map((x) => <div><dt class="s">{x.title}</dt><dd>{x.text}</dd></div>)}</dl></section>
