@@ -74,9 +74,9 @@ export function start() {
   menu.addEventListener('click', (e) => { if (e.target.closest('a,[data-close]')) menu.close(); }, on);
 
   if (hero) {
-    let end; const flat = () => { hero.dataset.still = ''; $$('source', hero).forEach((s) => (s.srcset = s.srcset.replace('hero0', 'hero'))); $$('.poster', hero).forEach((i) => (i.src = i.getAttribute('src').replace('hero0', 'hero'))); };
+    let end; const flat = () => { hero.dataset.still = ''; $$('source', hero).forEach((s) => (s.srcset = s.srcset.replace('/first-', '/risen-'))); $$('.poster', hero).forEach((i) => (i.src = i.getAttribute('src').replace('/first-', '/risen-'))); };
     if (still.matches) flat();
-    else import('./hero.js').then((m) => m.startHero(hero)).then((f) => { if (stop.signal.aborted) f(); else end = f; }).catch((e) => { console.info('3D view unavailable, showing stills.', e.message); flat(); });
+    else (import.meta.env.PUBLIC_FILM ? import('../film/hero.js') : import('./opening.js')).then((m) => m.startHero(hero)).then((f) => { if (stop.signal.aborted) f(); else end = f; }).catch((e) => { console.info('3D view unavailable, showing stills.', e.message); flat(); });
     clean.push(() => end?.());
   }
 

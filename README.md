@@ -59,6 +59,15 @@ The build refuses to publish on amplified.co.uk while any are left. Previews and
 
 Product screens are drawn in `src/components/Screen.astro` with made-up data, and say so on the page. To use a real screenshot, add `screenshot: /library/name.webp` to the product. If a screen in the opening changes, retake its picture with `scripts/pictures.py`.
 
+### The moving scenes
+
+The home page's 3D scenes are drawn ahead of time. After changing a service's name, length or weekly plan, run:
+
+    PUBLIC_FILM=1 npx astro build --outDir /tmp/film-dist
+    python scripts/film.py
+
+It takes about 40 minutes without a graphics card. Until then the page shows a drawn version with the new details.
+
 ### Prices
 
 `price` on a product or service is optional. While it is empty nothing about price shows anywhere.

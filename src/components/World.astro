@@ -1,14 +1,19 @@
 ---
 // The mark unrolls into the three pieces of work. Anyone without 3D, or who prefers less movement, gets the drawn version instead.
 import Finish from './Finish.astro'; import { engagements, nameOf } from '../data/site';
+import fs from 'node:fs'; import { print } from '../data/film';
 const { title, text } = Astro.props; const list = [...engagements].sort((a, b) => b.data.weeks - a.data.weeks);
 const work = list.map(({ data: d }) => ({ name: d.name, length: d.length, weeks: d.weeks, plan: d.plan.map(({ start, end, when, title }) => ({ start, end, when, title })) }));
+const filming = !!import.meta.env.PUBLIC_FILM, words = JSON.stringify(work), from = 'public/film/made-from.json';
+// The names and weeks are drawn into the frames. If they have changed since, show the drawn version, which is always right.
+const stale = !filming && (!fs.existsSync(from) || fs.readFileSync(from, 'utf8').trim() !== words);
+if (stale) console.warn('[film] The services have changed since the frames were drawn, so the home page shows the drawn version. Run scripts/film.py to update them.');
 ---
-<section class="world" data-world data-join>
+<section class="world" data-world data-join data-still={stale ? '' : undefined}>
   <script is:inline>if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.currentScript.parentElement.dataset.still = '';</script>
   <ul class="ways">{list.map(({ id, data: d }) => <li><a href={`/how-we-work/${id}/`}>{d.name}, {d.length.toLowerCase()}</a></li>)}</ul>
   <div class="stage">
-    <canvas aria-hidden="true"></canvas><script type="application/json" data-work is:inline set:html={JSON.stringify(work).replace(/</g, '\\u003c')} />
+    <canvas aria-hidden="true" data-v={print('world')}></canvas>{filming && <script type="application/json" data-work is:inline set:html={words.replace(/</g, '\\u003c')} />}
     <div class="hd" data-head><h2 class="l">{title}</h2><p class="lead">{text}</p></div>
     {list.map(({ id, data: d }) => <article class="say" data-say><h3 class="l">{d.question}</h3><p class="lead">{d.first}</p><p>{d.length}. Leaves you with {d.leaves.map((l) => nameOf(l.id)).join(' and ')}.</p><a class="btn" href={`/how-we-work/${id}/`}>{d.name}</a></article>)}
     <div class="rail" role="group" aria-label="Go to a piece of work">{list.map(({ data: d }) => <button type="button" data-go aria-pressed="false" style={`flex-grow:${d.weeks}`}><span>{d.name}</span></button>)}</div>
@@ -26,11 +31,12 @@ canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}
 .say{position:absolute;left:var(--pad);top:clamp(104px,15vh,160px);width:min(27rem,32vw);background:var(--white);padding:clamp(24px,2.4vw,40px);display:grid;gap:16px;justify-items:start}.say .btn{margin-top:10px}
 .rail{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(20px,3.4vh,36px);display:flex;gap:4px}.rail button{position:relative;flex-basis:0;min-height:48px;padding:10px 0 0;text-align:left;font-weight:600;color:var(--ink);border-top:3px solid #CDB5D4}.rail button::before{will-change:transform;content:'';position:absolute;left:0;top:-3px;height:3px;width:100%;background:var(--purple);transform:scaleX(var(--f,0));transform-origin:left}
 @media (max-aspect-ratio:4/5),(max-width:700px){.rail{left:0;right:0;bottom:0;padding:0 12px 14px;background:rgb(241 229 243/.97)}.rail button{min-height:62px;align-self:flex-start}.say{top:auto;bottom:88px;left:12px;right:12px;width:auto;padding:22px;gap:10px}.say h3{font-size:var(--t-m)}.say .lead{font-size:1rem}.hd{top:96px;right:var(--pad)}.rail button{font-size:.9375rem;line-height:1.2}}
+/* Short phones: the heading alone, so the scene has room */
+@media (max-aspect-ratio:4/5) and (max-height:760px){.hd p{display:none}.hd{top:84px}.say{padding:18px}.say>p:not(.lead){display:none}}
 @media (max-height:640px) and (min-aspect-ratio:4/5){.say{top:80px;width:44vw;gap:8px;padding:18px}.say .lead{display:none}}
 </style>
 <script>
-  import { startWorld } from '../scripts/world.js';
   const w = document.querySelector<HTMLElement>('[data-world]'), hero = document.querySelector<HTMLElement>('[data-hero]');
   // Only follows a live opening scene, because it picks up from that scene's last frame
-  if (w && hero && !('still' in w.dataset) && matchMedia('(min-height:521px)').matches) { const begin = () => { if (!('live' in hero.dataset)) return; mo.disconnect(); startWorld(w).then(() => hero.setAttribute('data-hold', '')).catch(() => { delete w.dataset.live; w.dataset.still = ''; }); }; const mo = new MutationObserver(begin); mo.observe(hero, { attributes: true, attributeFilter: ['data-live'] }); begin(); }
+  if (w && hero && !('still' in w.dataset) && matchMedia('(min-height:521px)').matches) { const begin = () => { if (!('live' in hero.dataset)) return; mo.disconnect(); (import.meta.env.PUBLIC_FILM ? import('../film/world.js') : import('../scripts/walk.js')).then((m) => m.startWorld(w)).then(() => hero.setAttribute('data-hold', '')).catch(() => { delete w.dataset.live; w.dataset.still = ''; }); }; const mo = new MutationObserver(begin); mo.observe(hero, { attributes: true, attributeFilter: ['data-live'] }); begin(); }
 </script>

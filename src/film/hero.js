@@ -1,3 +1,4 @@
+// Not sent to visitors. scripts/film.py runs this to draw the frames in public/film.
 // The Amplified mark as a place. Light and shadow are baked into the textures, so the page only has to move a camera.
 import { WebGLRenderer, Scene, PerspectiveCamera, TextureLoader, ShaderMaterial, Vector3, Color, LinearFilter, LinearMipmapLinearFilter, PlaneGeometry, BoxGeometry, Mesh, Matrix4 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -37,7 +38,7 @@ export async function startHero(root) {
   const gl = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   const bg = new Color().setRGB(0xf1 / 255, 0xe5 / 255, 0xf3 / 255); // written as-is: the bakes are display colours, stored at a power of 0.6 so dark walls keep their detail
   gl.outputColorSpace = 'srgb-linear'; gl.setClearColor(bg, 1);
-  const tl = new TextureLoader(), tex = (n) => tl.loadAsync(base + n + '.webp').then((t) => { t.flipY = false; t.generateMipmaps = true; t.minFilter = LinearMipmapLinearFilter; t.magFilter = LinearFilter; t.anisotropy = 4; return t; });
+  const tl = new TextureLoader(), tex = (n) => tl.loadAsync(base + n + '.webp').then((t) => { t.flipY = false; t.generateMipmaps = true; t.minFilter = LinearMipmapLinearFilter; t.magFilter = LinearFilter; t.anisotropy = 16; return t; });
   const file = root.dataset.model, model = file.endsWith('.json') ? fetch(file).then((r) => r.json()).then(([b]) => new GLTFLoader().parseAsync(Uint8Array.from(atob(b), (c) => c.charCodeAt(0)).buffer, '')) : new GLTFLoader().loadAsync(file);
   const [glb, f0, f1, t0, t1, l1, ...wall] = await Promise.all([model, ...['floor0', 'floor1', 'top0', 'top1', 'low1', ...WALL.map((w) => 'wall-' + w[2])].map(tex)]);
   const u = { value: 0 }, g = { value: 1 }, B = { value: bg };
@@ -58,7 +59,7 @@ export async function startHero(root) {
   });
   const z1 = low.position.z, wide = path(WIDE), tall = path(TALL), k = new Array(7), look = new Vector3();
   let W = 0, Hh = 0, p = -1, target = 0, raised = 0, t00 = 0, px = 0, py = 0, sx = 0, sy = 0, visible = true, raf = 0, last = 0;
-  const size = () => { const r = canvas.getBoundingClientRect(); W = r.width; Hh = r.height; gl.setPixelRatio(Math.min(devicePixelRatio, W > 1600 ? 1.5 : 2)); gl.setSize(W, Hh, false); scroll(); if (p < 0) p = target; };
+  const size = () => { const r = canvas.getBoundingClientRect(); W = r.width; Hh = r.height; gl.setPixelRatio(devicePixelRatio); gl.setSize(W, Hh, false); scroll(); if (p < 0) p = target; };
   const scroll = () => { const r = root.getBoundingClientRect(); target = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight * ('hold' in root.dataset ? 1.7 : 1)))); };
   const show = (el, o, y) => { el.style.opacity = o.toFixed(3); el.style.transform = `translateY(${y.toFixed(1)}px)`; el.style.visibility = o < 0.02 ? 'hidden' : 'visible'; };
   function frame(now) {

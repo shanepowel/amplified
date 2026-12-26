@@ -1,12 +1,12 @@
 ---
-import { home } from '../data/site'; import T from './ui/T.astro';
+import { home } from '../data/site'; import T from './ui/T.astro'; import { print } from '../data/film';
 const [a, b, c] = home.hero;
 ---
-<section class="hero" data-hero data-media="/media/" data-model="/media/mark.glb">
+<section class="hero" data-hero {...(import.meta.env.PUBLIC_FILM ? { 'data-media': '/media/', 'data-model': '/media/mark.glb' } : {})}>
   <script is:inline>/* Before anything is painted, so the page never shifts for people who ask for less movement */ if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.currentScript.parentElement.dataset.still = '';</script>
   <div class="stage">
-    <picture><source media="(max-aspect-ratio:4/5)" srcset="/media/hero0-tall.webp"><img class="poster" src="/media/hero0.webp" alt="Architectural model of the Amplified mark. One half stands in coral. The other, in purple, rises to meet it. Small figures walk around them." fetchpriority="high" width="1920" height="1200"></picture>
-    <canvas aria-hidden="true"></canvas>
+    <picture><source media="(max-aspect-ratio:3/5)" srcset="/film/first-tall.webp"><source media="(max-aspect-ratio:41/50)" srcset="/film/first-pad.webp"><source media="(max-aspect-ratio:33/25)" srcset="/film/first-mid.webp"><img class="poster" src="/film/first-wide.webp" alt="Architectural model of the Amplified mark. One half stands in coral. The other, in purple, rises to meet it. Small figures walk around them." fetchpriority="high" width="1920" height="1200"></picture>
+    <canvas aria-hidden="true" data-v={print('hero')}></canvas>
     <div class="beat b1" data-beat><h1 class="xl">{a.title}</h1><p class="lead"><T t={a.text} /></p><p class="go"><a class="btn" href={a.href}>{a.link}</a></p></div>
     <div class="beat b2" data-beat><h2 class="xl">{b.title}</h2><p class="lead">{b.text}</p><p class="go"><a class="btn line" href={b.href}>{b.link}</a></p></div>
     <div class="beat b3" data-beat><h2 class="xl">{c.title}</h2><p class="lead">{c.text}</p><p class="go"><a class="btn" href={c.href}>{c.link}</a></p></div>
@@ -17,8 +17,7 @@ const [a, b, c] = home.hero;
 .stage{position:sticky;top:0;height:100vh;height:100svh;min-height:600px;overflow:hidden}
 .poster,canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}canvas{opacity:0;transition:opacity .5s ease}
 .hero[data-hold]{height:340vh}
-/* these offsets line the still picture up with the live view, so the fade between them is invisible */
-.poster{object-position:52.4% 54.5%}@media (max-aspect-ratio:4/5){.poster{object-position:50% 80%}}
+/* The still is the film's own first frame, so the change between them can't be seen */
 [data-live] canvas{opacity:1}
 .beat{position:absolute;left:var(--pad);bottom:clamp(36px,6.4vh,76px);max-width:min(58rem,60vw);will-change:opacity,transform}
 .b1{top:clamp(118px,17vh,190px);bottom:auto}.b2{color:#fff}

@@ -126,10 +126,18 @@ Two directions were built as working pages, for the middle of the home page and 
 - The stand-in font takes the same room as ours, so the store page no longer moves when the font arrives.
 - Search: articles, questions, services and page trails are described for search engines, and `/llms.txt` summarises the site for AI assistants.
 
-## Direction C, December 2026: the logo is the work (preview, not live)
+## Version 11, December 2026: the logo is the work (live)
 
 The mark is three strokes and there are three pieces of work, and the two longest strokes are close to the right proportions already. So the opening scene ends on the logo, the logo unrolls into Map your AI, Shape your teams and Launch your programme at eight, six and four weeks, and you walk along each one week by week to the line they all finish on.
 
-- `src/scripts/world.js` draws it live, with real light and shadow. `src/components/World.astro` holds the words. The names and weeks come from the same content as the service pages, so a change to a plan changes the scene.
-- People who prefer less movement, have no 3D, or hold a phone sideways get the drawn finish line from Version 10.
-- Costs: about 5 KB more to download, and about four more screens of scrolling. The bar at the bottom jumps straight to any of the three.
+**Nothing is drawn in the visitor's browser.** `src/film` holds the 3D scenes. `scripts/film.py` draws every frame once, on our side, for four screen shapes, and packs them as video in `public/film`. `src/scripts/frames.js` asks the device's video chip for the frame that matches the scroll position, and does nothing while the page is still.
+
+| Phone, processor slowed four times | Drawn live | Drawn ahead |
+|---|---|---|
+| Downloaded before anyone scrolls | 1,611 KB | 732 KB |
+| Time the page was frozen | 3.5 seconds | 0 |
+| JavaScript | 170 KB | 14 KB |
+
+- The second scene (about 0.8 MB on a phone, 1.2 MB on a computer) downloads at the first scroll.
+- The service names and weeks are drawn into the frames. If they change, the build notices, says so and shows the drawn finish line until `scripts/film.py` is run again. It never shows an old plan.
+- People who prefer less movement, ask to save data, hold a phone sideways or use a browser without frame-by-frame video get the drawn version.

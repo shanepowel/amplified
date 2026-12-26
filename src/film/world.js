@@ -1,3 +1,4 @@
+// Not sent to visitors. scripts/film.py runs this to draw the frames in public/film.
 // The mark is three strokes and there are three pieces of work. Here the strokes unroll into the work, drawn to scale.
 import { WebGLRenderer, Scene, PerspectiveCamera, BufferGeometry, BufferAttribute, Mesh, MeshStandardMaterial, MeshBasicMaterial, ShadowMaterial, PlaneGeometry, BoxGeometry, SphereGeometry, CapsuleGeometry, InstancedMesh, Object3D, HemisphereLight, DirectionalLight, VSMShadowMap, CanvasTexture, SRGBColorSpace, Color, Vector3, Raycaster, Vector2 } from 'three';
 const N = 150, WEEK = 2.6, FIN = 9, clamp = (x) => Math.min(1, Math.max(0, x)), smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t;
@@ -41,7 +42,7 @@ export async function startWorld(root) {
   await document.fonts.load('400 40px "Kumbh Sans Variable"');
   const gl = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); gl.setClearColor(new Color('#F1E5F3'), 1); gl.shadowMap.enabled = true; gl.shadowMap.type = VSMShadowMap;
   const scene = new Scene(), cam = new PerspectiveCamera(30, 1, 0.1, 200); cam.up.set(0, 0, 1);
-  scene.add(new HemisphereLight('#fff6ff', '#c79fd0', 2.05)); const sun = new DirectionalLight('#fff3ec', 2.1); sun.position.set(-13, -9, 21); sun.castShadow = true; Object.assign(sun.shadow, { radius: 5, blurSamples: 14, bias: -0.0006, normalBias: 0.03 }); const small = innerWidth < 800; sun.shadow.mapSize.setScalar(small ? 1024 : 2048); // phones get lighter shadows and fewer pixels
+  scene.add(new HemisphereLight('#fff6ff', '#c79fd0', 2.05)); const sun = new DirectionalLight('#fff3ec', 2.1); sun.position.set(-13, -9, 21); sun.castShadow = true; Object.assign(sun.shadow, { radius: 5, blurSamples: 14, bias: -0.0006, normalBias: 0.03 }); sun.shadow.mapSize.setScalar(4096);
   Object.assign(sun.shadow.camera, { left: -17, right: 17, top: 13, bottom: -13, near: 4, far: 60 }); scene.add(sun);
   const floor = new Mesh(new PlaneGeometry(140, 140), new ShadowMaterial({ color: '#4b2a5c', opacity: 0.34 })); floor.receiveShadow = true; scene.add(floor);
   const bars = STROKES.map((d, i) => piece(d, work[i].weeks)); bars.forEach((b) => scene.add(b.m));
@@ -79,7 +80,7 @@ export async function startWorld(root) {
     f.forEach((p, i) => { const k = smooth(F[i][0] - S, F[i][0] + S, q); c = c.map((s, j) => mix(s, p[j], k)); }); return c;
   };
   const F = [[0.56, 0.71], [0.71, 0.86], [0.86, 1.01]];
-  const size = () => { const r = canvas.getBoundingClientRect(); W = r.width || 1; Hh = r.height || 1; gl.setPixelRatio(Math.min(devicePixelRatio, W > 1600 ? 1.5 : small ? 1.75 : 2)); gl.setSize(W, Hh, false); scroll(); if (q < 0) q = target; };
+  const size = () => { const r = canvas.getBoundingClientRect(); W = r.width || 1; Hh = r.height || 1; gl.setPixelRatio(devicePixelRatio); gl.setSize(W, Hh, false); scroll(); if (q < 0) q = target; };
   const scroll = () => { const r = root.getBoundingClientRect(); target = clamp(-r.top / Math.max(1, r.height - innerHeight)); };
   // Touch the page only when something has changed, so the browser isn't repainting words that are standing still
   const was = new Map(), put = (el, key, v, set) => { const m = was.get(el) ?? was.set(el, {}).get(el); if (m[key] !== v) { m[key] = v; set(v); } };
