@@ -3,6 +3,7 @@ name: "Control"
 order: 1
 shelf: "build"
 line: "Show who approved every change AI makes."
+tag: "AI approvals"
 available: true
 headline: "Show who agreed to every change"
 intro: "Most tools check the code or watch the agents. Control follows the whole transaction, from the problem somebody found to the test that proved it was fixed, in one record your customer and your auditor can both read."

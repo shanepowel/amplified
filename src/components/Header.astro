@@ -1,30 +1,29 @@
 ---
 import Panes from './Panes.astro'; import { nav, logo, products, shelves, engagements } from '../data/site';
-const { overlay } = Astro.props; const here = Astro.url.pathname; const at = (h: string) => here.startsWith(h);
+const here = Astro.url.pathname; const at = (h: string) => here.startsWith(h);
+// One slab that floats over the page. The menus grow out of it, and the logo's two corners mark where you are.
 ---
-<header class:list={['hd', { overlay }]} data-header>
-  <div class="bar">
-    <a href="/" class="logo" aria-label="Amplified home"><img src={logo.light} alt="" width="176" height="38"></a>
+<header class="hd" data-header>
+  <div class="slab">
+    <a href="/" class="logo" aria-label="Amplified home"><img src={logo.dark} alt="" width="176" height="38"></a>
     <nav aria-label="Main" class="desk">
-      <ul>
-        <li><button type="button" data-panel="p-products" aria-expanded="false" aria-controls="p-products" class:list={{ on: at('/store') }}>Products</button>
-          <div class="panel" id="p-products" data-pane inert><Panes />
-            <div class="foot"><a class="txt" href="/store/">Open the Amp Store</a><a class="txt" href="/store/#start">Not sure which one? Start from the problem</a></div>
-          </div></li>
-        <li><button type="button" data-panel="p-services" aria-expanded="false" aria-controls="p-services" class:list={{ on: at('/how-we-') }}>Services</button>
-          <div class="panel sv" id="p-services" data-pane inert>
-            {engagements.map((e) => <a class="svc" href={`/how-we-work/${e.id}/`}><span class="q">{e.data.question}</span><span class="wt"><b>{e.data.name}</b><span>{e.data.length}</span></span><span class="wk" aria-hidden="true">{Array.from({ length: 8 }, (_, i) => <i class:list={{ f: i < e.data.weeks }}></i>)}</span></a>)}
-            <div class="side"><a href="/how-we-work/"><b>How we work</b><span>What our people do, and what we leave to AI.</span></a><a href="/how-we-build/"><b>How we build</b><span>AI agents, MCP and the habits behind them.</span></a><a href="/public-sector/"><b>Buying for the public sector</b><span>Our consulting is on G-Cloud 15, under Lot 3.</span></a></div>
-          </div></li>
+      <ul class="l" data-links>
+        <li><button type="button" data-panel="p-products" aria-expanded="false" aria-controls="p-products" class:list={{ on: at('/store') }}>Products</button></li>
+        <li><button type="button" data-panel="p-services" aria-expanded="false" aria-controls="p-services" class:list={{ on: at('/how-we-') }}>Services</button></li>
         {nav.map(([n, h]) => <li><a href={h} aria-current={at(h) ? 'page' : undefined}>{n}</a></li>)}
+        <li class="cn" aria-hidden="true" data-corners><i></i><i></i></li>
       </ul>
-      <ul class="r">
-        <li><button type="button" class="find" data-find aria-keyshortcuts="/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span class="w1">What are you trying to fix?</span><span class="w2">Search</span></button></li>
-        <li><a href="/public-sector/" aria-current={at('/public-sector') ? 'page' : undefined}>G-Cloud 15</a></li>
-        <li><a class="talk" href="/contact/">Book a call</a></li>
-      </ul>
+      <button type="button" class="find" data-find aria-keyshortcuts="/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span class="w1">What are you trying to fix?</span><span class="w2">Search</span></button>
+      <a class="talk" href="/contact/">Book a call</a>
     </nav>
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-menu>Menu</button>
+    <div class="tray" data-tray>
+      <div class="panel" id="p-products" data-pane inert role="group" aria-label="Products"><Panes />
+        <div class="foot"><a class="txt" href="/store/">Open the Amp Store</a><a class="txt" href="/store/#start">Not sure which one? Start from the problem</a></div></div>
+      <div class="panel" id="p-services" data-pane inert role="group" aria-label="Services"><div class="sv">
+        {engagements.map((e) => <a class="svc" href={`/how-we-work/${e.id}/`}><span class="q">{e.data.question}</span><b>{e.data.name}</b><span>{e.data.length}</span><span class="wk" aria-hidden="true">{Array.from({ length: 8 }, (_, i) => <i class:list={{ f: i < e.data.weeks }}></i>)}</span></a>)}
+        <div class="side"><a href="/how-we-work/"><b>How we work</b><span>What our people do, and what we leave to AI.</span></a><a href="/how-we-build/"><b>How we build</b><span>AI agents, MCP and the habits behind them.</span></a></div></div></div>
+    </div>
   </div>
   <div class="scrim" data-scrim></div>
 </header>
@@ -32,8 +31,8 @@ const { overlay } = Astro.props; const here = Astro.url.pathname; const at = (h:
   <div class="top"><img src={logo.dark} alt="Amplified" width="150" height="32"><button type="button" data-close>Close</button></div>
   <button type="button" class="mf" data-close data-find><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>What are you trying to fix?</button>
   <nav aria-label="Main, mobile">
-    {shelves.map((s) => { const kin = products.filter((p) => p.data.shelf === s.id); return <details name="menu" class={s.id} style={`background-color:${s.bg}`}><summary><span>{s.name}</span><img src={`/media/s-${kin[0].id}-400.webp`} alt="" width="92" height="92" loading="lazy"></summary><ul>{kin.map((p) => <li><a href={`/store/${p.id}/`}>{p.data.name}</a></li>)}</ul></details>; })}
-    <ul class="pl"><li><a href="/store/">The Amp Store</a></li><li><a href="/how-we-work/">Services</a></li>{nav.map(([n, h]) => <li><a href={h}>{n}</a></li>)}<li><a href="/thinking/">Thinking</a></li><li><a href="/how-we-build/">How we build</a></li><li><a href="/public-sector/">G-Cloud 15</a></li></ul>
+    {shelves.map((s) => { const kin = products.filter((p) => p.data.shelf === s.id); return <details name="menu" class={s.id} style={`background-color:${s.bg}`}><summary><span>{s.name}</span><img src={`/media/s-${kin[0].id}-400.webp`} alt="" width="92" height="92" loading="lazy"></summary><ul>{kin.map((p) => <li><a href={`/store/${p.id}/`}>{p.data.name}<span>{p.data.tag}{!p.data.available && ', soon'}</span></a></li>)}</ul></details>; })}
+    <ul class="pl"><li><a href="/store/">The Amp Store</a></li><li><a href="/how-we-work/">Services</a></li>{nav.map(([n, h]) => <li><a href={h}>{n}</a></li>)}<li><a href="/how-we-build/">How we build</a></li></ul>
   </nav>
   <a class="btn coral" href="/contact/">Book a call</a>
 </dialog>
@@ -42,42 +41,39 @@ const { overlay } = Astro.props; const here = Astro.url.pathname; const at = (h:
   <ul id="fr" role="listbox" aria-label="Results"></ul><p role="status" class="vh" data-count></p>
 </dialog>
 <style>
-.hd{position:sticky;top:0;z-index:50;color:var(--ink);view-transition-name:header;--h:84px;height:var(--h)}
-.bar{position:relative;z-index:2;height:100%;padding:0 var(--pad);display:flex;align-items:center;gap:clamp(24px,3.4vw,60px);background:var(--white);transition:background-color .2s ease}
-.hd.overlay{margin-bottom:calc(var(--h)*-1)}.hd.overlay:not([data-solid],[data-open]) .bar{background:transparent}
-.hd[data-solid]:not([data-open]) .bar{box-shadow:0 1px 0 var(--rule)}
-.logo{display:flex;min-height:44px;align-items:center;flex:none}.logo img{width:168px}
-.desk{flex:1;display:flex;justify-content:space-between}.desk>ul{display:flex;align-items:center}
-.desk>ul>li>:is(a,button){text-decoration:none;display:flex;align-items:center;min-height:48px;padding:0 14px;font-size:1.0625rem;letter-spacing:-.012em;font-weight:500;white-space:nowrap;position:relative}
-.desk>ul>li>:is(a,button):not(.talk,.find)::after{content:'';position:absolute;left:14px;right:14px;bottom:9px;height:2px;background:var(--coral);transform:scaleX(0);transform-origin:left;transition:transform .2s var(--out)}
-.hd:not([data-open]) .desk>ul>li>:is([aria-current],.on)::after,.desk>ul>li>[aria-expanded=true]::after{transform:none!important}
-.desk>.r{gap:4px}.desk,.desk>.r,.desk>.r>li:last-child{height:100%}
-/* The bar ends in a solid block, built into the corner like the logo's own corners */
-.desk>ul>li>.talk{height:100%;margin-left:14px;margin-right:calc(var(--pad)*-1);padding:0 var(--pad) 0 clamp(24px,2.4vw,40px);background:var(--ink);color:#fff;font-weight:600;transition:background-color .2s ease}
-.desk>ul>li>.find{gap:10px;min-width:262px;padding:0 4px 0 0;font-weight:400;color:var(--muted);box-shadow:inset 0 -1.5px color-mix(in srgb,var(--ink) 45%,transparent);transition:color .16s ease,box-shadow .16s ease}.find svg{color:var(--ink);flex:none}.w2{display:none}
-.panel{position:absolute;top:100%;left:0;right:0;background:var(--white);max-height:calc(100dvh - var(--h));overflow:auto;visibility:hidden;opacity:0;clip-path:inset(0 0 24px 0);transition:opacity .14s ease,clip-path .2s var(--out),visibility .14s}
-.panel[data-on]{visibility:visible;opacity:1;clip-path:inset(0);transition:opacity .14s ease,clip-path .2s var(--out)}
-.hd[data-swap] .panel{transition-duration:0s}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 32px;padding:8px var(--pad)}.foot .txt{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.22em}
-.panel.sv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.1fr);background:var(--plaster)}
-.svc{display:flex;flex-direction:column;text-decoration:none;padding:30px 28px 30px clamp(20px,2vw,32px);border-right:1px solid #DCCBE1}.svc:first-child{padding-left:var(--pad)}.svc .q{font-size:clamp(1.5rem,2vw,2.1rem);line-height:1.1;letter-spacing:-.04em;max-width:10em;padding-bottom:56px}.wt{display:grid;margin-top:auto}.svc b{font-weight:600}
-.wk{display:flex;gap:3px;margin-top:12px}.wk i{height:14px;flex:1;background:#DCC8E1}.wk .f{background:var(--purple)}
-.side{background:var(--white);padding:16px var(--pad) 16px 28px;display:grid;align-content:center}.side a{display:block;text-decoration:none;padding:14px 0}.side a+a{border-top:1px solid var(--rule)}.side b{font-weight:600;display:block}.side span{line-height:1.35;display:block;margin-top:2px;color:var(--muted)}
-.scrim{position:fixed;inset:0;z-index:-1;background:rgba(42,16,48,.34);opacity:0;pointer-events:none;transition:opacity .2s ease}.hd[data-open] .scrim{opacity:1;pointer-events:auto}
-.burger{display:none;min-height:48px;padding:0 4px;font-weight:600;margin-left:auto}
+.hd{position:sticky;top:0;z-index:50;height:var(--h);margin-bottom:calc(var(--h)*-1);padding:12px 12px 0;pointer-events:none;view-transition-name:header;transition:transform .32s var(--out)}
+.hd[data-away]{transform:translateY(-100%)}.hd:has(:focus-visible){transform:none}
+.slab{position:relative;z-index:2;height:64px;padding-left:20px;display:flex;align-items:stretch;gap:clamp(16px,2.4vw,40px);background:var(--ink);color:#fff;pointer-events:auto;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.logo{display:flex;align-items:center;flex:none}.logo img{width:150px}
+.desk{flex:1;display:flex;align-items:stretch;min-width:0}.l{position:relative;display:flex;align-items:center;margin-right:auto}
+.l>li>:is(a,button){display:flex;align-items:center;min-height:44px;padding:0 13px;font-size:1.0625rem;font-weight:500;letter-spacing:-.012em;white-space:nowrap;text-decoration:none}
+/* The two corners of the logo. They travel at different speeds, so they stretch apart and close again around the next word. */
+.cn{position:absolute;left:0;top:50%;height:38px;margin-top:-19px;pointer-events:none;opacity:0;transition:opacity .16s ease}.cn[data-on]{opacity:1}.cn i{position:absolute;left:0;width:11px;height:11px;transition:transform .24s var(--out)}
+.cn i:first-child{top:0;border:solid #fff;border-width:3px 0 0 3px;transform:translateX(var(--a,0))}.cn i:last-child{bottom:0;border:solid var(--coral);border-width:0 3px 3px 0;transform:translateX(var(--b,0));transition-duration:.34s}
+.find{display:flex;align-items:center;gap:10px;padding:0 20px;white-space:nowrap;color:var(--on-dark);transition:color .16s ease}.find svg{flex:none;color:#fff}.w2{display:none;color:#fff;font-weight:500}
+.talk{display:flex;align-items:center;padding:0 26px;white-space:nowrap;background:var(--coral);color:var(--ink);font-weight:600;letter-spacing:-.012em;text-decoration:none;transition:background-color .2s ease}
+/* The tray is the slab growing. Only its clip moves, so opening and swapping menus never shifts the page. */
+.tray{position:absolute;top:100%;left:0;right:0;height:var(--full,0);background:var(--ink);clip-path:inset(0 0 calc(100% - var(--open,0px)) 0);visibility:hidden;transition:clip-path .3s var(--out),visibility .3s;max-height:calc(100dvh - 88px);overflow:hidden auto}
+.hd[data-open] .tray{visibility:visible;transition:clip-path .3s var(--out)}
+.panel{position:absolute;inset:0 0 auto;padding:4px;opacity:0;visibility:hidden;transition:opacity .16s ease,visibility .16s}.panel[data-on]{opacity:1;visibility:visible;transition:opacity .16s ease}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 32px;padding:6px 18px 4px}.foot .txt{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.22em}
+.sv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.svc{display:flex;flex-direction:column;background:var(--plaster);color:var(--ink);text-decoration:none;padding:22px}.svc .q{font-size:clamp(1.45rem,1.9vw,2rem);line-height:1.1;letter-spacing:-.04em;max-width:10em;padding-bottom:64px;margin-bottom:auto}.svc b,.side b{font-weight:600}
+.wk{display:flex;gap:3px;margin-top:12px}.wk i{height:12px;flex:1;background:#DCC8E1}.wk .f{background:var(--purple)}
+.side{display:grid;gap:4px}.side a{background:#43204D;padding:20px 22px;text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end}.side span{line-height:1.35;margin-top:2px;color:var(--on-dark)}
+.scrim{position:fixed;inset:0;z-index:1;background:rgba(42,16,48,.42);opacity:0;pointer-events:none;transition:opacity .24s ease}.hd[data-open] .scrim{opacity:1;pointer-events:auto}
+.burger{display:none;padding:0 22px;font-weight:600;margin-left:auto}
 .menu{border:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;padding:16px var(--pad) 28px;background:var(--ink);color:#fff;flex-direction:column;opacity:0;overflow:auto;transition:opacity .2s ease,display .2s allow-discrete,overlay .2s allow-discrete}
 .menu[open]{display:flex;opacity:1}@starting-style{.menu[open]{opacity:0}}.menu .btn{flex:none}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.top button{min-height:48px;font-weight:600}
 .mf{display:flex;align-items:center;gap:12px;min-height:56px;margin-bottom:20px;font-size:1.1875rem;box-shadow:inset 0 -1.5px var(--on-dark);flex:none}
 .menu nav{flex:1}.menu details{margin-inline:calc(var(--pad)*-1);color:var(--ink)}.menu details.build{color:#fff}.menu summary{display:flex;justify-content:space-between;align-items:center;height:80px;overflow:hidden;padding:0 14px 0 var(--pad);font-size:1.75rem;letter-spacing:-.045em;cursor:pointer;list-style:none}.menu summary::-webkit-details-marker{display:none}.menu summary:focus-visible{outline-offset:-5px}.menu summary img{width:92px;height:92px}
-.menu details ul{display:grid;grid-template-columns:1fr 1fr;padding:0 var(--pad) 18px}.menu details a{display:flex;align-items:center;min-height:48px;text-decoration:none;font-size:1.25rem;letter-spacing:-.02em}
+.menu details ul{display:grid;grid-template-columns:1fr 1fr;padding:0 var(--pad) 18px}.menu details a span{display:block;font-size:1rem;line-height:1.3;letter-spacing:0}.menu details a{display:block;padding:7px 8px 7px 0;line-height:1.15;text-decoration:none;font-size:1.25rem;letter-spacing:-.02em}
 .pl{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;margin-top:16px}.pl a{display:flex;align-items:center;min-height:52px;text-decoration:none;font-size:1.25rem;letter-spacing:-.02em}.menu .btn{margin-top:20px}
-.fd{border:0;padding:0;margin:0 auto;width:100%;max-width:none;max-height:min(100dvh,760px);background:var(--white);color:var(--ink);overflow:auto;opacity:0;transition:opacity .16s ease,display .16s allow-discrete,overlay .16s allow-discrete}.fd[open]{opacity:1}@starting-style{.fd[open]{opacity:0}}.fd::backdrop{background:rgba(42,16,48,.5)}
-.fd form{display:flex;align-items:center;gap:24px;padding:14px var(--pad);border-bottom:1.5px solid var(--ink);position:sticky;top:0;background:var(--white)}.fd input{flex:1;min-width:0;font:inherit;color:inherit;font-size:clamp(1.4rem,3.6vw,3.4rem);letter-spacing:-.045em;line-height:1.2;border:0;outline:0;background:none;padding:10px 0;appearance:none}.fd input::placeholder{color:#7E6687;opacity:1}.fd form button{font-weight:600;min-height:48px}
-.fd ul{padding:10px 0 26px}.fd :global(li a){display:grid;grid-template-columns:52px minmax(0,1.1fr) minmax(0,1.6fr) 7em;gap:4px 24px;align-items:center;padding:10px var(--pad);text-decoration:none;min-height:72px}.fd :global(li[aria-selected=true] a){background:var(--plaster)}.fd :global(li img),.fd :global(li i){width:52px;height:52px;display:block;background:var(--plaster)}.fd :global(li .sy){padding:14px}.fd :global(li b){font-weight:600;font-size:1.25rem;letter-spacing:-.02em;line-height:1.2}.fd :global(li .k){color:var(--muted);text-align:right}.fd :global(.none){padding:22px var(--pad)}
-@media (hover:hover){.desk>ul>li>:is(a,button):hover::after{transform:none!important}.desk>ul>li>.talk:hover{background:var(--purple)}.desk>ul>li>.find:hover{color:var(--ink);box-shadow:inset 0 -2px var(--coral)}.svc:hover .q,.side a:hover b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.18em}}
-@media (max-width:1320px){.desk>ul>li>.find{min-width:0;box-shadow:none!important;color:var(--ink);font-weight:500;padding-right:12px}.w1{display:none}.w2{display:block}}
-@media (max-width:1240px){.desk>ul>li>:is(a,button){padding:0 9px;font-size:1rem}.desk>ul>li>:is(a,button):not(.talk,.find)::after{left:9px;right:9px}.logo img{width:150px}.bar{gap:18px}}
-@media (max-width:1060px){.desk,.scrim{display:none}.burger{display:flex;align-items:center}.hd{--h:72px}}
+.fd{border:0;padding:0;margin:12px auto 0;width:calc(100% - 24px);max-width:none;max-height:min(calc(100dvh - 24px),760px);background:var(--ink);color:#fff;overflow:auto;opacity:0;clip-path:inset(0 0 60% 0);transition:opacity .16s ease,clip-path .3s var(--out),display .16s allow-discrete,overlay .16s allow-discrete}.fd[open]{opacity:1;clip-path:inset(0)}@starting-style{.fd[open]{opacity:0;clip-path:inset(0 0 60% 0)}}.fd::backdrop{background:rgba(42,16,48,.42)}
+.fd form{display:flex;align-items:center;gap:24px;padding:10px 24px;border-bottom:1px solid var(--rule-dark);position:sticky;top:0;z-index:1;background:var(--ink)}.fd input{flex:1;min-width:0;font:inherit;color:inherit;font-size:clamp(1.4rem,3.6vw,3.4rem);letter-spacing:-.045em;line-height:1.2;border:0;outline:0;background:none;padding:10px 0;appearance:none}.fd input::placeholder{color:#C3AECB;opacity:1}.fd form button{font-weight:600;min-height:48px}
+.fd ul{padding:10px 0 26px}.fd :global(li a){display:grid;grid-template-columns:52px minmax(0,1.1fr) minmax(0,1.6fr) 7em;gap:4px 24px;align-items:center;padding:10px 24px;text-decoration:none;min-height:72px}.fd :global(li[aria-selected=true] a){background:#43204D}.fd :global(li img),.fd :global(li i){width:52px;height:52px;display:block;background:var(--plaster)}.fd :global(li .sy){padding:14px}.fd :global(li b){font-weight:600;font-size:1.25rem;letter-spacing:-.02em;line-height:1.2}.fd :global(li .k){color:var(--on-dark);text-align:right}.fd :global(.none){padding:22px 24px}
+@media (hover:hover){.talk:hover{background:#FF7485}.find:hover{color:#fff}.svc:hover .q,.side a:hover b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.18em}}
+@media (max-width:1400px){.w1{display:none}.w2{display:block}}
+@media (max-width:1140px){.desk,.scrim,.tray{display:none}.burger{display:flex;align-items:center}.hd{padding:10px 10px 0}.slab{height:58px;padding-left:16px}.logo img{width:142px}}
 @media (max-width:760px){.fd :global(li a){grid-template-columns:44px 1fr}.fd :global(li img),.fd :global(li i){width:44px;height:44px;grid-row:1/3}.fd :global(li .k){display:none}.fd :global(li .d){grid-column:2;font-size:1rem;line-height:1.35}}
 </style>

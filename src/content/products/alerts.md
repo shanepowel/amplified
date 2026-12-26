@@ -3,6 +3,7 @@ name: "Alerts"
 order: 4
 shelf: "build"
 line: "Find out when something has quietly stopped."
+tag: "Silent failures"
 available: true
 headline: "Hear about silent failures before your customers do"
 intro: "Some failures make no noise. An overnight feed stops, or a form sends nothing for a week, and nobody finds out until a customer calls. Alerts watches the connections between your systems and tells you when something that should have happened has not."

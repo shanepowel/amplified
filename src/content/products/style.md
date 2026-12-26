@@ -3,6 +3,7 @@ name: "Style"
 order: 2.5
 shelf: "build"
 line: "Keep every product you ship looking like yours."
+tag: "Design consistency"
 available: true
 headline: "Make every product look like the same company made it"
 intro: "Software drifts. One team builds a button, another builds it again, and after a few years your products look like they came from different companies. Style reads your code, shows you where that has happened, and gives you one place to set it right."

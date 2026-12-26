@@ -15,7 +15,7 @@ const { close = 'short' } = Astro.props;
     </div>
     <nav aria-label="Footer" class="cols">
       {shelves.map((s) => <div><h3>{s.name}</h3><ul>{products.filter((p) => p.data.shelf === s.id).map((p) => <li><a href={`/store/${p.id}/`}>{p.data.name}</a></li>)}</ul></div>)}
-      <div><h3>Services</h3><ul>{engagements.map((e) => <li><a href={`/how-we-work/${e.id}/`}>{e.data.name}</a></li>)}<li><a href="/how-we-work/">How we work</a></li><li><a href="/how-we-build/">How we build</a></li><li><a href="/public-sector/">G-Cloud 15</a></li></ul></div>
+      <div><h3>Services</h3><ul>{engagements.map((e) => <li><a href={`/how-we-work/${e.id}/`}>{e.data.name}</a></li>)}<li><a href="/how-we-work/">How we work</a></li><li><a href="/how-we-build/">How we build</a></li></ul></div>
       <div class="co"><h3>Company</h3><ul>{nav.map(([n, h]) => <li><a href={h}>{n}</a></li>)}<li><a href="/brand/">Brand kit</a></li><li><a href="/contact/">Contact</a></li></ul></div>
     </nav>
   </div>

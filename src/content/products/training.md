@@ -3,6 +3,7 @@ name: "Training"
 order: 14
 shelf: "answer"
 line: "Practise difficult conversations before they happen."
+tag: "Role play"
 available: false
 headline: "Practise the conversation before you have it"
 intro: "Slides and quizzes don’t show how someone will handle an upset customer. Training puts people in a realistic conversation, tells them how they did and shows what each of them can now do."

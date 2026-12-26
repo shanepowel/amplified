@@ -3,6 +3,7 @@ name: "Jobs"
 order: 6
 shelf: "run"
 line: "Follow every job from quote to payment."
+tag: "Quotes to invoices"
 available: true
 headline: "Follow every job from quote to payment"
 intro: "If your work has a start, a duration and a finish, money leaks out in between: hire that ran over, a variation nobody billed, a quote that was never chased. Jobs keeps the whole life of the work in one place so you can see it."

@@ -3,6 +3,7 @@ name: "Knowledge"
 order: 13
 shelf: "answer"
 line: "Write it once and use it everywhere."
+tag: "Shared wiki"
 available: true
 headline: "One place for what your organisation knows"
 intro: "Knowledge is a wiki that feeds everything else: search for your team, pages for your website and the material your assistant answers from."

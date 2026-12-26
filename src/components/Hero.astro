@@ -3,6 +3,7 @@ import { home } from '../data/site'; import T from './ui/T.astro';
 const [a, b, c] = home.hero;
 ---
 <section class="hero" data-hero data-media="/media/" data-model="/media/mark.glb">
+  <script is:inline>/* Before anything is painted, so the page never shifts for people who ask for less movement */ if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.currentScript.parentElement.dataset.still = '';</script>
   <div class="stage">
     <picture><source media="(max-aspect-ratio:4/5)" srcset="/media/hero0-tall.webp"><img class="poster" src="/media/hero0.webp" alt="Architectural model of the Amplified mark. One half stands in coral. The other, in purple, rises to meet it. Small figures walk around them." fetchpriority="high" width="1920" height="1200"></picture>
     <canvas aria-hidden="true"></canvas>

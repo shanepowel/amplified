@@ -13,7 +13,7 @@ export const sectorIds = ['infrastructure', 'energy', 'finance', 'public', 'tech
 
 export const collections = {
   products: defineCollection({ loader: md('products'), schema: z.object({
-    name: z.string(), order: z.number(), price: z.string().optional(), /* leave out until it is agreed; nothing shows while it is empty */ screenshot: picture, shelf: z.enum(['build', 'run', 'answer']), line: z.string().max(70),
+    name: z.string(), order: z.number(), price: z.string().optional(), /* leave out until it is agreed; nothing shows while it is empty */ screenshot: picture, shelf: z.enum(['build', 'run', 'answer']), line: z.string().max(70), tag: z.string().max(24),
     available: z.boolean(), headline: z.string(), intro: z.string(), does: z.array(block).min(3).max(5),
     fits: z.array(z.string()).min(2), needs: z.string(), instead: z.object({ when: z.string(), product: reference('products') }), ask: z.string().optional(), /* a question someone could ask it through their own AI assistant; leave out if it isn't reachable that way */ related: z.array(reference('products')).min(2).max(3), platformName: z.string() }) }),
   engagements: defineCollection({ loader: md('engagements'), schema: z.object({

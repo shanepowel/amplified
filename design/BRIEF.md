@@ -70,5 +70,28 @@
 - **Nothing is hidden from people who want a list:** "All sixteen" shows every product with its line, as plain text.
 - **Signature, in small:** each object arrives as two halves that slide together, like the logo. It runs only when someone chooses a product, and not at all with reduced motion on.
 - **Shelves look the same everywhere:** three blocks of colour with names only, in the Products menu, on the home page, in the phone menu and at the top of the stage. Point at a name and its object appears.
-- **Header:** four links instead of five (Thinking moved to the footer, the phone menu and search). Search is a visible question. Book a call is a solid block built into the corner.
+- **Header:** replaced by version 7.
 - **Directions considered on paper, not prototyped:** (A) one product on a stage; (B) one long wall you scroll sideways, which hides how much is left and is awkward with a keyboard; (C) a plain index with a picture on hover, which is calm but wastes the objects and has no equivalent on a phone. A was built, and C survives as "All sixteen".
+
+## Version 7, December 2026: the header, and one message
+
+**The slab.** The header is one dark slab that floats over the page. Menus grow out of it, so the bar and the menu are one object. It steps out of the way going down a page and returns on the way up. The logo's two corner pieces mark the current page and glide to whatever you point at; that is the only decoration it has.
+
+**What we took from others** (home pages read on 26 December 2026)
+- Turner & Townsend and AND Digital float the bar over the page. AND's is a dark pill, so ours is square, like the logo.
+- Aiimi, AND, Faculty, McKinsey's QuantumBlack and Thoughtworks all give their articles a place in the main menu. We took Thinking out and put it back.
+- Turner & Townsend and Thoughtworks say what kind of firm they are in one sentence. We had not used the word "consultancy" in our opening.
+- None of the six puts a procurement framework in the main menu. Ours says "Public sector", and the page leads with G-Cloud 15.
+
+**One message, said the same way everywhere**
+
+| Place | Words |
+|---|---|
+| Line | AI products, and the people who make them work. |
+| What we are | An AI consultancy that builds its own products for regulated organisations. |
+| Shelves | Build with AI, Run operations, Help people |
+| Services | Map your AI, Shape your teams, Launch your programme |
+| Public sector | Our consulting is on G-Cloud 15. Products are not. |
+| Next step | Book a call, on every button and on the page it leads to |
+
+Every product also has a tag of two or three words for the menu, because a name such as Control says nothing on its own.

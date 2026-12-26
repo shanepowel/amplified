@@ -15,8 +15,9 @@ collections:
     fields:
       - { name: name, label: "Name (after “Amplified”)", widget: string }
       - { name: order, label: "Order in the store", widget: number }
-      - { name: shelf, label: "Shelf", widget: select, options: [{label: "Build software", value: build}, {label: "Run operations", value: run}, {label: "Answer people", value: answer}] }
+      - { name: shelf, label: "Shelf", widget: select, options: [{label: "Build with AI", value: build}, {label: "Run operations", value: run}, {label: "Help people", value: answer}] }
       - { name: line, label: "One line for the store", widget: string }
+      - { name: tag, label: "Two or three words for the menu", widget: string }
       - { name: available, label: "Available now", widget: boolean }
       - { name: price, label: "Price (nothing shows while this is empty)", widget: string, required: false }
       - { name: screenshot, label: "Real screenshot (replaces the drawn screen)", widget: image, required: false }

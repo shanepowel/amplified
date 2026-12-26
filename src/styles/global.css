@@ -2,7 +2,7 @@
 :root{
   --ink:#2A1030;--purple:#6A2A76;--deep:#33113F;--coral:#EC5165;--plaster:#F1E5F3;--pale:#F8F3F9;--white:#fff;
   --muted:#65516D;--rule:#CDBFD3;--on-dark:#E2D5E7;--rule-dark:#6E4F78;--passed:#0B6363;
-  --pad:clamp(20px,4.4vw,72px);--gap:clamp(20px,2.4vw,40px);--sec:clamp(72px,8vw,136px);
+  --h:88px;--pad:clamp(20px,4.4vw,72px);--gap:clamp(20px,2.4vw,40px);--sec:clamp(72px,8vw,136px);
   --out:cubic-bezier(.23,1,.32,1);--inout:cubic-bezier(.77,0,.175,1);
   --t-giant:clamp(3.9rem,11.6vw,13rem);--t-xl:clamp(3.2rem,7.4vw,8rem);--t-l:clamp(2.6rem,5.4vw,5.8rem);--t-m:clamp(2rem,3.5vw,3.6rem);--t-s:clamp(1.45rem,2vw,2.1rem);--t-lead:clamp(1.15rem,1.45vw,1.45rem)
 }
@@ -17,6 +17,11 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1.5px}
 button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;border-radius:0;padding:0;cursor:pointer;text-align:left;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
 main:focus{outline:none}
+/* The header floats, so the first section of each page runs up behind it */
+.under>:first-child:not([data-store],[data-compare],article,[data-contact]),.under>:is([data-store],[data-compare],article)>:first-child,.under>[data-contact]>*{border-top:var(--h) solid transparent}
+/* Page menus tuck under the header, and move up when it steps away */
+.toc{top:calc(var(--h) - 12px)!important;transition:top .32s var(--out)}body:has([data-away]) .toc{top:0!important}
+@media (max-width:1140px){:root{--h:76px}}
 .giant{font-size:var(--t-giant);line-height:.86;letter-spacing:-.068em;margin-left:-.045em}
 .xl{font-size:var(--t-xl);line-height:.93;letter-spacing:-.06em;margin-left:-.03em}
 .l{font-size:var(--t-l);line-height:.98;letter-spacing:-.054em;margin-left:-.02em}
