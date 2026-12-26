@@ -160,3 +160,5 @@ The home page set up a world: plaster ground, three blocks, a finish line and pe
 The short scenes are ordinary silent videos that play once, for under five seconds, then hold their last frame. The service walks use the same player as the home page. Each has a still or a plain version for people who prefer less movement, ask to save data, or use an older browser. Screen readers get the full week by week list either way.
 
 **Playing the walks.** The home page walk and each "Week by week" have a Play button. It glides to a step, holds while people read, then glides on, because the frames are spaced for scrolling and would look jerky at a slow, constant speed. Scrolling, touching or pressing a key hands control back. "Week by week" also moves off by itself for about a second when it comes into view, so people can see that it moves. Neither starts for people who prefer less movement.
+
+**Smaller headings.** Shane found the big text too big. Page titles, section headings and large figures came down by about a fifth, and small headings by about a tenth. Introductions and body text kept their size, because they were not the problem and evaluators read them.
