@@ -41,7 +41,8 @@ export async function startWorld(root) {
   await document.fonts.load('400 40px "Kumbh Sans Variable"');
   const gl = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); gl.setClearColor(new Color('#F1E5F3'), 1); gl.shadowMap.enabled = true; gl.shadowMap.type = VSMShadowMap;
   const scene = new Scene(), cam = new PerspectiveCamera(30, 1, 0.1, 200); cam.up.set(0, 0, 1);
-  scene.add(new HemisphereLight('#fff6ff', '#c79fd0', 2.05)); const sun = new DirectionalLight('#fff3ec', 2.1); sun.position.set(-13, -9, 21); sun.castShadow = true; Object.assign(sun.shadow, { radius: 5, blurSamples: 14, bias: -0.0006, normalBias: 0.03 }); sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -17, right: 17, top: 13, bottom: -13, near: 4, far: 60 }); scene.add(sun);
+  scene.add(new HemisphereLight('#fff6ff', '#c79fd0', 2.05)); const sun = new DirectionalLight('#fff3ec', 2.1); sun.position.set(-13, -9, 21); sun.castShadow = true; Object.assign(sun.shadow, { radius: 5, blurSamples: 14, bias: -0.0006, normalBias: 0.03 }); const small = innerWidth < 800; sun.shadow.mapSize.setScalar(small ? 1024 : 2048); // phones get lighter shadows and fewer pixels
+  Object.assign(sun.shadow.camera, { left: -17, right: 17, top: 13, bottom: -13, near: 4, far: 60 }); scene.add(sun);
   const floor = new Mesh(new PlaneGeometry(140, 140), new ShadowMaterial({ color: '#4b2a5c', opacity: 0.34 })); floor.receiveShadow = true; scene.add(floor);
   const bars = STROKES.map((d, i) => piece(d, work[i].weeks)); bars.forEach((b) => scene.add(b.m));
   // The line they all finish on
@@ -78,9 +79,11 @@ export async function startWorld(root) {
     f.forEach((p, i) => { const k = smooth(F[i][0] - S, F[i][0] + S, q); c = c.map((s, j) => mix(s, p[j], k)); }); return c;
   };
   const F = [[0.56, 0.71], [0.71, 0.86], [0.86, 1.01]];
-  const size = () => { const r = canvas.getBoundingClientRect(); W = r.width || 1; Hh = r.height || 1; gl.setPixelRatio(Math.min(devicePixelRatio, W > 1600 ? 1.5 : 2)); gl.setSize(W, Hh, false); scroll(); if (q < 0) q = target; };
+  const size = () => { const r = canvas.getBoundingClientRect(); W = r.width || 1; Hh = r.height || 1; gl.setPixelRatio(Math.min(devicePixelRatio, W > 1600 ? 1.5 : small ? 1.75 : 2)); gl.setSize(W, Hh, false); scroll(); if (q < 0) q = target; };
   const scroll = () => { const r = root.getBoundingClientRect(); target = clamp(-r.top / Math.max(1, r.height - innerHeight)); };
-  const see = (el, on, y = 0) => { el.style.opacity = on.toFixed(3); el.style.transform = `translateY(${y.toFixed(1)}px)`; el.style.visibility = on < 0.02 ? 'hidden' : 'visible'; };
+  // Touch the page only when something has changed, so the browser isn't repainting words that are standing still
+  const was = new Map(), put = (el, key, v, set) => { const m = was.get(el) ?? was.set(el, {}).get(el); if (m[key] !== v) { m[key] = v; set(v); } };
+  const see = (el, on, y = 0) => { put(el, 'o', on.toFixed(2), (v) => (el.style.opacity = v)); put(el, 'y', on < 0.02 ? '0' : y.toFixed(1), (v) => (el.style.transform = `translateY(${v}px)`)); put(el, 'v', on < 0.02 ? 'hidden' : 'visible', (v) => (el.style.visibility = v)); };
   function draw(now) {
     const T = W / Hh < 0.8, un = smooth(0.12, 0.45, q), t = clamp((q - 0.12) / 0.33); if (t !== shaped) { shaped = t; bars.forEach((b, i) => b.shape(clamp(t * 1.24 - [0.1, 0.24, 0][i]))); }
     const words = smooth(0.43, 0.49, q), near = F.map(([a, b], i) => smooth(a - 0.03, a + 0.03, q) * (i < 2 ? 1 - smooth(b - 0.03, b + 0.03, q) : 1)), any = Math.max(...near);
@@ -91,9 +94,9 @@ export async function startWorld(root) {
     goal.scale.y = Math.max(0.0001, smooth(0.38, 0.5, q)); goal.visible = q > 0.38; walk(now, smooth(0.4, 0.5, q), T);
     const c = pose(T), calm = un; cam.position.set(c[0] + sx * 1.6 * calm, c[1] + sy * calm, c[2] + sy * 1.2 * calm); v3.set(c[3], c[4], c[5]); cam.aspect = W / Hh; const asp = T ? cam.aspect : Math.min(cam.aspect, 2); cam.fov = (Math.atan(Math.tan((c[6] * Math.PI) / 360) / asp) * 360) / Math.PI; if (!T && cam.aspect < 1.5) cam.fov *= 1.12;
     const dy = T ? 0.2 * (1 - un) - 0.02 * un - 0.13 * any : 0.05 * un - 0.03 * any, dx = T ? 0 : 0.15 * any; cam.setViewOffset(W, Hh, -dx * W, -dy * Hh, W, Hh); cam.lookAt(v3); gl.render(scene, cam);
-    canvas.style.opacity = root.dataset.join === undefined ? 1 : smooth(0.005, 0.075, q);
-    root.toggleAttribute('data-on', q > 0.08); const h = smooth(0.43, 0.49, q) * (1 - smooth(0.51, 0.55, q)); see(head, h, 24 * (1 - smooth(0.43, 0.49, q))); panels.forEach((p, i) => see(p, smooth(0.62, 1, near[i]), 14 * (1 - smooth(0.62, 1, near[i]))));
-    see(rail[0].parentElement, smooth(0.45, 0.5, q)); rail.forEach((b, i) => { const on = near[i] > 0.5; if (on !== (b.getAttribute('aria-pressed') === 'true')) b.setAttribute('aria-pressed', String(on)); b.style.setProperty('--f', clamp((q - F[i][0]) / (F[i][1] - F[i][0])).toFixed(3)); });
+    put(canvas, 'o', smooth(0.005, 0.075, q).toFixed(3), (v) => (canvas.style.opacity = v));
+    put(root, 'on', q > 0.08, (v) => root.toggleAttribute('data-on', v)); const h = smooth(0.43, 0.49, q) * (1 - smooth(0.51, 0.55, q)); see(head, h, 24 * (1 - smooth(0.43, 0.49, q))); panels.forEach((p, i) => see(p, smooth(0.62, 1, near[i]), 14 * (1 - smooth(0.62, 1, near[i]))));
+    see(rail[0].parentElement, smooth(0.45, 0.5, q)); rail.forEach((b, i) => { const on = near[i] > 0.5; put(b, 'on', on, (v) => b.setAttribute('aria-pressed', String(v))); put(b, 'f', clamp((q - F[i][0]) / (F[i][1] - F[i][0])).toFixed(3), (v) => b.style.setProperty('--f', v)); });
   }
   function frame(now) { raf = visible ? requestAnimationFrame(frame) : 0; const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; q += (target - q) * (1 - Math.exp(-dt * 8)); if (Math.abs(target - q) < 1e-5) q = target; sx += (px - sx) * (1 - Math.exp(-dt * 4)); sy += (py - sy) * (1 - Math.exp(-dt * 4)); draw(now); }
   const go = (i) => { const r = root.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (F[i][0] + 0.05) * (r.height - innerHeight), behavior: 'smooth' }); };
