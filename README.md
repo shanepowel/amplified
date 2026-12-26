@@ -35,10 +35,19 @@ A new product also needs:
 
 ### Editing in a browser
 
-There is an editing screen at `/admin` (Sveltia CMS). It saves to GitHub, so every change has a history and can be undone.
+Open https://amplified-site.sanity.studio (or `/admin` on the live site) and sign in to Sanity.
 
-- Try it now: `npm run dev`, open `/admin/index.html` in Chrome, choose "Work with Local Repository".
-- For the live site: connect GitHub sign-in following the Sveltia CMS documentation. Not set up yet.
+You can change the team, customer quotes, contact details, the opening words, product and service lines, prices and articles, and write new articles.
+
+- **Sanity wins where a field is filled in.** Empty fields keep the words in `src/content`. So once something is in Sanity, change it there, not in the files.
+- The team is exactly the people listed in Sanity, in order. The first three show on the home page.
+- A new product or customer page still starts in the files, because each needs its own drawing. Sanity can't add those.
+- Published changes appear the next time the site builds. See "Publishing by itself" below.
+- If Sanity can't be reached, Vercel stops the build and leaves the current site up. On your own machine the build uses the files. `SANITY=off npm run build` ignores Sanity.
+
+The connection is `src/data/sanity.ts`. The older records in the same Sanity project (`insight`, `caseStudy`, `engagement`, `siteSettings`) belong to the previous site and are not used.
+
+**Publishing by itself:** in Vercel, open the project, then Settings, Git, Deploy Hooks. Make one for the live branch and copy its address. In Sanity, open the project, then API, Webhooks, and add that address for the `production` dataset on create, update and delete.
 
 ## Placeholders
 

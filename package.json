@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/placeholders.mjs --quiet --strict && astro build",
+    "build": "astro build && node scripts/placeholders.mjs --quiet --built --strict",
     "check": "astro check",
     "preview": "astro preview",
     "preview:pack": "astro build && node scripts/pack-preview.mjs",
@@ -24,6 +24,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
+    "@portabletext/to-html": "^6.0.0",
     "axe-core": "^4.14.1",
     "typescript": "^6.0.3"
   }

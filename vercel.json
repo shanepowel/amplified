@@ -216,6 +216,11 @@
       "source": "/:old(services|org-design|ai-governance|ai-implementation|capability|coaching|transformation|structured-delivery|for-digital-leads|for-delivery-directors|for-cios)/",
       "destination": "/how-we-work/",
       "permanent": false
+    },
+    {
+      "source": "/admin/(.*)?",
+      "destination": "https://amplified-site.sanity.studio/",
+      "permanent": false
     }
   ]
 }
