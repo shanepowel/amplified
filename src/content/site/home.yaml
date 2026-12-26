@@ -36,6 +36,7 @@ store:
   title: The Amp Store
   text: Sixteen products on one platform, so your data, sign-in and billing stay in one place.
 assistant:
+  question: Can my own AI use them?
   title: Works with the AI you already use
   text: You may not need another screen. Ask the assistant you already have, and it uses our products on your behalf, with your permission and nobody else’s.
 sectors:

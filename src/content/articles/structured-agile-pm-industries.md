@@ -1,5 +1,6 @@
 ---
 title: "Structured agile: what it actually means for PM-heavy industries"
+short: "Structured agile for PM-heavy industries"
 order: 3
 standfirst: "A practical guide to adapting agile delivery models for governance-first organisations, without losing delivery pace or accountability."
 minutes: 14

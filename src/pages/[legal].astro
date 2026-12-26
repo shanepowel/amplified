@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro'; import { getCollection, render } from 
 export const getStaticPaths = async () => (await getCollection('legal')).map((l) => ({ params: { legal: l.id }, props: { l } }));
 const { l } = Astro.props; const { Content } = await render(l);
 ---
-<Base title={l.data.title} close="none"><section class="body"><h1 class="xl">{l.data.title}</h1><p class="muted up">Last updated {l.data.updated}</p><Content /></section></Base>
+<Base title={l.data.title} description={`${l.data.title} for Amplified, last updated ${l.data.updated}.`} close="none"><section class="body"><h1 class="xl">{l.data.title}</h1><p class="muted up">Last updated {l.data.updated}</p><Content /></section></Base>
 <style>
 .body{max-width:calc(46rem + 2*var(--pad));padding:clamp(56px,7vw,112px) var(--pad)}.up{margin:20px 0 40px}.body :global(h2){font-size:var(--t-s);line-height:1.15;letter-spacing:-.035em;margin:1.9em 0 .5em}.body :global(p+p),.body :global(p+ul){margin-top:.9em}.body :global(ul){padding-left:1.2em;list-style:square}.body :global(li+li){margin-top:.45em}
 </style>

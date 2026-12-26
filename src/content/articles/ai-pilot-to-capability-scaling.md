@@ -1,5 +1,6 @@
 ---
 title: "From AI pilot to AI capability: how to scale without losing control"
+short: "From AI pilot to AI capability, without losing control"
 order: 9
 standfirst: "The transition from a successful AI pilot to organisation-wide AI capability is where most regulated organisations fail. This is what the successful ones do differently."
 minutes: 12

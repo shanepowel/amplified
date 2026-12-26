@@ -1,5 +1,6 @@
 ---
 title: "AI capability assessment: a framework for regulated industries"
+short: "AI capability assessment for regulated industries"
 order: 10
 standfirst: "How to assess your organisation's AI capability across technical, governance, and leadership dimensions, and use the assessment to build a development plan that actually works."
 minutes: 11

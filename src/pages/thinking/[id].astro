@@ -1,11 +1,11 @@
 ---
-import Base from '../../layouts/Base.astro'; import { articles } from '../../data/site'; import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro'; import { articles, faq, pic } from '../../data/site'; import { render } from 'astro:content';
 export const getStaticPaths = () => articles.map((a) => ({ params: { id: a.id }, props: { a } }));
 const { a } = Astro.props; const d = a.data; const { Content } = await render(a);
 const i = articles.indexOf(articles.find((x) => x.id === a.id)!); const more = [1, 2].map((n) => articles[(i + n) % articles.length]);
 const month = (x: Date) => x.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }); const when = month(d.date) + (d.updated ? ` (updated ${month(d.updated)})` : '');
 ---
-<Base title={d.title} description={d.standfirst}>
+<Base title={d.short ?? d.title} description={d.standfirst} type="article" crumbs={[['Thinking', '/thinking/']]} schema={[{ '@type': 'Article', headline: d.title, description: d.standfirst, datePublished: d.date.toISOString().slice(0, 10), dateModified: (d.updated ?? d.date).toISOString().slice(0, 10), image: new URL(pic(d).src, Astro.site), mainEntityOfPage: new URL(Astro.url.pathname, Astro.site), citation: d.sources.map((s) => s.url) }, ...faq(d.faq)]}>
 <article><header class="top"><div><h1 class="xl">{d.title}</h1><p class="lead">{d.standfirst}</p><p>{when}, {d.minutes} minute read{d.draft && <>. <mark class="ph">Draft for you to edit</mark></>}</p></div></header>
 <div class="body">
   {d.takeaways.length > 0 && <section class="key"><h2>In short</h2><ul>{d.takeaways.map((t) => <li>{t}</li>)}</ul></section>}

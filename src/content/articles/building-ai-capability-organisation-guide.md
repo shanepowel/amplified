@@ -1,5 +1,6 @@
 ---
 title: "Building AI capability across your organisation: a practical guide"
+short: "Building AI capability: a practical guide"
 order: 8
 standfirst: "How regulated organisations build durable AI capability across technical, leadership, and governance functions, without creating a two-tier organisation where AI sits in a silo."
 minutes: 14

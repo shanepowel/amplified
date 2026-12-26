@@ -27,7 +27,7 @@ export const collections = {
     facts: z.array(z.object({ label: z.string(), value: z.string() })), challenge: z.string(), did: z.string(),
     results: z.array(z.string()), close: z.string(), engagement: reference('engagements').optional(), quote: z.string().optional(), quoteBy: z.string().optional(), team: z.string().optional(), industry: z.string().optional(), product: reference('products').optional(), steps: z.array(block).min(2), stayed: z.string(), page: z.boolean().default(true) }) }),
   articles: defineCollection({ loader: md('articles'), schema: z.object({
-    title: z.string(), order: z.number(), standfirst: z.string(), minutes: z.number(), sector: z.enum(sectorIds), image: picture, date: z.coerce.date(),
+    title: z.string(), short: z.string().max(60).optional(), order: z.number(), standfirst: z.string(), minutes: z.number(), sector: z.enum(sectorIds), image: picture, date: z.coerce.date(),
     draft: z.boolean().default(false), author: z.string().optional(), /* kept, not shown on the page */ takeaways: z.array(z.string()).default([]), faq: z.array(z.object({ question: z.string(), answer: z.string() })).default([]),
     updated: z.coerce.date().optional(), sources: z.array(z.object({ label: z.string().min(3), url: z.string().url() })).default([]) /* no link, no listing */ }) }),
   legal: defineCollection({ loader: md('legal'), schema: z.object({ title: z.string(), updated: z.string() }) }),
@@ -41,7 +41,7 @@ export const collections = {
     hero: z.array(z.object({ title: z.string(), text: z.string(), link: z.string(), href: z.string() })).length(3),
     shift: z.object({ title: z.string(), paragraphs: z.array(z.string()) }),
     products: z.object({ title: z.string(), text: z.string(), items: z.array(z.object({ id: z.enum(['control', 'jobs', 'answers']), question: z.string(), text: z.string() })).length(3) }),
-    store: block, assistant: z.object({ title: z.string(), text: z.string() }), gcloud: block, engagements: block, people: block, close: block, sectors: z.object({ title: z.string() }), work: z.object({ title: z.string() }), thinking: z.object({ title: z.string() }) }) }),
+    store: block, assistant: z.object({ question: z.string(), title: z.string(), text: z.string() }), gcloud: block, engagements: block, people: block, close: block, sectors: z.object({ title: z.string() }), work: z.object({ title: z.string() }), thinking: z.object({ title: z.string() }) }) }),
   store: defineCollection({ loader: one('store'), schema: z.object({ text: z.string(), ask: z.string(), next: z.string(),
     needs: z.array(z.object({ id: z.string(), says: z.string().max(46), answer: z.string(), products: z.array(reference('products')).min(1) })),
     included: z.object({ title: z.string(), items: z.array(block) }) }) }),

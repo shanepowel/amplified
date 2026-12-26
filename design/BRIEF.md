@@ -109,3 +109,19 @@ Every product also has a tag of two or three words for the menu, because a name 
 - **Every document we point to has a link.** The old source lists named reports that were wrong, vague or could not be found. They are now two to four real documents under "Further reading", because that is what they are. The build refuses an entry without a link.
 - **Facts carry a date.** An article whose facts change shows when it was updated.
 - **We don't hold up other people's programmes as wins** unless the public record agrees.
+
+## Version 10, December 2026: the finish line
+
+Two directions were built as working pages, for the middle of the home page and for the services page. Pictures of both, at three widths, are in `design/checks/`.
+
+- **A, the finish line (live).** The three pieces of work are drawn to scale. Each block is as long as the work, and all of them end on the same line. It is the promise itself: a fixed length and a clear finish. Nobody else can use the drawing without making the same promise.
+- **B, the first call (branch `claude/direction-first-call`).** The page reads as a conversation. The buyer says what is wrong and we answer. It sounds like us, but the home page grows by almost half, it repeats one shape seven times, and it looks close to a chat window.
+
+**What else changed**
+
+- "Have a go" is now four questions set as the headline. The section about using your own AI assistant is the fourth question, so the page is one section shorter.
+- The Amp Store is four tiles, one of them the way in. Articles are rows. The team heading is the first tile of its own grid.
+- The home page headline takes three lines on a computer, not four.
+- Every page can be read with text at twice the size on a small phone.
+- The stand-in font takes the same room as ours, so the store page no longer moves when the font arrives.
+- Search: articles, questions, services and page trails are described for search engines, and `/llms.txt` summarises the site for AI assistants.

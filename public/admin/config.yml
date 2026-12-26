@@ -100,6 +100,7 @@ collections:
     fields:
       - { name: title, label: "Title", widget: string }
       - { name: order, label: "Order", widget: number }
+      - { name: short, label: "Title in search results (60 characters at most)", widget: string, required: false }
       - { name: standfirst, label: "Standfirst", widget: text }
       - { name: minutes, label: "Minutes to read", widget: number }
       - { name: image, label: "Use a different picture", widget: image, required: false, media_folder: /public/library, public_folder: /library }
@@ -127,7 +128,7 @@ collections:
           - { name: store, label: "Store section", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }
           - { name: engagements, label: "Work with you", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }
           - { name: close, label: "Closing", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }
-          - { name: assistant, label: "Works with your AI", widget: object, fields: [{ name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }
+          - { name: assistant, label: "Works with your AI", widget: object, fields: [{ name: question, label: "Question", widget: string }, { name: title, label: "Title", widget: string }, { name: text, label: "Text", widget: text }] }
           - { name: sectors, label: "Sectors", widget: object, fields: [{ name: title, label: "Title", widget: string }] }
           - { name: work, label: "Results", widget: object, fields: [{ name: title, label: "Title", widget: string }] }
           - { name: thinking, label: "Thinking", widget: object, fields: [{ name: title, label: "Title", widget: string }] }

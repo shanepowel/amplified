@@ -1,5 +1,6 @@
 ---
 title: "Teaching product owner skills in governance-heavy environments"
+short: "Product owner skills in governance-heavy settings"
 order: 12
 standfirst: "How to develop effective Product Owner capability in infrastructure, public sector, and regulated organisations, where the traditional PO model fails and a governance-adapted approach is essential."
 minutes: 12
