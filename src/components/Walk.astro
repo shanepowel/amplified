@@ -1,19 +1,19 @@
 ---
 // A service's plan, walked along its own block. The chart and list are the plain version, and the list is what screen readers get either way.
-import { print, list, stale } from '../data/film';
+import Play from './ui/Play.astro'; import { print, list, stale } from '../data/film';
 import type { CollectionEntry } from 'astro:content'; interface Props { id: string; d: CollectionEntry<'engagements'>['data'] }
 const { id, d } = Astro.props; const i = list.findIndex((x) => x.id === id);
 ---
 <section class="sec on-ink wk" data-weeks={`walk${i}`} data-still={stale ? '' : undefined} style={`--n:${d.weeks}`}>
   <script is:inline>if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.currentScript.parentElement.dataset.still = '';</script>
   <div class="stage"><canvas aria-hidden="true" data-v={print(`walk${i}`)}></canvas>
-  <div class="card"><h2 class="l">Week by week</h2>
+  <div class="card"><div class="top"><h2 class="l">Week by week</h2><Play /></div>
   <div class="gantt" aria-hidden="true"><div class="hdw">{Array.from({ length: d.weeks }, (_, i) => <span>{i + 1}</span>)}</div>{d.plan.map((p) => <div class="gr"><span style={`grid-column:${p.start}/${p.end + 1}`}>{p.title}</span></div>)}</div>
   <ol class="plan">{d.plan.map((p) => <li data-from={p.start - 1} data-to={p.end}><p class="wh">{p.when}</p><h3 class="s">{p.title}</h3><p class="muted">{p.text}</p></li>)}</ol></div>
   <div class="rail" role="group" aria-label="Go to a step">{d.plan.map((p) => <button type="button" data-go aria-pressed="false" style={`flex-grow:${p.end - p.start + 1}`}><span>{p.title}</span></button>)}</div></div>
 </section>
 <style>
-canvas,.rail{display:none}
+canvas,.rail,.top :global(.play){display:none}[data-live] .top :global(.play){display:inline-flex}[data-live] .top{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .gantt{margin-top:clamp(36px,4.4vw,64px);background:linear-gradient(90deg,var(--rule-dark) 1px,transparent 1px) 0/calc(100%/var(--n)) 100%}.hdw,.gr{display:grid;grid-template-columns:repeat(var(--n),1fr)}.hdw span{padding:0 0 14px 12px;color:var(--on-dark);font-size:var(--t-s)}.gr{padding:3px 0}.gr span{background:var(--coral);color:var(--ink);font-weight:600;min-height:54px;padding:4px 12px;display:flex;align-items:center;white-space:nowrap}
 .plan{margin-top:clamp(40px,4.6vw,72px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(28px,3.4vw,56px)}.wh{color:var(--on-dark)}.plan h3{margin:2px 0 8px}
 @media (max-width:900px){.plan{grid-template-columns:minmax(0,1fr)}.gantt{display:none}}
