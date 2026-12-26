@@ -20,7 +20,8 @@ const { name, cuts = ['strip', 'square'], soft = false } = Astro.props; const v 
   for (const c of document.querySelectorAll<HTMLElement>('[data-clip][data-play]')) {
     const v = c.querySelector('video')!, still = () => delete c.dataset.play, src = `/film/${c.dataset.clip}-${'two' in c.dataset && matchMedia('(max-width:700px)').matches ? 'square' : 'strip'}`;
     v.muted = true; v.addEventListener('error', still);
-    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); v.poster = `${src}-first.webp?v=${c.dataset.v}`; v.src = `${src}.mp4?v=${c.dataset.v}`; v.preload = 'auto'; } }, { rootMargin: '500px' });
-    const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { seen.disconnect(); v.play().catch(still); } }, { threshold: 0.4 }); near.observe(c); seen.observe(c);
+    const load = () => { near.disconnect(); if (v.src) return; v.poster = `${src}-first.webp?v=${c.dataset.v}`; v.preload = 'auto'; v.src = `${src}.mp4?v=${c.dataset.v}`; }; // either observer can fire first
+    const near: IntersectionObserver = new IntersectionObserver(([e]) => { if (e.isIntersecting) load(); }, { rootMargin: '500px' });
+    const seen = new IntersectionObserver(([e]) => { if (e.isIntersecting) { seen.disconnect(); load(); v.play().catch(still); } }, { threshold: 0.4 }); near.observe(c); seen.observe(c);
   }
 </script>
