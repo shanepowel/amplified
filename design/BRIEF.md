@@ -88,7 +88,7 @@
 | Place | Words |
 |---|---|
 | Line | AI products, and the people who make them work. |
-| What we are | We build AI products for regulated organisations, and our consultants make them work. |
+| What we are | We build AI products for regulated organisations, and our consultants set them up with your team. |
 | Shelves | Build with AI, Run operations, Help people |
 | Services | Map your AI, Shape your teams, Launch your programme |
 | Public sector | Our consulting is on G-Cloud 15. Products are not. |
@@ -102,4 +102,4 @@ Every product also has a tag of two or three words for the menu, because a name 
 - **One page top.** Title on the left, one short paragraph on the right, the same space around both.
 - **The two corners mean "you are here"** on every page: the header, the product rows, the problem finder and the sector list.
 - **The page ends as it begins.** The closing call and the footer are one floating slab, like the header.
-- **Lead with the products:** "We build AI products for regulated organisations, and our consultants make them work."
+- **Lead with the products:** "We build AI products for regulated organisations, and our consultants set them up with your team."
