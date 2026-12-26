@@ -100,6 +100,7 @@ collections:
     fields:
       - { name: title, label: "Title", widget: string }
       - { name: order, label: "Order", widget: number }
+      - { name: short, label: "Title in search results (60 characters at most)", widget: string, required: false }
       - { name: standfirst, label: "Standfirst", widget: text }
       - { name: minutes, label: "Minutes to read", widget: number }
       - { name: image, label: "Use a different picture", widget: image, required: false, media_folder: /public/library, public_folder: /library }

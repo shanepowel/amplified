@@ -1,10 +1,10 @@
 ---
-import Base from '../layouts/Base.astro'; import Facts from '../components/ui/Facts.astro'; import T from '../components/ui/T.astro'; import { buying, engagements, people } from '../data/site';
+import Base from '../layouts/Base.astro'; import Facts from '../components/ui/Facts.astro'; import T from '../components/ui/T.astro'; import { buying, engagements, people, faq } from '../data/site';
 const bid = people.find((p) => p.role.includes('bids'))!;
 const rows = engagements.map((e) => ({ n: e.data.name, h: `/how-we-work/${e.id}/`, q: e.data.question, l: e.data.line, ph: e.data.phase, len: e.data.length, lot: e.data.lot }));
 const contents = [['services', 'What you can buy'], ['routes', 'Ways to buy'], ['questions', 'Security and data'], ['social', 'Social value'], ['documents', 'Documents']];
 ---
-<Base title="Consulting through G-Cloud 15" description={buying.intro}>
+<Base title="Consulting through G-Cloud 15" description={buying.intro} schema={faq(buying.questions)}>
 <section class="top"><div class="t"><h1 class="xl"><T t={`${buying.headline} 15`} /></h1><p class="lead">{buying.intro}</p><p class="go"><a class="btn coral" href="/contact/?about=A%20tender%20or%20G-Cloud%20question">Ask a buying question</a></p></div><div class="fx"><Facts tone="dark" label="9em" items={buying.facts.map((f) => [f.label, f.value, f.href])} /></div></section>
 <nav class="toc" aria-label="On this page"><ul>{contents.map(([i, n]) => <li><a href={`#${i}`}>{n}</a></li>)}</ul></nav>
 <section class="sec on-pale" id="services"><div class="head"><h2 class="l">{buying.services.title}</h2><p class="lead">{buying.services.text}</p></div>

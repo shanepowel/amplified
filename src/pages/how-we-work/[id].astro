@@ -7,7 +7,7 @@ const c = cases.find((x) => x.id === d.case.id)!; const leaves = d.leaves.map((l
 const say = ['Tick the ones that sound familiar.', `One of three. A short call would tell us both whether ${d.name} fits.`, `Two of three. ${d.name} is probably the right place to start.`, `All three. This is what ${d.name} was designed for.`];
 const facts = [['For', d.who], ['Where it fits', d.phase], ['Length', d.length + (d.after ? `. ${d.after}.` : '')], ...(d.price ? [['Price', d.price]] : []), ['G-Cloud 15', `Lot ${d.lot}, cloud support services`], ['Leaves you with', `Amplified ${leaves.map((l) => l.data.name).join(' and ')}`], ['Our method', `We call it ${d.method}`]] as [string, string][];
 ---
-<Base title={d.name} description={d.line}>
+<Base title={d.name} description={`${d.line} ${d.length}, with a fixed end date. Available through G-Cloud 15.`} crumbs={[['Services', '/how-we-work/']]} schema={[{ '@type': 'Service', name: d.name, description: d.line, areaServed: 'GB' }]}>
 <section class="top on-plaster"><div><p class="q lead">“{d.question}.”</p><h1 class="xl">{d.name}</h1><p class="m">{d.headline}</p></div><div class="fx"><Facts items={facts} /></div></section>
 <section class="sec on-white why"><p class="m">{d.problem}</p><p class="lead">{d.first}</p></section>
 <section class="sec on-ink"><h2 class="l">Week by week</h2>

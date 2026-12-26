@@ -27,7 +27,7 @@ export const collections = {
     facts: z.array(z.object({ label: z.string(), value: z.string() })), challenge: z.string(), did: z.string(),
     results: z.array(z.string()), close: z.string(), engagement: reference('engagements').optional(), quote: z.string().optional(), quoteBy: z.string().optional(), team: z.string().optional(), industry: z.string().optional(), product: reference('products').optional(), steps: z.array(block).min(2), stayed: z.string(), page: z.boolean().default(true) }) }),
   articles: defineCollection({ loader: md('articles'), schema: z.object({
-    title: z.string(), order: z.number(), standfirst: z.string(), minutes: z.number(), sector: z.enum(sectorIds), image: picture, date: z.coerce.date(),
+    title: z.string(), short: z.string().max(60).optional(), order: z.number(), standfirst: z.string(), minutes: z.number(), sector: z.enum(sectorIds), image: picture, date: z.coerce.date(),
     draft: z.boolean().default(false), author: z.string().optional(), /* kept, not shown on the page */ takeaways: z.array(z.string()).default([]), faq: z.array(z.object({ question: z.string(), answer: z.string() })).default([]),
     updated: z.coerce.date().optional(), sources: z.array(z.object({ label: z.string().min(3), url: z.string().url() })).default([]) /* no link, no listing */ }) }),
   legal: defineCollection({ loader: md('legal'), schema: z.object({ title: z.string(), updated: z.string() }) }),

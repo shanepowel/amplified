@@ -4,10 +4,15 @@ import font from '@fontsource-variable/kumbh-sans/files/kumbh-sans-latin-wght-no
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { settings, logo, plain } from '../data/site';
-const { title, description = settings.description, overlay = false, close = 'short', share = '/media/share.jpg' } = Astro.props;
-const desc = plain(description);
-const full = title ? `${title} | ${settings.name}` : `${settings.name} | AI products, and the people who make them work`;
-const url = new URL(Astro.url.pathname, Astro.site);
+const { title, description = settings.description, overlay = false, close = 'short', share = '/media/share.jpg', type = 'website', schema = [], crumbs = [] } = Astro.props;
+const whole = plain(description); // Search results show about 160 characters, so end on a whole word
+const desc = whole.length > 165 ? whole.slice(0, 156).replace(/[\s,;:]+\S*$/, '') + '…' : whole;
+// Long titles go out without our name, so search results don't cut them off
+const full = title ? (`${title} | ${settings.name}`.length > 60 ? title : `${title} | ${settings.name}`) : `${settings.name} | AI products, and the people who make them work`;
+const url = new URL(Astro.url.pathname, Astro.site); const org = new URL('/#organisation', Astro.site).href;
+const graph = [{ '@type': 'Organization', '@id': org, name: settings.name, url: Astro.site, logo: new URL('/brand/mark-coral.svg', Astro.site), email: settings.email, description: settings.description, address: { '@type': 'PostalAddress', streetAddress: '7 Bell Yard', addressLocality: 'London', postalCode: 'WC2A 2JR', addressCountry: 'GB' } },
+  ...(crumbs.length ? [{ '@type': 'BreadcrumbList', itemListElement: [...crumbs, [title, Astro.url.pathname]].map(([name, path]: string[], i: number) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(path, Astro.site) })) }] : []),
+  ...schema.map((x: Record<string, unknown>) => ({ ...x, publisher: x['@type'] === 'Article' ? { '@id': org } : undefined, author: x['@type'] === 'Article' ? { '@id': org } : undefined, provider: x['@type'] === 'Service' ? { '@id': org } : undefined }))];
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -16,11 +21,11 @@ const url = new URL(Astro.url.pathname, Astro.site);
 <title>{full}</title>
 <meta name="description" content={desc}>
 <link rel="canonical" href={url}>
-<meta property="og:title" content={full}><meta property="og:description" content={desc}><meta property="og:type" content="website"><meta property="og:url" content={url}><meta property="og:image" content={new URL(share, Astro.site)}>
+<meta property="og:title" content={full}><meta property="og:description" content={desc}><meta property="og:type" content={type}><meta property="og:url" content={url}><meta property="og:image" content={new URL(share, Astro.site)}>
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#F1E5F3">
 <link rel="preload" href={font} as="font" type="font/woff2" crossorigin>
 <link rel="icon" href={logo.icon} type="image/svg+xml">
-<script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: settings.name, url: Astro.site, email: settings.email, description: settings.description, address: { '@type': 'PostalAddress', streetAddress: '7 Bell Yard', addressLocality: 'London', postalCode: 'WC2A 2JR', addressCountry: 'GB' } })} />
+<script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\u003c')} />
 <script type="speculationrules" is:inline>{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/admin/*"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>

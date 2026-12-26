@@ -28,6 +28,8 @@ export const plain = (t: string) => t.replace(/\[\[|\]\]/g, '');
 export const isPlaceholder = (t: string) => t.includes('[[');
 // "38%" beside "38% less time to delivery" reads as "less time to delivery"
 export const after = (d: { figure: string; title: string }) => d.title.replace(new RegExp(`^(Over )?${d.figure} `), '');
+// Questions for search engines and assistants. Unfinished answers are left out.
+export const faq = (list: { question: string; answer: string }[]) => { const q = list.filter((x) => !isPlaceholder(x.answer) && !isPlaceholder(x.question)); return q.length ? [{ '@type': 'FAQPage', mainEntity: q.map((x) => ({ '@type': 'Question', name: x.question, acceptedAnswer: { '@type': 'Answer', text: x.answer } })) }] : []; };
 // The whole headline for a customer, for use away from its figure
 export const full = (d: { figure: string; title: string; product?: unknown }) => (d.product ? `${d.figure} ${d.title}` : d.title);
 export const nameOf = (id: string) => products.find((p) => p.id === id)!.data.name;

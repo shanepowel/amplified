@@ -1,5 +1,6 @@
 ---
 title: "Executive coaching for digital leaders: navigating AI-driven change"
+short: "Executive coaching for digital leaders and AI change"
 order: 11
 standfirst: "How executive coaching helps senior leaders develop the specific capabilities needed to lead organisations through AI-driven transformation, without losing the governance discipline that regulated environments require."
 minutes: 12

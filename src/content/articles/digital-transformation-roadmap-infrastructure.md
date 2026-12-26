@@ -1,5 +1,6 @@
 ---
 title: "How to build a digital transformation roadmap for infrastructure organisations"
+short: "Digital transformation roadmaps for infrastructure"
 order: 6
 standfirst: "A practical framework for sequencing digital transformation in capital programme environments, from baseline assessment through to scaled delivery."
 minutes: 12

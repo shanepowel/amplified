@@ -10,7 +10,7 @@ const demo = ['control', 'jobs', 'answers'].includes(p.id);
 const kin = products.filter((x) => x.data.shelf === d.shelf); const other = products.find((x) => x.id === d.instead.product.id)!;
 const facts: [string, string][] = [...(d.price ? [['Price', d.price] as [string, string]] : []), ['Comes with', 'Set-up and training from our people'], ['Hosting', 'In the UK on Microsoft Azure, in your own cloud or on your own machines'], ['Data', 'Encrypted, kept apart from other customers’ and yours to export'], ['Access', 'Set for each person, with an audit trail'], ['Public sector', 'Not on G-Cloud 15 yet. Our consulting is, under Lot 3'], ['Support', '[[Hours and response times]]']];
 ---
-<Base title={`Amplified ${d.name}`} description={d.line} share={`/share/${p.id}.jpg`}>
+<Base title={`Amplified ${d.name}`} description={`${d.line} One of sixteen Amplified products, set up with your team by our people.`} crumbs={[['The Amp Store', '/store/']]} share={`/share/${p.id}.jpg`}>
 <div data-store class={d.shelf}>
 <nav class:list={['rail', { dark }]} style={`background:${sh.bg}`} aria-label={sh.name}><a class="up" href={`/store/#${sh.id}`}>{sh.name}</a><ul>{kin.map((k) => <li><a href={`/store/${k.id}/`} aria-current={k.id === p.id ? 'page' : undefined}><Mark id={k.id} tone={dark ? 'white' : 'ink'} size={22} />{k.data.name}</a></li>)}</ul></nav>
 <section class:list={['top', { dark }]} style={`background:${sh.bg}`}>
