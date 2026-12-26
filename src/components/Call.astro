@@ -1,0 +1,22 @@
+---
+// Direction B. The page reads as the first call: they say what is wrong, we answer, and sometimes we show them.
+import T from './ui/T.astro'; import Record from './Record.astro'; import DemoJobs from './DemoJobs.astro'; import DemoAnswers from './DemoAnswers.astro'; import Ask from './Ask.astro'; import { home, engagements, nameOf } from '../data/site';
+const { title, text, demos = false } = Astro.props; const D = [Record, DemoJobs, DemoAnswers];
+---
+<section class="call on-pale" aria-labelledby="ca-h">
+  <div class="head"><h2 id="ca-h" class="l">{title}</h2><p class="lead">{text}</p></div>
+  <ol>
+    {engagements.map((e) => <><li class="you"><p class="xl"><span class="vh">You say: </span>{e.data.question}.</p></li>
+      <li class="us"><div class="bub"><p class="m"><span class="vh">We say: </span>{e.data.first}</p><p class="ft"><a class="txt" href={`/how-we-work/${e.id}/`}>{e.data.name}</a><span>{e.data.length}{!demos && <>, leaves you with {e.data.leaves.map((l) => nameOf(l.id)).join(' and ')}</>}</span></p></div></li></>)}
+    {demos && home.products.items.map((x, i) => { const C = D[i]; return <><li class="you"><p class="xl"><span class="vh">You say: </span>{x.question}</p></li>
+      <li class="us show"><div class="bub"><p class="m"><span class="vh">We say: </span>{x.text}</p><p class="ft"><a class="txt" href={`/store/${x.id}/`}>More about {nameOf(x.id)}</a><span>Example data below. Have a go.</span></p></div><div class="dm"><C /></div></li></>; })}
+    {demos && <><li class="you"><p class="xl"><span class="vh">You say: </span>Can my own AI use them?</p></li><li class="us show"><div class="bub"><p class="m"><span class="vh">We say: </span>{home.assistant.text}</p><p class="ft"><a class="txt" href="/how-we-build/#mcp">How it works, and what MCP is</a></p></div><div class="as"><Ask /></div></li></>}
+  </ol>
+</section>
+<style>
+.call{padding:var(--sec) var(--pad)}ol{margin-top:clamp(48px,6vw,104px);display:grid;gap:clamp(28px,3.4vw,56px)}
+.you p{max-width:11em;border-left:12px solid var(--coral);padding-left:clamp(16px,2vw,32px)}.us{display:grid;gap:4px;margin-bottom:clamp(28px,4vw,72px)}
+.bub{margin-left:auto;width:min(100%,52rem);background:var(--purple);color:#fff;padding:clamp(24px,3vw,48px)}.bub .m{max-width:24em;line-height:1.22}.ft{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;margin-top:24px}
+.dm{background:var(--ink);color:#fff;padding:clamp(20px,3.4vw,56px)}.as{background:var(--plaster);padding:clamp(12px,2vw,32px)}
+@media (max-width:760px){.bub{width:calc(100% - 28px)}}
+</style>

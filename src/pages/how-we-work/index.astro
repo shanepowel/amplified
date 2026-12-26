@@ -1,11 +1,10 @@
 ---
-import Base from '../../layouts/Base.astro'; import Film from '../../components/ui/Film.astro'; import Weeks from '../../components/Weeks.astro'; import T from '../../components/ui/T.astro';
+import Base from '../../layouts/Base.astro'; import Film from '../../components/ui/Film.astro'; import Call from '../../components/Call.astro'; import T from '../../components/ui/T.astro';
 import { how, engagements, nameOf } from '../../data/site';
 ---
 <Base title="Services and how we work" description={how.intro}>
 <section class="top"><Film name="crossing" eager /><div class="tx"><h1 class="xl">{how.headline}</h1><p class="lead">{how.intro}</p></div></section>
-<section class="sec on-white"><div class="head"><h2 class="l">Three pieces of work</h2><p class="lead">Each starts with a problem, ends on a date and costs what we said it would. You can start with any of them.</p></div>
-<ul class="eng">{engagements.map((e) => <li><a href={`/how-we-work/${e.id}/`}><p class="q">{e.data.question}</p><h3 class="l">{e.data.name}</h3><Weeks weeks={e.data.weeks} /><dl><div><dt>Length</dt><dd>{e.data.length}</dd></div>{e.data.price && <div><dt>Price</dt><dd><T t={e.data.price} /></dd></div>}<div><dt>Leaves you with</dt><dd>{e.data.leaves.map((l) => nameOf(l.id)).join(' and ')}</dd></div></dl></a></li>)}</ul></section>
+<Call title="Three pieces of work" text="Each starts with a problem, ends on a date and costs what we said it would. You can start with any of them." />
 <section class="sec on-ink pc"><div class="head"><h2 class="l">{how.pace.title}</h2><p class="lead">{how.pace.text}</p></div><ol>{how.pace.items.map((x) => <li><p class="wh">{x.when}</p><h3 class="s">{x.title}</h3><p>{x.text}</p></li>)}</ol></section>
 <section class="sec on-plaster"><h2 class="l">What we do, and what we leave to AI</h2>
 <div class="tb" role="table" aria-label="What people do and what AI does at each stage"><div role="row" class="hh"><span role="columnheader"><span class="vh">Stage</span></span><span role="columnheader">Our people</span><span role="columnheader">AI</span></div>{how.steps.map((s) => <div role="row"><span role="rowheader" class="m">{s.title}</span><span role="cell">{s.text}</span><span role="cell" class="ai">{s.ai}</span></div>)}</div></section>

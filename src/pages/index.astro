@@ -1,5 +1,5 @@
 ---
-import Base from '../layouts/Base.astro'; import Film from '../components/ui/Film.astro'; import Ask from '../components/Ask.astro'; import Facts from '../components/ui/Facts.astro'; import Hero from '../components/Hero.astro'; import Sectors from '../components/Sectors.astro'; import Record from '../components/Record.astro'; import DemoJobs from '../components/DemoJobs.astro'; import DemoAnswers from '../components/DemoAnswers.astro'; import Weeks from '../components/Weeks.astro'; import T from '../components/ui/T.astro'; import People from '../components/People.astro'; import Panes from '../components/Panes.astro';
+import Base from '../layouts/Base.astro'; import Film from '../components/ui/Film.astro'; import Ask from '../components/Ask.astro'; import Facts from '../components/ui/Facts.astro'; import Hero from '../components/Hero.astro'; import Sectors from '../components/Sectors.astro'; import Record from '../components/Record.astro'; import DemoJobs from '../components/DemoJobs.astro'; import DemoAnswers from '../components/DemoAnswers.astro'; import Call from '../components/Call.astro'; import T from '../components/ui/T.astro'; import People from '../components/People.astro'; import Panes from '../components/Panes.astro';
 import { home, engagements, cases, articles, buying, nameOf, people, after } from '../data/site';
 const [lead, ...rest] = cases.filter((c) => !c.data.product); const users = cases.filter((c) => c.data.product);
 ---
@@ -15,20 +15,7 @@ const [lead, ...rest] = cases.filter((c) => !c.data.product); const users = case
 
 <section class="shift"><Film name="viaduct" /><div class="sx"><h2 class="l">{home.shift.title}</h2><div>{home.shift.paragraphs.map((p) => <p class="lead">{p}</p>)}<p><a class="txt" href="/how-we-build/">See how we build</a></p></div></div></section>
 
-<section class="sec on-pale" aria-labelledby="en-h">
-  <div class="head"><h2 id="en-h" class="l">{home.engagements.title}</h2><p class="lead">{home.engagements.text}</p></div>
-  <ul class="eng">{engagements.map((e) => <li><a href={`/how-we-work/${e.id}/`}><h3 class="m">{e.data.question}</h3><div><p class="nm"><b>{e.data.name}</b><span>{e.data.length}</span></p><Weeks weeks={e.data.weeks} /><p>{e.data.line} Leaves you with {e.data.leaves.map((l) => nameOf(l.id)).join(' and ')}.</p></div></a></li>)}</ul>
-</section>
-
-<section class="on-ink demo" aria-labelledby="pr-h" data-tabs>
-  <div class="dh"><h2 id="pr-h" class="l">{home.products.title}</h2><p class="lead">{home.products.text}</p></div>
-  <div role="tablist" aria-labelledby="pr-h">{home.products.items.map((x, i) => <button role="tab" type="button" id={`d-t${i}`} aria-controls={`d-p${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}><span class="s">{x.question}</span><span class="n">Amplified {nameOf(x.id)}</span></button>)}</div>
-  {home.products.items.map((x, i) => <div class="pane" role="tabpanel" id={`d-p${i}`} aria-labelledby={`d-t${i}`} hidden={i > 0} tabindex="0">
-    <div class="say"><p class="lead">{x.text}</p><a class="txt" href={`/store/${x.id}/`}>More about {nameOf(x.id)}</a></div>
-    {x.id === 'control' ? <Record /> : x.id === 'jobs' ? <DemoJobs /> : <DemoAnswers />}</div>)}
-</section>
-
-<section class="sec on-plaster" aria-labelledby="as-h"><div class="head ah"><h2 id="as-h" class="l">{home.assistant.title}</h2><div><p class="lead">{home.assistant.text}</p><a class="txt" href="/how-we-build/#mcp">How it works, and what MCP is</a></div></div><Ask /></section>
+<Call demos title={home.engagements.title} text="These are the things people say on the first call, and what we say back." />
 
 <section class="on-white st" aria-labelledby="st-h">
   <Panes size="page"><div class="sh"><h2 id="st-h" class="l">{home.store.title}</h2><p class="lead">{home.store.text}</p><a class="btn" href="/store/">Open the store</a></div></Panes>
@@ -42,7 +29,7 @@ const [lead, ...rest] = cases.filter((c) => !c.data.product); const users = case
 </section>
 
 <section class="sec on-white" aria-labelledby="pe-h">
-  <People list={people.slice(0, 4)}><div class="ph1"><h2 id="pe-h" class="l">{home.people.title}</h2><div><p class="lead">{home.people.text}</p><a class="txt" href="/about/">About us</a></div></div></People>
+  <People list={people.slice(0, 3)}><div class="ph1"><h2 id="pe-h" class="l">{home.people.title}</h2><div><p class="lead">{home.people.text}</p><a class="txt" href="/about/">About us</a></div></div></People>
 </section>
 
 <section class="sec tight on-pale th" aria-labelledby="th-h">
