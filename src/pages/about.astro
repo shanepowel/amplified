@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro'; import Film from '../components/ui/Fil
 <Base title="About" description={about.intro}>
 <section class="top on-plaster"><h1 class="xl">{about.headline}</h1><p class="lead">{about.intro}</p></section>
 
-<section class="sec on-white pe"><People list={people}><h2 class="l">Who you’ll work with</h2></People></section>
+<section class="sec on-white pe"><People detailed list={people}><h2 class="l">Who you’ll work with</h2></People></section>
 <section class="or"><Film name="cranes" /><div class="ov"><p class="l">{about.name}</p><p class="lead">{about.origin}</p></div></section>
 <section class="sec on-white"><h2 class="l vh2">What we’re like to work with</h2><dl>{about.values.map((v) => <div><dt class="m">{v.title}</dt><dd>{v.text}</dd></div>)}</dl></section>
 <section class="of">{settings.offices.map((o, i) => <div class={i ? 'b' : 'a'}><h2 class="xl">{o.city}</h2><p class="lead">{o.address}</p></div>)}</section>
@@ -16,3 +16,4 @@ dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,4.6
 .of{display:grid;grid-template-columns:1fr 1fr}.of div{padding:clamp(28px,3vw,48px) var(--pad);min-height:320px;display:flex;flex-direction:column;justify-content:space-between}.a{background:var(--coral)}.b{background:var(--plaster)}
 @media (max-width:860px){.top,.ov,dl,.of{grid-template-columns:minmax(0,1fr)}.of div{min-height:200px}}
 </style>
+

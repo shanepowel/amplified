@@ -23,6 +23,7 @@ try {
     await page.locator('[value=copy]').click();
     assert(await page.locator('[data-errors]').isVisible());
     await page.fill('#name','Preview');
+    await page.fill('#email','preview@example.com');
     await page.locator('[value=copy]').click();
     assert.match(await page.locator('[data-fallback]').inputValue(), /AI tools[\s\S]+Preview/);
     await topic.selectOption('Amplified Jobs');

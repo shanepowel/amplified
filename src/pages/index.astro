@@ -14,7 +14,7 @@ const asks = [...home.products.items.map((x) => ({ question: x.question, text: x
   <a class="txt" href="/public-sector/">G-Cloud 15 consulting</a>
 </nav>
 <section class="sec on-white" aria-labelledby="pe-h">
-  <People list={people.slice(0, 3)}><div class="ph1"><h2 id="pe-h" class="l">{home.people.title}</h2><div><p class="lead">{home.people.text}</p><a class="txt" href="/about/">Get to know us</a></div></div></People>
+  <People list={people.slice(0, 3)}><div class="ph1"><h2 id="pe-h" class="l">{home.people.title}</h2><div><p class="lead">{home.people.text}</p><a class="txt" href="/about/#team">Get to know us</a></div></div></People>
 </section>
 
 <section id="examples" class="on-ink demo" aria-labelledby="pr-h" data-tabs>
@@ -91,3 +91,4 @@ const asks = [...home.products.items.map((x) => ({ question: x.question, text: x
 @media(max-width:700px){.proof{display:grid;grid-template-columns:1fr 1fr;gap:12px}.proof strong{grid-column:1/-1}.proof a:not(.txt){font-size:1rem}.demo [role=tablist]{font-size:1.75rem}.demo [role=tab]{min-height:48px}}
 
 </style>
+

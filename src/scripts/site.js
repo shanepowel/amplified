@@ -167,14 +167,23 @@ export function start() {
     draft();
     select.addEventListener('change', draft, on);
     const notice = $('[data-sent]', r), fallback = $('[data-fallback]', r);
-    form.addEventListener('input', () => { notice.hidden = fallback.hidden = true; }, on);
+    const send = $('button[value=send]', form);
+    let requestId, pending = false;
+    form.addEventListener('input', () => {
+      if (pending) return;
+      notice.hidden = fallback.hidden = true;
+      requestId = undefined;
+      send.disabled = false;
+      send.textContent = 'Send message';
+    }, on);
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (pending || (send.disabled && e.submitter?.value !== 'copy')) return;
       // Errors the GOV.UK way: a summary at the top that links to each field, and the message beside the field
-      const need = $$('[data-need]', form), bad = need.filter((x) => !x.value.trim()), sum = $('[data-errors]', r); need.forEach((x) => { const b = bad.includes(x); $(`#${x.id}-e`, form).hidden = !b; x.setAttribute('aria-invalid', String(b)); });
+      const need = $$('[data-need]', form), bad = need.filter(x => !x.value.trim() || (x.name === 'email' && (x.validity.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.value.trim())))), sum = $('[data-errors]', r); need.forEach((x) => { const b = bad.includes(x); $(`#${x.id}-e`, form).hidden = !b; x.setAttribute('aria-invalid', String(b)); });
       sum.hidden = !bad.length; if (bad.length) { $('ul', sum).replaceChildren(...bad.map((x) => { const li = document.createElement('li'), a = document.createElement('a'); a.href = `#${x.id}`; a.textContent = x.dataset.need; a.addEventListener('click', (ev) => { ev.preventDefault(); x.focus(); }); li.append(a); return li; })); sum.focus(); return; }
       const d = new FormData(form), g = (k) => (d.get(k) || '').toString().trim();
-      const body = [g('message'), '', g('name'), g('organisation')].join('\n').trim();
+      const body = [g('message'), '', g('name'), g('email'), g('organisation')].join('\n').trim();
       const subject = g('about') || 'A first conversation';
       notice.hidden = false;
       fallback.hidden = true;
@@ -191,11 +200,42 @@ export function start() {
         }
         return;
       }
-      location.href = `mailto:${mail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      notice.textContent = 'Send the draft in your email app. If it didn’t open, copy your message and email ' + mail + '.';
+      pending = true;
+      requestId ||= crypto.randomUUID();
+      const fields = [...form.elements].filter(x => !x.disabled);
+      fields.forEach(x => { x.disabled = true; });
+      form.setAttribute('aria-busy', 'true');
+      send.textContent = 'Sending…';
+      notice.textContent = '';
+      let saved = false;
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...Object.fromEntries(d), requestId }),
+          signal: AbortSignal.timeout(22000)
+        });
+        if (response.status === 429) {
+          notice.textContent = 'Please wait a minute before trying again. Your message is still here.';
+          return;
+        }
+        const receipt = await response.json();
+        if (!response.ok || !receipt.ok || !receipt.reference) throw new Error();
+        saved = true;
+        notice.textContent = 'Thank you. Your message is in the private preview inbox. Your reference is ' + receipt.reference + '.';
+      } catch {
+        notice.textContent = 'We couldn’t confirm receipt. Try again or copy your message and email ' + mail + '.';
+      } finally {
+        pending = false;
+        fields.forEach(x => { x.disabled = false; });
+        send.disabled = saved;
+        send.textContent = saved ? 'Message received' : 'Try again';
+        form.removeAttribute('aria-busy');
+        notice.parentElement.focus();
+      }
     }, on);
     $('[data-copy]', r).addEventListener('click', async (e) => { const b = e.currentTarget; try { await navigator.clipboard.writeText(mail); b.textContent = 'Copied'; } catch { b.textContent = mail; } setTimeout(() => (b.textContent = 'Copy the address'), 2200); }, on);
   });
 }
 start();
 window.amplified = { start };
+
