@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro'; import { articles, faq, pic } from '../../data/site'; import { render } from 'astro:content';
-export const getStaticPaths = () => articles.map((a) => ({ params: { id: a.id }, props: { a } }));
+export const getStaticPaths = () => articles.filter(a => !a.data.draft).map((a) => ({ params: { id: a.id }, props: { a } }));
 const { a } = Astro.props; const d = a.data; const { Content } = await render(a);
 const published = articles.filter(x => !x.data.draft);
 const i = published.findIndex(x => x.id === a.id);
@@ -34,3 +34,4 @@ details{border-top:1px solid var(--rule)}details:last-child{border-bottom:1px so
 .key{border-top:4px solid var(--coral)}
 
 </style>
+

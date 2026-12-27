@@ -19,8 +19,10 @@ export default async function contact(req, res) {
     res.setHeader('Allow', 'POST');
     return fail(405);
   }
-  if (process.env.VERCEL_ENV !== 'preview' || process.env.VERCEL_GIT_COMMIT_REF !== 'preview/amplified-studio'
-    || !process.env.ENQUIRY_STORE_ID) return fail(503);
+  const live = process.env.VERCEL_ENV === 'production';
+  const preview = process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_GIT_COMMIT_REF === 'preview/amplified-studio';
+  const storeId = live ? process.env.LIVE_ENQUIRY_STORE_ID : preview ? process.env.ENQUIRY_STORE_ID : undefined;
+  if (!storeId) return fail(503);
   if (req.headers.origin !== 'https://' + req.headers.host) return fail(403);
   if (req.headers['content-type']?.split(';')[0] !== 'application/json') return fail(415);
   if (Number(req.headers['content-length']) > 32000) return fail(413);
@@ -42,12 +44,12 @@ export default async function contact(req, res) {
   try {
     await put(path,
       JSON.stringify({ reference, received: new Date().toISOString(), ...data }, null, 2),
-      { access:'private', storeId:process.env.ENQUIRY_STORE_ID, contentType:'application/json',
+      { access:'private', storeId, contentType:'application/json',
         addRandomSuffix:false, allowOverwrite:false, abortSignal:AbortSignal.timeout(12000) });
   } catch (err) {
     // A retry after a lost response is safe only if the identical record exists.
-    try { await head(path, {storeId:process.env.ENQUIRY_STORE_ID, abortSignal:AbortSignal.timeout(3500)}); } catch {
-      console.error('Preview enquiry storage unavailable', err?.name);
+    try { await head(path, {storeId, abortSignal:AbortSignal.timeout(3500)}); } catch {
+      console.error('Enquiry storage unavailable', err?.name);
       return fail(503);
     }
   }

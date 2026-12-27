@@ -22,7 +22,7 @@ import Base from '../layouts/Base.astro'; import T from '../components/ui/T.astr
     <div class="r2"><Field name="name" label="Your name" maxlength="100" autocomplete="name" aria-required="true" required error="Enter your name" /><Field name="email" label="Email address" kind="email" maxlength="254" autocomplete="email" aria-required="true" required error="Enter a valid email address" /></div>
     <Field name="organisation" label="Organisation (optional)" autocomplete="organization" maxlength="150" />
     <label class="vh" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
-    <p class="nt">This preview saves messages in a private test inbox. Please use sample details. <a href="/privacy/">Privacy policy</a></p>
+    <p class="nt"> {process.env.VERCEL_ENV === 'production' ? 'We’ll use your details to respond to your enquiry.' : 'This preview saves messages in a private test inbox. Please use sample details.'} <a href="/privacy/">Privacy policy</a></p>
     <div class="actions"><button class="btn" type="submit" value="send">Send message</button><button class="txt" type="submit" value="copy">Copy message</button></div>
     <p role="status" class="sent" tabindex="-1"><span data-sent hidden></span></p>
     <textarea hidden readonly aria-label="Email draft" rows="8" data-fallback></textarea>

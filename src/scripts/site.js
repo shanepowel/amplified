@@ -221,7 +221,7 @@ export function start() {
         const receipt = await response.json();
         if (!response.ok || !receipt.ok || !receipt.reference) throw new Error();
         saved = true;
-        notice.textContent = 'Thank you. Your message is in the private preview inbox. Your reference is ' + receipt.reference + '.';
+        notice.textContent = 'Thank you. We’ve received your message. Your reference is ' + receipt.reference + '.';
       } catch {
         notice.textContent = 'We couldn’t confirm receipt. Try again or copy your message and email ' + mail + '.';
       } finally {
