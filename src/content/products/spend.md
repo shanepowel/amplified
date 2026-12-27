@@ -6,7 +6,7 @@ line: "Show why you chose a supplier and what they charged."
 tag: "Supplier checks"
 available: true
 headline: "Defend every spending decision"
-intro: "When an auditor asks why a supplier was chosen, the answer is usually spread over inboxes and spreadsheets. Spend builds the file while the decision is being made, so it is ready when somebody asks."
+intro: "Six months after a tender, an auditor asks why you chose a supplier. Spend brings the evidence together as the decision is made, while everyone still remembers the detail."
 does:
   - title: "Know who you’re dealing with"
     text: "Credit reports and company information in one place, with the risks pointed out."

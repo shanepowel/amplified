@@ -6,7 +6,7 @@ line: "Keep every product you ship looking like yours."
 tag: "Design consistency"
 available: true
 headline: "Make every product look like the same company made it"
-intro: "Software drifts. One team builds a button, another builds it again, and after a few years your products look like they came from different companies. Style reads your code, shows you where that has happened, and gives you one place to set it right."
+intro: "A customer moves from your website to your app and the same control looks different. Style finds those inconsistencies in the code so your teams can agree on one design."
 does:
   - title: "Reads what you really have"
     text: "It goes through your code and lists every colour, type size and component in use, including the ones doing the same job twice."

@@ -1,11 +1,11 @@
-headline: AI does most of the typing. People answer for all of it.
-intro: This is how we build our own products, and how we would work with your team. It is quick, and you can see everything.
+headline: People take responsibility for every change.
+intro: Our engineers use AI to write and test software. Together we agree the scope, review the evidence and decide whether a change is ready.
 board:
-  title: Go on, slow it down
-  text: This is roughly what a morning looks like. AI agents pick up small jobs, build them and test them, several at a time. Then they stop and wait for a person. That is you.
+  title: Inside a delivery review
+  text: In this example, several changes are ready for review. The engineer can see what each one costs, which tests passed and who needs to approve it.
 habits:
-  title: Six habits worth stealing
-  text: None of this is secret. Use it with us or without us.
+  title: Our engineering practice
+  text: These are the habits we bring to a project and teach your team as we work together.
   items:
     - title: Give AI small jobs
       text: One change, with one test that proves it. Big, vague requests are where AI goes wrong, and where people stop checking.
@@ -16,9 +16,9 @@ habits:
     - title: Keep a person on the big calls
       text: If it can’t be undone, spends money or reaches a customer, somebody with a name says yes.
     - title: Count the cost
-      text: Put the AI bill beside the work it paid for. It settles a lot of arguments.
-    - title: Don’t marry a model
-      text: A better one will be along soon. Build so you can swap it on a Tuesday afternoon.
+      text: Compare the cost of each change with the time it saves your team.
+    - title: Keep your options open
+      text: Keep the model separate from the rules of your business so you can change providers without rewriting those rules.
 ways:
   title: Use it from wherever you already are
   text: The same products and the same permissions, whichever door you come in by.
@@ -32,14 +32,14 @@ ways:
     - title: From the command line
       text: For the people who would rather type. There’s an API as well.
 mcp:
-  title: What on earth is MCP?
-  text: The Model Context Protocol is an open standard that lets an AI assistant use other software. Think of it as a plug socket. Before it, every connection between an assistant and a system was wired by hand. Now they share a socket, and it belongs to an open foundation, not to one AI company.
+  title: How your assistant connects to Amplified
+  text: The Model Context Protocol (MCP) is an open standard that lets an AI assistant use other software. We’ll agree which tasks make sense for your team and test them with the people responsible.
   points:
     - title: Your assistant, your choice
-      text: Claude, ChatGPT, Copilot and Gemini all speak it. Change your mind next year and nothing has to be rebuilt.
+      text: Claude, ChatGPT, Copilot and Gemini all speak it. We’ll check which connections your chosen assistant supports.
     - title: Only what you allow
       text: Each connection gets its own list of what it may read and do. It doesn’t borrow somebody’s full access.
     - title: Close to home if you need it
       text: Connect over the internet, or run it on your own machine.
     - title: Your older systems too
-      text: Connect, which is on its way, gives the systems you already have the same socket, with a person approving the risky parts.
+      text: We’re developing Connect to bring older systems into this process, with approval for sensitive actions.

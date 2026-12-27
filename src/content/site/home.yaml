@@ -1,57 +1,56 @@
 hero:
-  - title: AI products, and the people who make them work.
-    text: We build AI products for regulated organisations, and our consultants set them up with your team. Public sector buyers can use our consulting through G-Cloud 15.
-    link: See the products
-    href: /store/
-  - title: One platform, sixteen products.
-    text: Each does a single job, and does it properly. We fit it around the way you already work.
+  - title: AI products built around your people.
+    text: We’re consultants and engineers for regulated organisations. The people you meet on the first call work alongside you through delivery.
     link: How we work
     href: /how-we-work/
-  - title: Then it runs without us.
-    text: Your team keeps the product, knows how to use it, and has our number.
-    link: See our customers
-    href: /work/
+  - title: Show us one real decision.
+    text: Who makes it? What do they need to know? That’s where we start designing the software with you.
+    link: Try the software
+    href: /#examples
+  - title: Your team takes the lead.
+    text: After handover, your team runs the product. When things change, you know who to call.
+    link: Meet Amplified
+    href: /about/
 work:
-  title: What changed for our customers
+  title: What changed for our clients
 shift:
-  title: AI has changed what a consultancy is for.
+  title: What would make Monday easier?
   paragraphs:
-    - The research and the first draft used to take a team several weeks. AI now does much of it in an afternoon. You know that. We’d rather say it out loud.
-    - It still can’t decide what matters to you, win over the people who have to use the thing, or answer for the result.
-    - So that’s what we send people to do. We start with the relationship, because it’s what makes the rest go quickly.
+    - A project director tells us approvals take too long. On site, the engineer waiting for a decision tells us why. The person who can sign it off only sees the paperwork on Fridays.
+    - That’s the kind of detail we look for together. Sometimes a change to the meeting is enough. Sometimes it’s worth building a better way to review the evidence.
 products:
-  title: Have a go
-  text: Three of the sixteen, with example data. You can’t break them.
+  title: See the software at work
+  text: Choose a question and try it with sample data.
   items:
     - id: control
       question: Who approved this change?
-      text: Every change AI makes has a scope, a price, two signatures and a test. Your customer and your auditor read the same page.
+      text: Follow one invoice correction from the first report to the final bill. Select a stage to see what the client and delivery team agreed.
     - id: jobs
       question: Where are we losing money?
-      text: Hire that ran over, variations nobody billed, quotes nobody chased. Jobs shows them while there is still time to act.
+      text: Three hires have run past their return dates. Open a job to check the agreement and prepare a draft invoice.
     - id: answers
       question: What does our policy say?
-      text: An assistant that works from your own documents, shows where each answer came from and says when it does not know.
+      text: Ask a question about a hire agreement. Check the original wording, then try a question the documents can’t answer.
 store:
   title: The Amp Store
-  text: Sixteen products on one platform, so your data, sign-in and billing stay in one place.
+  text: Explore products for software delivery, day-to-day operations and customer support.
 assistant:
   question: Can my own AI use them?
   title: Works with the AI you already use
-  text: You may not need another screen. Ask the assistant you already have, and it uses our products on your behalf, with your permission and nobody else’s.
+  text: We can connect Amplified to the assistant your team already uses. You decide what it can see and which actions need your approval.
 sectors:
   title: Where we work
 gcloud:
   title: Buying for the public sector?
-  text: Start with our consulting. We are on G-Cloud 15 for cloud support services, and everything an evaluator needs is on one page.
+  text: Our consulting services are available through G-Cloud 15, Lot 3. Software is purchased separately.
 engagements:
-  title: Where people usually start
-  text: Three pieces of work, named after what they do. Each has an end date, a price agreed up front and something your team keeps.
+  title: Three ways to work together
+  text: We agree the fee, the finish date and what your team will be able to do independently before we begin.
 people:
-  title: Who you will work with
-  text: The people who sell you the work are the people who do it.
+  title: Who’s in the room?
+  text: We like to start with the people who know the work best. What takes more effort than it should? And what would you hate to lose?
 thinking:
   title: Thinking
 close:
-  title: Tell us what you’re trying to fix.
-  text: Thirty minutes, no slides. Bring the messy version. If we’re not the right people, we’ll say so.
+  title: What’s on your mind?
+  text: Bring one example from your working week. In half an hour we’ll explore it together and give you an honest view of where we can help.

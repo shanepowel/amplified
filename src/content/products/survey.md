@@ -6,7 +6,7 @@ line: "Carry out inspections without a signal."
 tag: "Offline inspections"
 available: true
 headline: "Inspections that work without a signal"
-intro: "A lot of inspections happen in basements, tunnels and plant rooms. Survey runs on a phone, works offline and sends everything through when it is back in range."
+intro: "Inspectors can finish a report in a tunnel or plant room without a signal. Survey saves their work on the phone and sends it when they reconnect."
 does:
   - title: "Works offline"
     text: "Fill in a whole inspection with no connection at all."

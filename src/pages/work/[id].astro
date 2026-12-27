@@ -1,17 +1,17 @@
 ---
-import Base from '../../layouts/Base.astro'; import T from '../../components/ui/T.astro'; import Screen from '../../components/Screen.astro'; import { cases, engagements, pic, after, full, nameOf } from '../../data/site';
+import Base from '../../layouts/Base.astro'; import T from '../../components/ui/T.astro'; import Screen from '../../components/Screen.astro'; import { isPlaceholder, cases, engagements, pic, after, full, nameOf } from '../../data/site';
 export const getStaticPaths = () => cases.filter((c) => c.data.page).map((c) => ({ params: { id: c.id }, props: { c } }));
 const { c } = Astro.props; const d = c.data; const e = d.engagement && engagements.find((x) => x.id === d.engagement!.id); const next = cases[(cases.findIndex((x) => x.id === c.id) + 1) % cases.length];
 ---
 <Base title={d.client} description={d.summary} crumbs={[['Customers', '/work/']]}>
 <section class="top"><p class="cl">{d.client}{d.industry && `, ${d.industry.toLowerCase()}`}</p><h1><span class:list={['fig', { wd: /[a-z]/i.test(d.figure) }]}>{d.figure}</span><span class="m">{after(d)}</span></h1></section>
 {d.product ? <section class="run"><Screen id={d.product.id} view={c.id === 'tubz-brands' ? 'pipeline' : ''} /></section> : <img class="wide" src={pic(d).src} srcset={pic(d).set} sizes="100vw" alt="" width="1800" height="1200" fetchpriority="high">}
-<section class="sec on-white sit"><div><h2 class="m">The situation</h2><p class="lead">{d.challenge}</p></div><dl>{d.facts.map((f) => <div><dt>{f.label}</dt><dd class="s">{f.value}</dd></div>)}{d.team && <div><dt>Our team</dt><dd><T t={d.team} /></dd></div>}</dl></section>
-<section class="sec on-pale"><h2 class="l">{d.product ? 'How it runs now' : 'What we did'}</h2><ol class="steps">{d.steps.map((s) => <li><h3 class="s">{s.title}</h3><p><T t={s.text} /></p></li>)}</ol></section>
-{d.quote && <figure class="qt"><blockquote class="l"><T t={d.quote} /></blockquote><figcaption><T t={d.quoteBy ?? ''} />, {d.client}</figcaption></figure>}
-<section class="sec on-white res"><h2 class="l">What changed</h2><div><ul>{d.results.map((r) => <li class="s">{r}</li>)}</ul>{d.close && <p>{d.close}</p>}<h3>What is still there</h3><p><T t={d.stayed} /></p></div></section>
+<section class="sec on-white sit"><div><h2 class="m">The situation</h2><p class="lead">{d.challenge}</p></div><dl>{d.facts.map((f) => <div><dt>{f.label}</dt><dd class="s">{f.value}</dd></div>)}{d.team && !isPlaceholder(d.team) && <div><dt>Our team</dt><dd><T t={d.team} /></dd></div>}</dl></section>
+<section class="sec on-pale"><h2 class="l">{d.product ? 'How it runs now' : 'What we did'}</h2><ol class="steps">{d.steps.filter(s => !isPlaceholder(s.text)).map((s) => <li><h3 class="s">{s.title}</h3><p><T t={s.text} /></p></li>)}</ol></section>
+{d.quote && !isPlaceholder(d.quote) && !isPlaceholder(d.quoteBy ?? "") && <figure class="qt"><blockquote class="l"><T t={d.quote} /></blockquote><figcaption><T t={d.quoteBy ?? ''} />, {d.client}</figcaption></figure>}
+<section class="sec on-white res"><h2 class="l">What changed</h2><div><ul>{d.results.map((r) => <li class="s">{r}</li>)}</ul>{d.close && <p>{d.close}</p>}{d.stayed && !isPlaceholder(d.stayed) && <><h3>What stayed in place</h3><p><T t={d.stayed} /></p></>}</div></section>
 {d.product && <a class="again" href={`/store/${d.product.id}/`}><span class="m">What they use</span><span><b class="s">Amplified {nameOf(d.product.id)}</b><span>See what it does, and try it with example data.</span></span></a>}
-{e && <a class="again" href={`/how-we-work/${e.id}/`}><span class="m">How we would do it today</span><span><b class="s">{e.data.name}</b><span>{e.data.length}. {e.data.line}</span></span></a>}
+{e && <a class="again" href={`/how-we-work/${e.id}/`}><span class="m">Related consulting</span><span><b class="s">{e.data.name}</b><span>{e.data.length}. {e.data.line}</span></span></a>}
 <a class="nx" href={`/work/${next.id}/`}><span>Next customer</span><span class="s">{next.data.client}: {full(next.data)}</span></a>
 </Base>
 <style>

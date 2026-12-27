@@ -6,7 +6,7 @@ line: "See who is on site and what needs attention."
 tag: "Site safety"
 available: true
 headline: "See who is on site and what needs attention"
-intro: "Safety brings the people, equipment and checks on a live site into one view, so the person responsible can see a problem early enough to do something about it."
+intro: "Before work starts, the site lead needs to know who’s present, which equipment is ready and what still needs checking. Safety brings those checks together."
 does:
   - title: "Who is on site"
     text: "Workers clock in and out, and the live site shows who is there now."

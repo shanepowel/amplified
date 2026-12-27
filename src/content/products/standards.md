@@ -6,7 +6,7 @@ line: "Check every code change against your own rules."
 tag: "Code rules"
 available: true
 headline: "Check every change against your own rules"
-intro: "Most teams have written standards and no easy way to tell whether they are being followed. Standards turns yours into rules that are checked each time code changes, whether a person or an AI wrote it."
+intro: "Turn the standards your engineers have agreed into checks that run every time the code changes. The same rules apply whoever wrote the code."
 does:
   - title: "Rules with a source"
     text: "Each rule is curated and verified, and says where it came from."

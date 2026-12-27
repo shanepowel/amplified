@@ -4,10 +4,17 @@ import { how } from '../../data/site';
 ---
 <Base title="Services and how we work" description={how.intro}>
 <section class="top"><Film name="crossing" eager /><div class="tx"><h1 class="xl">{how.headline}</h1><p class="lead">{how.intro}</p></div></section>
-<Row title="Three pieces of work" text="Each starts with a problem, ends on a date and costs what we said it would. You can start with any of them." />
+<Row title="Consulting engagements" text="Choose the situation closest to yours. We’ll agree the scope, fee and handover with you before work begins." />
 <section class="sec on-ink pc"><div class="head"><h2 class="l">{how.pace.title}</h2><p class="lead">{how.pace.text}</p></div><ol>{how.pace.items.map((x) => <li><p class="wh">{x.when}</p><h3 class="m">{x.title}</h3><p>{x.text}</p></li>)}</ol></section>
-<section class="sec on-plaster"><h2 class="l">What we do, and what we leave to AI</h2>
+<section class="sec on-plaster"><h2 class="l">Where people make the decisions</h2>
 <div class="tb" role="table" aria-label="What people do and what AI does at each stage"><div role="row" class="hh"><span role="columnheader"><span class="vh">Stage</span></span><span role="columnheader">Our people</span><span role="columnheader">AI</span></div>{how.steps.map((s) => <div role="row"><span role="rowheader" class="m">{s.title}</span><span role="cell">{s.text}</span><span role="cell" class="ai">{s.ai}</span></div>)}</div></section>
+<section class="fieldwork">
+ <img src="/media/viaduct-study.webp" width="1536" height="1024" loading="lazy" alt="Illustration of a site team reviewing plans beneath a viaduct" />
+ <div><h2 class="l">From the site to the programme board</h2>
+ <p class="lead">A site team needs a decision today. The programme board meets next month. Who can approve the change, and what evidence will they need?</p>
+ <p>We map the decision with the people who make it. Your team keeps a record of the scope, the cost and the sign-off.</p>
+ <a class="txt" href="/store/control/#try">Try a change in Control</a></div>
+</section>
 <section class="hon on-ink"><h2 class="m">{how.honest.title}</h2><p class="lead">{how.honest.text}</p></section>
 </Base>
 <style>
@@ -17,4 +24,11 @@ import { how } from '../../data/site';
 .hon{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px clamp(40px,6vw,104px);padding:clamp(48px,5vw,84px) var(--pad)}
 @media (max-width:900px){.hon{grid-template-columns:minmax(0,1fr)}.tx{grid-template-columns:minmax(0,1fr)}.pc li:nth-child(n){grid-template-columns:minmax(0,1fr);margin-left:0}}
 @media (max-width:700px){.tb .hh{display:none!important}.tb [role=row]{grid-template-columns:minmax(0,1fr)}.tb [role=row]>*{padding:16px 18px 20px}.tb [role=row]>:nth-child(2)::before{content:'Our people';display:block;font-weight:600}.tb .ai::before{content:'AI';display:block;font-weight:600}}
+
+.fieldwork{display:grid;grid-template-columns:1.3fr 1fr;align-items:center}
+.fieldwork img{width:100%;height:100%;object-fit:cover;object-position:70% center}
+.fieldwork div{padding:var(--sec) var(--pad);display:grid;gap:24px}
+.fieldwork .txt{justify-self:start}
+@media(max-width:860px){.fieldwork{grid-template-columns:1fr}.fieldwork img{height:auto}}
+
 </style>

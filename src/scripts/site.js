@@ -1,3 +1,4 @@
+import { demoKey, readLocal, rememberExample } from './demo-state';
 // One small script for the whole site. start() can run again if a page is swapped in without a reload.
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 let clean = [];
@@ -94,11 +95,29 @@ export function start() {
   $$('[data-jobs]').forEach((r) => {
     const rows = $$('[data-row]', r); let sum = 0;
     rows.forEach((b) => b.addEventListener('click', () => { const was = b.getAttribute('aria-expanded') === 'true'; rows.forEach((x) => x.setAttribute('aria-expanded', String(x === b && !was))); }, on));
-    $$('[data-bill]', r).forEach((b) => b.addEventListener('click', () => { const li = b.closest('li'), i = rows.indexOf($('[data-row]', li)); sum += +b.dataset.bill; $('[data-sum]', r).textContent = '£' + sum.toLocaleString('en-GB'); li.classList.replace('late', 'done'); $('.ov', li).textContent = 'Invoice ready'; b.replaceWith(Object.assign(document.createElement('p'), { textContent: 'Invoice ready to send.', className: 'ok' })); const n = rows.find((x) => x.closest('.late')); rows[i].setAttribute('aria-expanded', 'false'); (n || rows[i]).focus({ preventScroll: true }); if (n) n.setAttribute('aria-expanded', 'true'); }, on));
+    const previous=readLocal(demoKey)?.bills;
+    $$('[data-bill]',r).forEach((button,i)=>{
+      const prepare = (interactive) => {
+        const li=button.closest('li');
+        sum+=Number(button.dataset.bill);
+        $('[data-sum]',r).textContent='£'+sum.toLocaleString('en-GB');
+        li.classList.replace('late','done');
+        $('.ov',li).textContent='Draft ready';
+        button.replaceWith(Object.assign(document.createElement('p'),{textContent:'Draft saved in the sample workspace.',className:'ok'}));
+        if(!interactive) return;
+        rememberExample('bills',i);
+        const next=rows.find(x=>x.closest('.late'));
+        rows[i].setAttribute('aria-expanded','false');
+        (next||rows[i]).focus({preventScroll:true});
+        if(next) next.setAttribute('aria-expanded','true');
+      };
+      if(Array.isArray(previous)&&previous.includes(i)) prepare(false);
+      else button.addEventListener('click',()=>prepare(true),on);
+    });
   });
 
   // Answers: choose a question
-  $$('[data-answers]').forEach((r) => { const q = $$('[data-q]', r), a = $$('[data-a]', r); q.forEach((b, i) => b.addEventListener('click', () => { q.forEach((x, j) => x.setAttribute('aria-pressed', String(i === j))); a.forEach((x, j) => (x.hidden = i !== j)); }, on)); });
+  $$('[data-answers]').forEach((r) => { const q = $$('[data-q]', r), a = $$('[data-a]', r); q.forEach((b, i) => b.addEventListener('click', () => { rememberExample('questions',i); q.forEach((x, j) => x.setAttribute('aria-pressed', String(i === j))); a.forEach((x, j) => (x.hidden = i !== j)); }, on)); });
 
   // The Control record
   $$('[data-record]').forEach((r) => {
@@ -109,25 +128,114 @@ export function start() {
     else { set(0); const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; io.disconnect(); timer = setInterval(() => (i < 5 ? set(i + 1) : halt()), 1700); }, { threshold: 0.45 }); io.observe(r); clean.push(() => { io.disconnect(); halt(); }); }
   });
 
-  // Is this you?
-  $$('[data-checks]').forEach((r) => { const out = $('output', r), say = JSON.parse(r.dataset.checks); r.addEventListener('change', () => (out.textContent = say[$$('input:checked', r).length]), on); });
+  // Carry only checklist indices. Message text stays in the form.
+  $$('[data-checks]').forEach((r) => {
+    const link = $('[data-discuss]', r);
+    const update = () => {
+      const url = new URL(link.href);
+      const selected = $$('input:checked', r).map(x => x.name.slice(1));
+      if (selected.length) url.searchParams.set('topics', selected.join(','));
+      else url.searchParams.delete('topics');
+      link.href = url.href;
+    };
+    update();
+    r.addEventListener('change', update, on);
+  });
 
-  // Contact: the form writes the email, the person sends it
   $$('[data-contact]').forEach((r) => {
-    const form = $('form', r), mail = r.dataset.contact, pick = new URLSearchParams(location.search).get('about'); if (pick) { const o = $$('option', form).find((x) => x.value === pick); if (o) o.selected = true; }
-    const picked = (new URLSearchParams(location.search).get('products') || '').split(',').map((x) => $(`option[data-id="${CSS.escape(x)}"]`, form)?.value).filter(Boolean); // from the shortlist page
-    if (picked.length) $('textarea', form).value = `We’re interested in ${picked.length > 1 ? `${picked.slice(0, -1).join(', ')} and ${picked.at(-1)}` : picked[0]}.\n\n`;
-    form.addEventListener('submit', (e) => {
+    const form = $('form', r), mail = r.dataset.contact, query = new URLSearchParams(location.search);
+    const select = $('select', form), message = $('#message', form), hint = $('[data-prompt-text]', form);
+    const initial = $$('option', form).find(o => o.value === query.get('about'));
+    if (initial) { initial.hidden = false; initial.selected = true; }
+    const topics = query.get('topics')?.split(',') || [];
+    const checks = JSON.parse(initial?.dataset.topics || '[]').filter((_, i) => topics.includes(String(i)));
+    const ids = query.get('products')?.split(',') || [];
+    const picked = $$('option[data-id]', form).filter(o => ids.includes(o.dataset.id)).map(o => o.value);
+    let generated = '';
+    const draft = () => {
+      const option = select.selectedOptions[0];
+      hint.textContent = option.dataset.prompt || '';
+      hint.hidden = !hint.textContent;
+      const request = option.dataset.id && option === initial ? query.get('request') : '';
+      const next = request === 'demo' ? 'I’d like to arrange a demonstration of ' + option.value + '.' :
+        request === 'updates' ? 'Please let me know when ' + option.value + ' is available.' :
+        option !== initial ? '' : checks.length ? 'I’d like to discuss the following.\n\n' + checks.join('\n') :
+        picked.length && option.value === 'My shortlist' ? 'I’d like to explore ' + new Intl.ListFormat('en-GB').format(picked) + '.' : '';
+      if (!message.value || message.value === generated) message.value = next;
+      generated = next;
+    };
+    draft();
+    select.addEventListener('change', draft, on);
+    const notice = $('[data-sent]', r), fallback = $('[data-fallback]', r);
+    const send = $('button[value=send]', form);
+    let requestId, pending = false;
+    form.addEventListener('input', () => {
+      if (pending) return;
+      notice.hidden = fallback.hidden = true;
+      requestId = undefined;
+      send.disabled = false;
+      send.textContent = 'Send message';
+    }, on);
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (pending || (send.disabled && e.submitter?.value !== 'copy')) return;
       // Errors the GOV.UK way: a summary at the top that links to each field, and the message beside the field
-      const need = $$('[data-need]', form), bad = need.filter((x) => !x.value.trim()), sum = $('[data-errors]', r); need.forEach((x) => { const b = bad.includes(x); $(`#${x.id}-e`, form).hidden = !b; x.setAttribute('aria-invalid', String(b)); });
+      const need = $$('[data-need]', form), bad = need.filter(x => !x.value.trim() || (x.name === 'email' && (x.validity.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.value.trim())))), sum = $('[data-errors]', r); need.forEach((x) => { const b = bad.includes(x); $(`#${x.id}-e`, form).hidden = !b; x.setAttribute('aria-invalid', String(b)); });
       sum.hidden = !bad.length; if (bad.length) { $('ul', sum).replaceChildren(...bad.map((x) => { const li = document.createElement('li'), a = document.createElement('a'); a.href = `#${x.id}`; a.textContent = x.dataset.need; a.addEventListener('click', (ev) => { ev.preventDefault(); x.focus(); }); li.append(a); return li; })); sum.focus(); return; }
       const d = new FormData(form), g = (k) => (d.get(k) || '').toString().trim();
-      const body = [g('message'), '', g('name'), g('organisation'), g('route') && `Buying route: ${g('route')}`].filter((x, i) => x || i === 1).join('\n');
-      location.href = `mailto:${mail}?subject=${encodeURIComponent(g('about') || 'Hello from the website')}&body=${encodeURIComponent(body)}`; $('[data-sent]', r).hidden = false;
+      const body = [g('message'), '', g('name'), g('email'), g('organisation')].join('\n').trim();
+      const subject = g('about') || 'A first conversation';
+      notice.hidden = false;
+      fallback.hidden = true;
+      if (e.submitter?.value === 'copy') {
+        const copy = [subject, '', body].join('\n');
+        try {
+          await navigator.clipboard.writeText(copy);
+          notice.textContent = 'Message copied. Send it to ' + mail + '.';
+        } catch {
+          notice.textContent = 'Select and copy the draft below, then email ' + mail + '.';
+          fallback.hidden = false;
+          fallback.value = copy;
+          fallback.select();
+        }
+        return;
+      }
+      pending = true;
+      requestId ||= crypto.randomUUID();
+      const fields = [...form.elements].filter(x => !x.disabled);
+      fields.forEach(x => { x.disabled = true; });
+      form.setAttribute('aria-busy', 'true');
+      send.textContent = 'Sending…';
+      notice.textContent = '';
+      let saved = false;
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...Object.fromEntries(d), requestId }),
+          signal: AbortSignal.timeout(22000)
+        });
+        if (response.status === 429) {
+          notice.textContent = 'Please wait a minute before trying again. Your message is still here.';
+          return;
+        }
+        const receipt = await response.json();
+        if (!response.ok || !receipt.ok || !receipt.reference) throw new Error();
+        saved = true;
+        notice.textContent = 'Thank you. We’ve received your message. Your reference is ' + receipt.reference + '.';
+      } catch {
+        notice.textContent = 'We couldn’t confirm receipt. Try again or copy your message and email ' + mail + '.';
+      } finally {
+        pending = false;
+        fields.forEach(x => { x.disabled = false; });
+        send.disabled = saved;
+        send.textContent = saved ? 'Message received' : 'Try again';
+        form.removeAttribute('aria-busy');
+        notice.parentElement.focus();
+      }
     }, on);
     $('[data-copy]', r).addEventListener('click', async (e) => { const b = e.currentTarget; try { await navigator.clipboard.writeText(mail); b.textContent = 'Copied'; } catch { b.textContent = mail; } setTimeout(() => (b.textContent = 'Copy the address'), 2200); }, on);
   });
 }
 start();
 window.amplified = { start };
+

@@ -6,7 +6,7 @@ line: "Follow every job from quote to payment."
 tag: "Quotes to invoices"
 available: true
 headline: "Follow every job from quote to payment"
-intro: "If your work has a start, a duration and a finish, money leaks out in between: hire that ran over, a variation nobody billed, a quote that was never chased. Jobs keeps the whole life of the work in one place so you can see it."
+intro: "An extra week of hire is easy to miss when the agreement sits in an inbox. Jobs brings the quote, changes and invoice together so your team can check the bill before it goes out."
 does:
   - title: "From lead to payment"
     text: "Leads, quotes, jobs, hire and invoices on one record, with VAT and CIS handled."

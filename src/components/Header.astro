@@ -1,5 +1,7 @@
 ---
 import Panes from './Panes.astro'; import { nav, logo, products, shelves, engagements } from '../data/site';
+import { conversation } from '../data/conversation';
+const contact = conversation(Astro.url.pathname);
 const here = Astro.url.pathname; const at = (h: string) => here.startsWith(h);
 // One slab that floats over the page. The menus grow out of it, and the logo's two corners mark where you are.
 ---
@@ -9,18 +11,19 @@ const here = Astro.url.pathname; const at = (h: string) => here.startsWith(h);
     <nav aria-label="Main" class="desk">
       <ul class="l" data-links>
         <li><button type="button" data-panel="p-products" aria-expanded="false" aria-controls="p-products" class:list={{ on: at('/store') }}>Products</button></li>
-        <li><button type="button" data-panel="p-services" aria-expanded="false" aria-controls="p-services" class:list={{ on: at('/how-we-') }}>Services</button></li>
+        <li><button type="button" data-panel="p-services" aria-expanded="false" aria-controls="p-services" class:list={{ on: at('/how-we-') }}>Consulting</button></li>
         {nav.map(([n, h]) => <li><a href={h} aria-current={at(h) ? 'page' : undefined}>{n}</a></li>)}
         <li class="cn" aria-hidden="true" data-corners><i></i><i></i></li>
       </ul>
-      <button type="button" class="find" data-find aria-keyshortcuts="/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span class="w1">What are you trying to fix?</span><span class="w2">Search</span></button>
-      <a class="talk" href="/contact/">Book a call</a>
+      <button aria-label="Search" type="button" class="find" data-find aria-keyshortcuts="/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span class="w1">Search Amplified</span><span class="w2">Search</span></button>
+      <a class="platform" href="/workspace/">Workspace</a>
+      <a class="talk" href={contact}>Talk to us</a>
     </nav>
-    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-menu>Menu</button>
+    <a class="platform mobile" href="/workspace/">Workspace</a><button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-menu>Menu</button>
     <div class="tray" data-tray>
       <div class="panel" id="p-products" data-pane inert role="group" aria-label="Products"><Panes />
         <div class="foot"><a class="txt" href="/store/">Open the Amp Store</a><a class="txt" href="/store/#start">Not sure which one? Start from the problem</a></div></div>
-      <div class="panel" id="p-services" data-pane inert role="group" aria-label="Services"><div class="sv">
+      <div class="panel" id="p-services" data-pane inert role="group" aria-label="Consulting"><div class="sv">
         {engagements.map((e) => <a class="svc" href={`/how-we-work/${e.id}/`}><span class="q">{e.data.question}</span><b>{e.data.name}</b><span>{e.data.length}</span><span class="wk" aria-hidden="true">{Array.from({ length: 8 }, (_, i) => <i class:list={{ f: i < e.data.weeks }}></i>)}</span></a>)}
         <div class="side"><a href="/how-we-work/"><b>How we work</b><span>What our people do, and what we leave to AI.</span></a><a href="/how-we-build/"><b>How we build</b><span>AI agents, MCP and the habits behind them.</span></a></div></div></div>
     </div>
@@ -29,21 +32,21 @@ const here = Astro.url.pathname; const at = (h: string) => here.startsWith(h);
 </header>
 <dialog id="menu" class="menu" aria-label="Menu">
   <div class="top"><img src={logo.dark} alt="Amplified" width="150" height="32"><button type="button" data-close>Close</button></div>
-  <button type="button" class="mf" data-close data-find><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>What are you trying to fix?</button>
+  <button type="button" class="mf" data-close data-find><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Search Amplified</button>
   <nav aria-label="Main, mobile">
     {shelves.map((s) => { const kin = products.filter((p) => p.data.shelf === s.id); return <details name="menu" class={s.id} style={`background-color:${s.bg}`}><summary><span>{s.name}</span><img src={`/media/s-${kin[0].id}-400.webp`} alt="" width="92" height="92" loading="lazy"></summary><ul>{kin.map((p) => <li><a href={`/store/${p.id}/`}>{p.data.name}<span>{p.data.tag}{!p.data.available && ', soon'}</span></a></li>)}</ul></details>; })}
-    <ul class="pl"><li><a href="/store/">The Amp Store</a></li><li><a href="/how-we-work/">Services</a></li>{nav.map(([n, h]) => <li><a href={h}>{n}</a></li>)}<li><a href="/how-we-build/">How we build</a></li></ul>
+    <ul class="pl"><li><a href="/store/">The Amp Store</a></li><li><a href="/how-we-work/">Consulting</a></li>{nav.map(([n, h]) => <li><a href={h}>{n}</a></li>)}<li><a href="/how-we-build/">How we build</a></li></ul>
   </nav>
-  <a class="btn coral" href="/contact/">Book a call</a>
+  <a class="btn coral" href={contact}>Talk to us</a>
 </dialog>
 <dialog id="find" class="fd" aria-label="Search the site">
-  <form method="dialog"><label for="fq" class="vh">Search</label><input id="fq" type="text" inputmode="search" enterkeyhint="go" placeholder="What are you trying to fix?" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="fr" aria-autocomplete="list"><button type="submit">Close</button></form>
+  <form method="dialog"><label for="fq" class="vh">Search</label><input id="fq" type="text" inputmode="search" enterkeyhint="go" placeholder="Search products, services and stories" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="fr" aria-autocomplete="list"><button type="submit">Close</button></form>
   <ul id="fr" role="listbox" aria-label="Results"></ul><p role="status" class="vh" data-count></p>
 </dialog>
 <style>
-.hd{position:sticky;top:0;z-index:50;height:var(--h);margin-bottom:calc(var(--h)*-1);padding:12px 12px 0;pointer-events:none;view-transition-name:header;transition:transform .28s var(--out)}
+.hd{position:sticky;top:0;z-index:50;height:var(--h);margin-bottom:calc(var(--h)*-1);padding:0;pointer-events:none;view-transition-name:header;transition:transform .28s var(--out)}
 .hd[data-away]{transform:translateY(-100%)}.hd:has(:focus-visible){transform:none}
-.slab{position:relative;z-index:2;height:64px;padding-left:20px;display:flex;align-items:stretch;gap:clamp(16px,2.4vw,40px);background:var(--ink);color:#fff;pointer-events:auto;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.slab{position:relative;z-index:2;height:var(--h);padding-left:min(3vw,56px);display:flex;align-items:stretch;gap:clamp(16px,2.4vw,40px);background:var(--ink);color:#fff;pointer-events:auto;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
 .logo{display:flex;align-items:center;flex:none}.logo img{width:150px}
 .desk{flex:1;display:flex;align-items:stretch;min-width:0}.l{position:relative;display:flex;align-items:center;margin-right:auto}
 .l>li>:is(a,button){display:flex;align-items:center;min-height:44px;padding:0 13px;font-size:1rem;font-weight:500;letter-spacing:-.012em;white-space:nowrap;text-decoration:none}
@@ -74,6 +77,12 @@ const here = Astro.url.pathname; const at = (h: string) => here.startsWith(h);
 .fd ul{padding:10px 0 26px}.fd :global(li a){display:grid;grid-template-columns:52px minmax(0,1.1fr) minmax(0,1.6fr) 7em;gap:4px 24px;align-items:center;padding:10px 24px;text-decoration:none;min-height:72px}.fd :global(li[aria-selected=true] a){background:#43204D}.fd :global(li img),.fd :global(li i){width:52px;height:52px;display:block;background:var(--plaster)}.fd :global(li .sy){padding:14px}.fd :global(li b){font-weight:600;font-size:1.25rem;letter-spacing:-.02em;line-height:1.2}.fd :global(li .k){color:var(--on-dark);text-align:right}.fd :global(.none){padding:22px 24px}
 @media (hover:hover){.talk:hover{background:#FF7485}.find:hover{color:#fff}.svc:hover .q,.side a:hover b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.18em}}
 @media (max-width:1400px){.w1{display:none}.w2{display:block}}
-@media (max-width:1140px){.desk,.scrim,.tray{display:none}.burger{display:flex;align-items:center}.hd{padding:10px 10px 0}.slab{height:58px;padding-left:16px}.logo img{width:142px}}
+@media (max-width:1140px){.desk,.scrim,.tray{display:none}.burger{display:flex;align-items:center}.hd{padding:0}.slab{height:var(--h);padding-left:16px}.logo img{width:142px}}
 @media (max-width:760px){.fd :global(li a){grid-template-columns:44px 1fr}.fd :global(li img),.fd :global(li i){width:44px;height:44px;grid-row:1/3}.fd :global(li .k){display:none}.fd :global(li .d){grid-column:2;font-size:1rem;line-height:1.35}}
+.platform{display:flex;align-items:center;text-decoration:none;font-weight:600;padding:0 20px;box-shadow:inset 1px 0 var(--rule-dark)}
+.platform:hover{background:var(--purple)}.platform.mobile{display:none}
+@media(max-width:1550px){.w1{display:none}.w2{display:block}}
+@media(min-width:1141px) and (max-width:1320px){.w2{display:none}.l>li>:is(a,button){padding-inline:10px}.talk,.platform{padding-inline:16px}}
+@media(max-width:1140px){.platform.mobile{display:flex;margin-left:auto;font-size:.94rem;box-shadow:none;padding:0 8px}.burger{margin-left:0;padding-inline:14px}}
+@media(max-width:440px){.slab{gap:4px;padding-left:12px}.logo img{width:clamp(108px,33vw,140px)}.burger{padding-inline:10px}}
 </style>

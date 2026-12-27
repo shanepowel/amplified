@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro'; import { articles, sectors, pic } from '../../data/site';
-const [f, ...rest] = articles; const when = (d: Date) => d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+const [f, ...rest] = articles.filter(a => !a.data.draft); const when = (d: Date) => d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
 ---
 <Base title="Thinking" description="Notes from Amplified on putting AI to work in regulated organisations.">
 <a class="lead1" href={`/thinking/${f.id}/`}><div><h1 class="s">Thinking</h1><h2 class="xl">{f.data.title}</h2><p class="lead">{f.data.standfirst}</p><p>{when(f.data.date)}, {f.data.minutes} minute read</p></div><img src={pic(f.data).src} srcset={pic(f.data).set} sizes="(max-width:860px) 100vw, 45vw" alt="" width="1800" height="1200" fetchpriority="high"></a>

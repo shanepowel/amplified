@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro'; import Film from '../components/ui/Film.astro'; import Ask from '../components/Ask.astro'; import Facts from '../components/ui/Facts.astro'; import Hero from '../components/Hero.astro'; import Sectors from '../components/Sectors.astro'; import Record from '../components/Record.astro'; import DemoJobs from '../components/DemoJobs.astro'; import DemoAnswers from '../components/DemoAnswers.astro'; import World from '../components/World.astro'; import T from '../components/ui/T.astro'; import People from '../components/People.astro'; import Panes from '../components/Panes.astro';
-import { home, engagements, cases, articles, buying, nameOf, people, after } from '../data/site';
+import { home, cases, articles, buying, nameOf, people, after } from '../data/site';
 const [lead, ...rest] = cases.filter((c) => !c.data.product); const users = cases.filter((c) => c.data.product);
 // Three products to try, then all of them through the assistant someone already has
 const asks = [...home.products.items.map((x) => ({ question: x.question, text: x.text, href: `/store/${x.id}/`, link: `More about ${nameOf(x.id)}` })), { question: home.assistant.question, text: home.assistant.text, href: '/how-we-build/#mcp', link: 'How it works, and what MCP is' }];
@@ -8,22 +8,20 @@ const asks = [...home.products.items.map((x) => ({ question: x.question, text: x
 <Base overlay close="full">
 <Hero />
 
-<World title={home.engagements.title} text={home.engagements.text} />
-
-<section class="sec on-white res" aria-labelledby="work-h">
-  <h2 id="work-h" class="vh">{home.work.title}</h2>
-  <a class="big" href={`/work/${lead.id}/`}><span class="fig">{lead.data.figure}</span><span class="s">less time to delivery on a central government programme</span><span>{lead.data.summary}</span></a>
-  <div class="rest">{rest.map((c) => <a href={`/work/${c.id}/`}><span class="f2">{c.data.figure}</span><span><b>{c.data.client}</b>{after(c.data)}</span></a>)}
-  <div class="lg"><p>Running on our products today</p><ul>{users.map((c) => <li><a href={`/work/${c.id}/`}><b class="s">{c.data.client}</b><span>{c.data.industry}, on Amplified {nameOf(c.data.product!.id)}</span></a></li>)}</ul></div></div>
+<nav class="proof" aria-label="Selected customer work">
+  <strong>Selected work</strong>
+  {cases.filter(c => ['elsevier','brownes-scaffolding','tubz-brands'].includes(c.id)).map(c => <a href={`/work/${c.id}/`}>{c.data.client}</a>)}
+  <a class="txt" href="/public-sector/">G-Cloud 15 consulting</a>
+</nav>
+<section class="sec on-white" aria-labelledby="pe-h">
+  <People list={people.slice(0, 3)}><div class="ph1"><h2 id="pe-h" class="l">{home.people.title}</h2><div><p class="lead">{home.people.text}</p><a class="txt" href="/about/#team">Get to know us</a></div></div></People>
 </section>
 
-<section class="shift"><Film name="viaduct" /><div class="sx"><h2 class="l">{home.shift.title}</h2><div>{home.shift.paragraphs.map((p) => <p class="lead">{p}</p>)}<p><a class="txt" href="/how-we-build/">See how we build</a></p></div></div></section>
-
-<section class="on-ink demo" aria-labelledby="pr-h" data-tabs>
+<section id="examples" class="on-ink demo" aria-labelledby="pr-h" data-tabs>
   <div class="dh"><h2 id="pr-h" class="l">{home.products.title}</h2><p class="lead">{home.products.text}</p></div>
   <div role="tablist" class="l" aria-labelledby="pr-h">{asks.map((x, i) => <button role="tab" type="button" id={`d-t${i}`} aria-controls={`d-p${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{x.question}</button>)}</div>
   {asks.map((x, i) => <div class="pane" role="tabpanel" id={`d-p${i}`} aria-labelledby={`d-t${i}`} hidden={i > 0} tabindex="0">
-    <div class="say"><p class="lead">{x.text}</p><a class="txt" href={x.href}>{x.link}</a></div>
+    <div class="say"><p class="lead">{x.text}</p><a class="txt" href={x.href}>{x.link}</a>{i < 3 && <a class="txt" href={`/workspace/?product=${home.products.items[i].id}`}>Open in workspace</a>}</div>
     {[<Record />, <DemoJobs />, <DemoAnswers />, <Ask />][i]}</div>)}
 </section>
 
@@ -31,23 +29,35 @@ const asks = [...home.products.items.map((x) => ({ question: x.question, text: x
   <Panes size="page"><div class="sh"><h2 id="st-h" class="l">{home.store.title}</h2><p class="lead">{home.store.text}</p><a class="btn" href="/store/">Open the store</a></div></Panes>
 </section>
 
+<section class="shift"><Film name="viaduct" /><div class="sx"><div><p class="scenario">An example from project delivery</p><h2 class="l">{home.shift.title}</h2></div><div>{home.shift.paragraphs.map((p) => <p class="lead">{p}</p>)}<p><a class="txt" href="/how-we-build/">Our approach to engineering</a></p></div></div></section>
+
+<World title={home.engagements.title} text={home.engagements.text} />
+
+<section class="sec on-white res" aria-labelledby="work-h">
+  <h2 id="work-h" class="vh">{home.work.title}</h2>
+  <a class="big" href={`/work/${lead.id}/`}><span class="fig">{lead.data.figure}</span><span class="s">less time to delivery on a central government programme</span><span>{lead.data.summary}</span></a>
+  <div class="rest">{rest.map((c) => <a href={`/work/${c.id}/`}><span class="f2">{c.data.figure}</span><span><b>{c.data.client}</b>{after(c.data)}</span></a>)}
+  <div class="lg"><p>Clients using our software</p><ul>{users.map((c) => <li><a href={`/work/${c.id}/`}><b class="s">{c.data.client}</b><span>{c.data.industry}, on Amplified {nameOf(c.data.product!.id)}</span></a></li>)}</ul></div></div>
+</section>
+
 <Sectors />
 
 <section class="gc" aria-labelledby="gc-h">
-  <div class="gt"><h2 id="gc-h" class="l">{home.gcloud.title}</h2><p class="lead"><T t={home.gcloud.text} /></p><a class="btn coral" href="/public-sector/">See the G-Cloud 15 page</a></div>
-  <div class="gf"><Facts tone="dark" label="9em" items={buying.facts.slice(1).map((f) => [f.label, f.value, f.href])} /></div>
-</section>
-
-<section class="sec on-white" aria-labelledby="pe-h">
-  <People list={people.slice(0, 3)}><div class="ph1"><h2 id="pe-h" class="l">{home.people.title}</h2><div><p class="lead">{home.people.text}</p><a class="txt" href="/about/">About us</a></div></div></People>
+  <div class="gt"><h2 id="gc-h" class="l">{home.gcloud.title}</h2><p class="lead"><T t={home.gcloud.text} /></p><a class="btn coral" href="/public-sector/">Buying through G-Cloud 15</a></div>
+  <div class="gf"><Facts tone="dark" label="9em" items={buying.facts.slice(1).filter(f => !f.value.includes('[[')).map((f) => [f.label, f.value, f.href])} /></div>
 </section>
 
 <section class="sec tight on-pale th" aria-labelledby="th-h">
-  <h2 id="th-h" class="m">{home.thinking.title}</h2>
-  <ul>{articles.slice(0, 3).map((a) => <li><a href={`/thinking/${a.id}/`}><span class="m">{a.data.title}</span><span class="d">{a.data.standfirst}</span><span class="muted">{a.data.minutes} minute read</span></a></li>)}</ul>
+  <div class="read"><h2 id="th-h" class="l">{home.thinking.title}</h2><a class="txt" href="/thinking/">All articles</a></div>
+  <ul>{articles.filter(a => !a.data.draft).slice(0, 3).map((a) => <li><a href={`/thinking/${a.id}/`}><span class="m">{a.data.title}</span><span class="d">{a.data.standfirst}</span><span class="muted">{a.data.minutes} minute read</span></a></li>)}</ul>
 </section>
 </Base>
 <style>
+.read{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+.scenario{margin-bottom:18px;font-weight:600}
+.proof{border-bottom:1px solid var(--rule)}
+.ph1 a{margin-top:14px}
+
 .res{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px clamp(40px,6vw,104px);align-items:end}.res a{text-decoration:none}
 .big{display:grid;gap:12px}.fig{font-size:clamp(min(5.5rem,30vw),12.5vw,12.5rem);line-height:.8;letter-spacing:-.08em;color:var(--purple);margin-left:-.05em;padding-bottom:.1em}.big>:nth-child(n+2){max-width:22em}.big .s{max-width:17em}
 .rest>a{display:grid;gap:10px;border-top:1.5px solid var(--ink);padding:20px 0 34px}.f2{font-size:var(--t-l);line-height:1.05;letter-spacing:-.05em;color:var(--purple)}.rest b{display:block;font-weight:600}
@@ -62,4 +72,23 @@ const asks = [...home.products.items.map((x) => ({ question: x.question, text: x
 .th ul{margin-top:20px}.th a{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.2fr) auto;gap:10px clamp(28px,4vw,72px);align-items:baseline;border-top:1px solid #C9B8D0;padding:26px 0 28px;text-decoration:none}.th .m{max-width:17em}
 @media (hover:hover){.big:hover .s,.rest>a:hover b,.lg a:hover b,.th a:hover .m{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.18em}.demo [role=tab]:hover{color:#fff}}
 @media (max-width:980px){.res,.shift .sx,.gc{grid-template-columns:minmax(0,1fr)}.gf{padding-left:var(--pad)}.th a{grid-template-columns:minmax(0,1fr)}}
+
+.proof{padding:30px var(--pad);display:flex;flex-wrap:wrap;gap:20px 4vw;align-items:center;justify-content:space-between}
+.proof strong{font-size:.95rem;font-weight:500;color:var(--muted)}
+.proof a:not(.txt){font-size:var(--t-s);font-weight:600;letter-spacing:-.035em;text-decoration:none}
+.proof a:hover{text-decoration:underline}
+.demo .dh{border-bottom:1px solid var(--rule-dark);padding-bottom:24px;margin-bottom:36px}
+.demo [role=tab]{padding-block:.3em}
+@media(min-width:1120px){
+ .demo{display:grid;grid-template-columns:minmax(0, .86fr) minmax(0,1.64fr);gap:0 4vw;align-items:start}
+ .dh{grid-column:1/-1}
+ .demo [role=tablist]{font-size:clamp(1.8rem,2.65vw,3.4rem);gap:14px}
+ .demo .pane{padding:0;min-width:0}
+ .demo .say{margin-bottom:26px}
+ .demo .pane :global(.rec){gap:24px;grid-template-columns:minmax(0,1fr) minmax(0,2.45fr)}
+ .demo .pane :global(.doc){--x:20px}
+}
+@media(max-width:700px){.proof{display:grid;grid-template-columns:1fr 1fr;gap:12px}.proof strong{grid-column:1/-1}.proof a:not(.txt){font-size:1rem}.demo [role=tablist]{font-size:1.75rem}.demo [role=tab]{min-height:48px}}
+
 </style>
+

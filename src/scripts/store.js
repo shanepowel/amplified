@@ -20,6 +20,7 @@ export function startStore(on) {
     if (!page) return;
     $$('[data-col]', page).forEach((e) => (e.hidden = !has(e.dataset.col))); page.style.setProperty('--n', n || 1); $('table', page).style.minWidth = n > 2 ? `${184 + n * 210}px` : '';
     $$('[data-full]', page).forEach((e) => (e.hidden = !n)); $('[data-none]', page).hidden = !!n; $('[data-shared]', page).hidden = !shared; $('[data-more]', page).textContent = n ? 'Add another' : 'Choose your products';
+    $('[data-workspace]', page).href = '/workspace/?p=' + encodeURIComponent(list.join(','));
     $('[data-ask]', page).href = `/contact/?about=${encodeURIComponent('My shortlist')}&products=${list.join(',')}`;
   };
   const set = (next, words) => { list = tidy(next); save(); draw(); say(words); };
@@ -54,7 +55,7 @@ export function startStore(on) {
     const pick = {}; $$('.rail [role=tablist]', stage).forEach((r) => { const go = tabs(r, (b) => mark(b.dataset.prod)); $$('[data-prod]', r).forEach((b) => (pick[b.dataset.prod] = () => { shelf($(`[data-shelf="${b.closest('.shelf').id}"]`, stage)); go(b); })); });
     const open = () => { const id = location.hash.slice(1), b = $$('[data-shelf]', stage).find((x) => x.dataset.shelf === id); quiet = true; if (b) shelf(b); else if (pick[id]) { pick[id](); stage.scrollIntoView({ block: 'center' }); } quiet = false; };
     addEventListener('hashchange', open, on); open();
-    const look = $$('[data-look]', stage); look.forEach((b) => b.addEventListener('click', () => { const yes = stage.toggleAttribute('data-inside'); look.forEach((x) => { x.setAttribute('aria-pressed', String(yes)); }); if (yes && matchMedia('(max-width:860px)').matches) $('.in', b.closest('.one')).scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' }); }, on));
+    const look = $$('[data-look]', stage); look.forEach((b) => b.addEventListener('click', () => { const yes = stage.toggleAttribute('data-inside'); look.forEach((x) => { x.setAttribute('aria-pressed', String(yes)); x.textContent = yes ? 'View model' : 'View screen'; }); if (yes && matchMedia('(max-width:860px)').matches) $('.in', b.closest('.one')).scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' }); }, on));
     (window.requestIdleCallback || setTimeout)(() => warm($('.shelf:not([hidden])', stage)?.id || 'build'));
   }
   // Start from the problem. Old links such as /store/?for=on-site still open on the right answer.

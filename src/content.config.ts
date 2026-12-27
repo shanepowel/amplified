@@ -38,7 +38,7 @@ export const collections = {
   settings: defineCollection({ loader: detailsFromSanity(one('settings'), (d, f) => ({ ...f, phone: d.phone ?? f.phone, email: d.email ?? f.email, bookingUrl: d.bookingUrl ?? f.bookingUrl })), schema: z.object({ name: z.string(), description: z.string(), email: z.string().email(),
     offices: z.array(z.object({ city: z.string(), address: z.string() })), platform: z.object({ name: z.string(), url: z.union([z.string().url(), z.literal('')]) }), bookingUrl: z.union([z.string().url(), z.literal('')]), phone: z.string(),
     logo: z.object({ onLight: logo, onDark: logo, tabIcon: z.enum(['coral', 'coral-purple', 'white']) }) }) }),
-  home: defineCollection({ loader: detailsFromSanity(one('home'), (d, f) => ({ ...f, hero: [{ ...f.hero[0], title: d.openingLine ?? f.hero[0].title, text: d.openingText ?? f.hero[0].text }, ...f.hero.slice(1)] })), schema: z.object({
+  home: defineCollection({ loader: one('home'), schema: z.object({
     hero: z.array(z.object({ title: z.string(), text: z.string(), link: z.string(), href: z.string() })).length(3),
     shift: z.object({ title: z.string(), paragraphs: z.array(z.string()) }),
     products: z.object({ title: z.string(), text: z.string(), items: z.array(z.object({ id: z.enum(['control', 'jobs', 'answers']), question: z.string(), text: z.string() })).length(3) }),
@@ -50,3 +50,4 @@ export const collections = {
   build: defineCollection({ loader: one('build'), schema: z.object({ headline: z.string(), intro: z.string(), board: block, habits: z.object({ title: z.string(), text: z.string(), items: z.array(block) }), ways: z.object({ title: z.string(), text: z.string(), items: z.array(z.object({ title: z.string(), text: z.string() })) }), mcp: z.object({ title: z.string(), text: z.string(), points: z.array(block) }) }) }),
   about: defineCollection({ loader: one('about'), schema: z.object({ headline: z.string(), intro: z.string(), origin: z.string(), name: z.string(), values: z.array(block) }) }),
 };
+

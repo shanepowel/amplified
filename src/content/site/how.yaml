@@ -1,31 +1,31 @@
-headline: The people come with the product.
-intro: We get to something that works quickly, because we get to know you first. A fixed length, a clear finish, and a product that keeps running once we’ve gone.
+headline: First, we get to know you.
+intro: Before we recommend a product or agree a brief, we spend time with the people responsible for the outcome. We want to know what’s at stake for them and what a good result would look like.
 pace:
-  title: Fast, because we start with the people
-  text: AI has made building quick. Trust still takes a conversation. We put that conversation first, and the speed follows.
+  title: From the first call to handover
+  text: You’ll work with the same people throughout. Here’s what you can expect from us.
   items:
-    - when: First
-      title: Sit with the people who do the job
-      text: Not only the people who commissioned it. They know where it hurts, and they’ll be the ones using what we build.
-    - when: Then
-      title: Put something rough in front of you
-      text: Working, and early. It’s much easier to say “not like that” about a real thing than about a slide.
-    - when: Every week
-      title: Show it, change it, show it again
-      text: You see the work as it is, with the awkward parts left in. No big reveal at the end.
-    - when: At the end
-      title: Leave you running it
-      text: Your team has had their hands on it from the start, so handing over is a short meeting.
+    - when: First conversation
+      title: Bring a recent example
+      text: A delayed decision, a difficult handover or an unanswered customer question gives us a useful place to begin.
+    - when: Discovery
+      title: Hear the other side
+      text: We sit down with the people who rely on that decision. They often see a different part of the problem.
+    - when: Each week
+      title: Try it together
+      text: We show you the work in progress. You can challenge a recommendation or ask us to try a different approach while the detail is fresh.
+    - when: Handover
+      title: Put your team in charge
+      text: Your colleagues lead a working session using the new approach. We work through any remaining questions and agree what support they’ll need.
 steps:
-  - title: Meet
-    text: We spend time with the people who do the work, and tell you what we find, including the parts you may not enjoy.
-    ai: Reads the documents, the code and the backlog overnight, so our people can spend the day talking to yours.
-  - title: Make
-    text: We put something working in front of you early, then shape it around your rules, your suppliers and the tools you already have.
-    ai: Drafts, builds and tests, several jobs at a time. A person on our side and a person on yours approve what goes in.
-  - title: Hand over
-    text: Your team takes over. We train them, leave the documentation and step back.
-    ai: Keeps what we learned inside the product, where people can search it and ask it questions.
+  - title: Understand the work
+    text: Your consultant follows a real example with the people involved. Together we agree what to improve and what to protect.
+    ai: Helps organise the material you agree to share and flags gaps for us to explore together.
+  - title: Test it together
+    text: Your engineer configures the product around your rules. We test it together on everyday work and on the exceptions that need judgement.
+    ai: Drafts changes and runs checks. People on both teams review the evidence and decide what goes ahead.
+  - title: Make it yours
+    text: We train your team on their own examples and leave them with the decisions, guidance and support contacts they need.
+    ai: Helps colleagues find the guidance your team has approved.
 honest:
-  title: When we’re not the right choice
-  text: Each piece of work says who it isn’t for. If that’s you, we’ll say so on the first call and point you somewhere better.
+  title: Sometimes a conversation is enough.
+  text: If you can solve the problem with a change to a meeting or a clearer decision about who owns the work, we’ll tell you on the first call.

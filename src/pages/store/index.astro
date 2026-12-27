@@ -6,7 +6,7 @@ const tryable = ['control', 'jobs', 'answers']; const on = (id: string) => produ
 ---
 <Base title="The Amp Store" description={store.text}>
 <div data-store>
-<section class="top on-white"><h1 class="xl">The Amp Store</h1><p class="lead">{store.text} <a href="#start">Not sure? Start from the problem.</a></p></section>
+<section class="top on-white"><h1 class="xl">The Amp Store</h1><p class="lead">{store.text} <a href="#start">Find a starting point</a></p></section>
 <div class="stage" data-stage>
   <div class="shelves" role="tablist" aria-label="Shelves">
     {shelves.map((s, i) => <button type="button" role="tab" class={s.id} style={`--bg:${s.bg}`} id={`t-${s.id}`} data-shelf={s.id} aria-controls={s.id} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{s.name}</button>)}
@@ -16,7 +16,7 @@ const tryable = ['control', 'jobs', 'answers']; const on = (id: string) => produ
     <div class="rail"><p>{s.line}</p><div role="tablist" aria-label={s.name}>{on(s.id).map((p, j) => <button type="button" role="tab" id={`t-${p.id}`} data-prod={p.id} aria-controls={`p-${p.id}`} aria-selected={j === 0 ? 'true' : 'false'} tabindex={j === 0 ? 0 : -1}><Mark id={p.id} tone={s.id === 'build' ? 'white' : 'ink'} size={22} />{p.data.name}</button>)}</div></div>
     {on(s.id).map((p, j) => <div class="one" role="tabpanel" id={`p-${p.id}`} aria-labelledby={`t-${p.id}`} hidden={j > 0}>
       <div class="say"><h2 class="giant">{p.data.name}</h2><p class="s">{p.data.line}</p>{!p.data.available && <p class="soon">Coming soon</p>}
-        <div class="acts"><a class:list={['btn', { coral: s.id === 'build' }]} href={`/store/${p.id}/`}>See {p.data.name}</a><button type="button" class="btn line" data-look aria-pressed="false">Look inside</button><Plus id={p.id} name={p.data.name} words /></div></div>
+        <div class="acts"><a class:list={['btn', { coral: s.id === 'build' }]} href={`/store/${p.id}/`}>See {p.data.name}</a><button type="button" class="btn line" data-look aria-pressed="false">View screen</button><Plus id={p.id} name={p.data.name} words /></div></div>
       <div class="art"><div class="ob" style={`view-transition-name:p-${p.id}`}>{['a', 'b'].map((h) => <img class={h} src={`/media/s-${p.id}.webp`} alt="" width="800" height="800" loading={i + j ? 'lazy' : 'eager'}>)}</div>
         <div class="in"><Screen id={p.id} label={false} /><p>Example data.{tryable.includes(p.id) && <>{' '}<a href={`/store/${p.id}/#try`}>Try {p.data.name} yourself</a></>}</p></div></div>
     </div>)}
@@ -64,4 +64,9 @@ const tryable = ['control', 'jobs', 'answers']; const on = (id: string) => produ
 /* On a phone the statements become a strip to swipe, so the answer stays in view */
 .sg{gap:16px}.sg [role=tablist]{display:flex;gap:8px;overflow-x:auto;margin-inline:calc(var(--pad)*-1);padding:4px var(--pad);scrollbar-width:none}.sg [role=tab]{width:auto;margin:0;flex:none;max-width:15em;padding:10px 16px;background:var(--plaster);color:var(--ink);font-size:1.125rem;letter-spacing:-.012em;line-height:1.25}.sg [role=tab][aria-selected=true]{background:var(--ink);color:#fff;text-decoration:none}}
 @media (max-width:699px){.inc dl{grid-template-columns:minmax(0,1fr)}.ans li :global(svg){width:52px;height:52px}.ans li+li::before{top:25px;width:calc(100% - 60px)}.ans .s{font-size:1.2rem}}
+
+.rail button{min-height:48px}
+.say .s{max-width:20em;line-height:1.35}
+@media(min-width:1000px){.say .s{font-size:clamp(1.25rem,1.7vw,1.8rem)}}
+
 </style>

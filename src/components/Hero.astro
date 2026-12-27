@@ -7,7 +7,7 @@ const [a, b, c] = home.hero;
   <div class="stage">
     <picture><source media="(max-aspect-ratio:3/5)" srcset="/film/first-tall.webp"><source media="(max-aspect-ratio:41/50)" srcset="/film/first-pad.webp"><source media="(max-aspect-ratio:33/25)" srcset="/film/first-mid.webp"><img class="poster" src="/film/first-wide.webp" alt="Architectural model of the Amplified mark. One half stands in coral. The other, in purple, rises to meet it. Small figures walk around them." fetchpriority="high" width="1920" height="1200"></picture>
     <canvas aria-hidden="true" data-v={print('hero')}></canvas>
-    <div class="beat b1" data-beat><h1 class="xl">{a.title}</h1><p class="lead"><T t={a.text} /></p><p class="go"><a class="btn" href={a.href}>{a.link}</a></p></div>
+    <div class="beat b1" data-beat><h1 class="xl">{a.title}</h1><p class="lead"><T t={a.text} /></p><p class="go"><a class="btn" href={a.href}>{a.link}</a><a class="txt" href="/store/">Explore products</a></p></div>
     <div class="beat b2" data-beat><h2 class="xl">{b.title}</h2><p class="lead">{b.text}</p><p class="go"><a class="btn line" href={b.href}>{b.link}</a></p></div>
     <div class="beat b3" data-beat><h2 class="xl">{c.title}</h2><p class="lead">{c.text}</p><p class="go"><a class="btn" href={c.href}>{c.link}</a></p></div>
   </div>
@@ -33,4 +33,24 @@ const [a, b, c] = home.hero;
 .hero[data-still] canvas{display:none}.hero[data-still] .poster{position:relative;height:auto;max-height:92svh}
 .hero[data-still] .beat{position:relative;visibility:visible;opacity:1!important;transform:none!important;top:auto;bottom:auto;left:0;color:var(--ink);padding:48px var(--pad)}.hero[data-still] .beat.b2{background:none;padding:48px var(--pad)}.hero[data-still] .b1{position:absolute;top:80px}
 @media (max-width:700px){.hero[data-still] .poster{height:100svh;max-height:none}.hero[data-still] .beat.b1{padding-top:16px}}
+
+.b1 .go{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px}
+@media(min-width:921px) and (min-aspect-ratio:4/5){
+ .hero .beat.b1{width:38vw;max-width:46rem;top:clamp(96px,18svh,240px)}
+ .hero[data-still] .beat.b1{width:44vw;top:8%;padding-right:0}
+ .hero .b1 h1{font-size:clamp(2.35rem,min(4.65vw,8.2vh),5.75rem);line-height:1.01;letter-spacing:-.056em;max-width:7.15em;text-wrap:balance}
+ .hero .b1 p.lead{max-width:min(21em,36vw)}
+}
+@media(max-width:920px){.b1 .go{gap:6px 16px}.b1 .btn{padding-inline:14px}}
+@media(max-height:520px){.hero .beat.b1 .go .txt{display:none}}
+
+
+@media(min-width:921px) and (max-width:1120px){.hero .b1 p.lead{max-width:32vw}}
+@media(max-width:700px) and (max-height:740px) and (orientation:portrait){
+ .hero .beat.b1{top:78px;padding-top:0}
+ .hero .beat.b1 h1{font-size:clamp(1.75rem,7.8vw,2.125rem);max-width:10em}
+ .hero .beat.b1 p.lead{font-size:1rem;line-height:1.4;margin-top:12px}
+ .hero .b1 .go{margin-top:14px}
+}
+
 </style>

@@ -34,6 +34,8 @@ export const withSanity = (base: Loader, type: 'cases' | 'engagements' | 'produc
   await base.load(c); const rows = (await ask())[type]; let extra = 0;
   for (const row of rows) {
     const { id, status, body, words, ...rest } = row; const old = c.store.get(id); const data = filled(rest);
+    // Keep the revised introduction until the previous CMS text is replaced.
+    if (type === 'articles' && old && id === 'ai-governance-gap-infrastructure' && String(data.standfirst).includes('why most AI consultancies will not tell you that')) delete data.standfirst;
     if (type === 'products' && status) data.available = status === 'available';
     if (type !== 'articles' || old) { if (!old) { c.logger.warn(`Sanity has a ${type} record for "${id}", which has no page. Skipped.`); continue; } }
     // A new article goes to the top of the list, newest first
@@ -53,3 +55,4 @@ export const detailsFromSanity = (base: Loader, apply: (d: Row, file: any) => Ro
   await base.load(c); const { details } = await ask(); if (!details) return; const d = filled(details);
   for (const e of [...c.store.values()]) await put(c, e.id, apply(d, structuredClone(e.data)));
 } });
+

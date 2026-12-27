@@ -6,7 +6,7 @@ line: "Show who approved every change AI makes."
 tag: "AI approvals"
 available: true
 headline: "Show who agreed to every change"
-intro: "Most tools check the code or watch the agents. Control follows the whole transaction, from the problem somebody found to the test that proved it was fixed, in one record your customer and your auditor can both read."
+intro: "A customer queries a change to their bill. With Control, your team can show what went wrong, who approved the correction and how the fix was tested."
 does:
   - title: "Starts with a finding"
     text: "Scan a codebase and see what needs attention, tied to the place it was found."

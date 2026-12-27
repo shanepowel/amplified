@@ -6,7 +6,7 @@ line: "Write it once and use it everywhere."
 tag: "Shared wiki"
 available: true
 headline: "One place for what your organisation knows"
-intro: "Knowledge is a wiki that feeds everything else: search for your team, pages for your website and the material your assistant answers from."
+intro: "When a policy changes, your team can update one page. Colleagues, customers and your AI assistant can then work from the same guidance."
 does:
   - title: "One source"
     text: "A page is written once and used wherever it is needed."

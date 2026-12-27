@@ -6,7 +6,7 @@ line: "Answer questions from your own documents."
 tag: "AI assistant"
 available: true
 headline: "An AI assistant trained on your own material"
-intro: "Answers works from the documents you give it and speaks in the tone you set. You can put it on your website, in a customer portal or inside the business."
+intro: "A customer wants to return equipment early. Answers uses your agreed terms to reply and shows the passage behind the answer. Your team decides which documents it can use."
 does:
   - title: "Trained on what you know"
     text: "Give it your documents and knowledge base, and it works from those."

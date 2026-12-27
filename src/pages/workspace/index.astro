@@ -1,0 +1,99 @@
+---
+import '../../styles/global.css';
+import '../../styles/workspace.css';
+import Mark from '../../components/ui/Mark.astro';
+import Screen from '../../components/Screen.astro';
+import { products, shelves, logo } from '../../data/site';
+import { rows, qa } from '../../data/examples';
+const active = ['control','jobs','answers'];
+const desk = products.filter(p => active.includes(p.id));
+const gbp = (n:number) => '£'+n.toLocaleString('en-GB');
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Workspace preview | Amplified</title>
+<link rel="icon" href={logo.icon} type="image/svg+xml">
+</head>
+<body class="workspace">
+<a class="skip" href="#desk">Skip to workspace</a>
+<header class="mast">
+ <a href="/" aria-label="Amplified home"><img src={logo.dark} width="152" height="33" alt="Amplified"></a>
+ <span class="sample">Sample workspace</span>
+ <a class="store" href="/store/">Amp Store</a>
+ <button id="switch" aria-haspopup="dialog">All products</button>
+</header>
+<noscript><p class="sec">Enable JavaScript to use the sample workspace. <a class="plain" href="/store/">Explore the store</a></p></noscript><div class="shell">
+ <aside>
+  <nav aria-label="Workspace">
+   <a href="/workspace/" data-route="overview"><svg width="21" height="21" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg>Overview</a>
+   {desk.map(p => <a data-route={p.id} href={`?product=${p.id}`}><Mark id={p.id} tone="dark" size={24}/>{p.data.name}</a>)}
+   {products.filter(p=>!active.includes(p.id)).map(p=><a data-route={p.id} hidden href={`?product=${p.id}`}><Mark id={p.id} tone="dark" size={24}/>{p.data.name}</a>)}
+  </nav>
+  <div class="rail-end"><a href="/how-we-work/">Consulting</a><a href="/contact/" data-talk>Talk to us</a></div>
+ </aside>
+ <main id="desk" tabindex="-1">
+  <div class="utility"><span>Harbour Water <span class="sep">/</span> <b id="current">Overview</b></span><button class="plain" id="reset">Reset demo</button></div>
+  <section data-page="overview">
+   <div class="welcome">
+    <div><h1>Work in progress</h1><p id="summary">Review changes, prepare invoices and check the policies behind the work.</p></div>
+    <img src="/film/risen-wide.webp" alt="" fetchpriority="high" width="1920" height="1200">
+   </div>
+   <div class="metrics">
+    <a href="?product=control"><span>Changes to review</span><strong id="reviews">1</strong><span>Control</span></a>
+    <a href="?product=jobs"><span>Unbilled hire</span><strong id="unbilled">{gbp(rows.reduce((n,r)=>n+r.owed,0))}</strong><span>Jobs</span></a>
+    <a href="?product=answers"><span>Questions explored</span><strong id="explored">0</strong><span>Answers</span></a>
+   </div>
+   <section id="saved" hidden><h2>Your shortlist</h2><div class="saved-grid">
+    {products.map(p=><a hidden data-saved={p.id} href={`?product=${p.id}`}><Mark id={p.id} size={28}/>{p.data.name}</a>)}
+   </div></section>
+   <div class="queue"><h2>Work queue</h2><div class="filter" role="group" aria-label="Show tasks">
+    {['All','Open','Done'].map((s,i)=><button data-filter={s} aria-pressed={i===0?'true':'false'}>{s}</button>)}
+   </div></div>
+   <div class="tasks">
+    <a data-task="control" href="?product=control"><Mark id="control" size={32}/><span>Review invoice rounding<small>Control · F-211</small></span><em>£860</em><b>Awaiting review</b></a>
+    {rows.filter(r=>r.owed).map((r,i)=><a data-task={`job${i}`} href={`?product=jobs#job${i}`}><Mark id="jobs" size={32}/><span>{r.job}<small>Jobs · {r.who}</small></span><em>{gbp(r.owed)}</em><b>Unbilled</b></a>)}
+    <a data-task="answers" href="?product=answers#question0"><Mark id="answers" size={32}/><span>Check the early return policy<small>Answers · Hire agreement</small></span><em>§ 6.3</em><b>Open</b></a>
+    <p id="empty" hidden>No tasks in this view.</p>
+   </div>
+  </section>
+  {products.map(p=><section hidden data-page={p.id} data-name={p.data.name}>
+   <div class="title"><h1><Mark id={p.id} size={48}/>{p.data.name}</h1><a class="plain" href={`/store/${p.id}/`}>Product details</a></div>
+   <a class="plain" data-product-talk href={`/contact/?about=${encodeURIComponent('Amplified '+p.data.name)}`}>Talk to us about {p.data.name}</a>
+   {p.id==='control' ? <div class="change panel">
+    <div class="detail"><div class="eyebrow">F-211 · Harbour Water</div><h2>Fix duplicate invoice rounding</h2>
+    <p>Two services round the same invoice differently. The totals differ by a penny. Apply one rounding rule to both services.</p>
+    <dl><div><dt>Agreed quote</dt><dd>£860</dd></div><div><dt>Acceptance test</dt><dd>Every total matches the ledger</dd></div><div><dt>Delivery review</dt><dd>Signed by J. Okoro</dd></div><div><dt>Client review</dt><dd id="decision">Awaiting your review</dd></div></dl>
+    <div class="actions"><button class="btn" id="approve">Approve sample change</button><button class="plain" id="revise">Request revision</button></div>
+    <p id="result" role="status"></p></div>
+    <div class="model"><img width="800" height="800" src="/media/s-control.webp" alt="" loading="lazy"/></div>
+   </div> : p.id==='jobs' ? <div class="panel job">
+    <div class="job-head"><h2>Hire on site</h2><p><b id="prepared">£0</b> in draft invoices</p></div>
+    {rows.map((r,i)=><details id={`job${i}`}><summary><span>{r.job}<small>{r.who}</small></span><span data-state>{r.over?r.over+' days over':'On time'}</span><strong>{gbp(r.owed)}</strong></summary>
+     <div class="job-body"><p>Due back {r.due}. {r.why} {r.next}</p>{r.owed>0 && <button class="btn" data-invoice={i}>Prepare invoice</button>}</div></details>)}
+   </div> : p.id==='answers' ? <div class="panel answers"><div><h2>Policy questions</h2>
+    {qa.map((q,i)=><button id={`question${i}`} data-question={i} aria-pressed="false">{q.q}</button>)}</div>
+    <div class="reply" aria-live="polite"><p id="prompt">Choose a question to check the source.</p>
+    {qa.map(q=><div data-answer hidden><h2>{q.q}</h2><p>{q.s?q.a:'No matching policy was found in the sample documents. Check with the hire desk.'}</p>{q.s&&<blockquote><b>{q.s}</b><p>{q.x}</p></blockquote>}</div>)}</div>
+   </div> : <div class="example"><p>{p.data.line} {p.data.available?'Screen preview only.':'Coming soon. This is a concept screen.'}</p><Screen id={p.id}/>
+    </div>}
+  </section>)}
+  <footer><span id="notice">Example data only. Changes stay in this browser.</span><a href="/">Amplified home</a></footer>
+ </main>
+</div>
+<dialog id="catalogue" aria-labelledby="catalogue-title">
+ <form method="dialog"><h2 id="catalogue-title">Products</h2><button class="plain">Close</button></form>
+ <input autofocus id="search" aria-label="Search products" type="search" placeholder="Search by product or task">
+ {shelves.map(s=><section><h3>{s.name}</h3><div>{products.filter(p=>p.data.shelf===s.id).map(p=><a data-choice={p.id} href={`?product=${p.id}`}><Mark id={p.id} size={32}/><span>{p.data.name}<small>{p.data.tag}</small></span></a>)}</div></section>)}
+ <p id="none" hidden>No products match that search.</p>
+</dialog>
+<dialog id="confirm" aria-labelledby="reset-title"><h2 id="reset-title">Reset the demo?</h2><p>This clears sample decisions, invoices and questions. Your product shortlist stays as it is.</p><form method="dialog"><button class="btn" id="clear">Reset demo</button><button class="plain">Cancel</button></form></dialog>
+<script>
+ import { rows } from '../../data/examples';
+ import { startWorkspace } from '../../scripts/workspace';
+ startWorkspace(rows.filter(r=>r.owed).map(r=>r.owed));
+</script>
+</body>
+</html>

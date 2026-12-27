@@ -1,13 +1,9 @@
 ---
-const rows = [
-  { job: 'Mill Lane, roof access', who: 'Cairn Homes', due: '6 December', over: 18, owed: 2140, why: 'The roofers finished late and nobody extended the hire.', next: 'The customer agreed the rate in the original quote, so this can be billed today.' },
-  { job: 'Dock Road, tower', who: 'Harbour Water', due: '15 December', over: 9, owed: 860, why: 'The site asked by phone to keep it another week.', next: 'The request is on the job, with the name of the person who made it.' },
-  { job: 'St Ann’s School', who: 'Borough Council', due: '20 December', over: 4, owed: 390, why: 'Collection was booked for a day the school was closed.', next: 'The council will query this one. The booking record is attached.' },
-  { job: 'Quay House, phase 2', who: 'Northline', due: '9 January', over: 0, owed: 0, why: '', next: '' }, { job: 'Canal Street', who: 'Cairn Homes', due: '14 January', over: 0, owed: 0, why: '', next: '' }];
+import { rows } from '../data/examples';
 const gbp = (n: number) => '£' + n.toLocaleString('en-GB');
 ---
 <div class="jb" data-jobs>
-  <div class="hd"><div><p class="s">Hire on site</p><p class="muted">Five jobs, three of them past their return date. Choose one.</p></div><p class="sum"><b data-sum>{gbp(0)}</b><span>billed</span></p></div>
+  <div class="hd"><div><p class="s">Hire on site</p><p class="muted">Five jobs, three of them past their return date. Choose one.</p></div><p class="sum"><b data-sum>{gbp(0)}</b><span>in drafts</span></p></div>
   <ul>{rows.map((r) => <li class:list={{ late: r.over }}>{r.over ? <><button type="button" aria-expanded="false" data-row><span class="j">{r.job}<small>{r.who}</small></span><span>Due back {r.due}</span><span class="ov">{r.over} days over</span><b>{gbp(r.owed)}</b></button><div class="more"><div><p>{r.why} {r.next}</p><button type="button" class="btn" data-bill={r.owed}>Prepare the invoice</button></div></div></> : <div class="row"><span class="j">{r.job}<small>{r.who}</small></span><span>Due back {r.due}</span><span>On time</span><span></span></div>}</li>)}</ul>
 </div>
 <style>
