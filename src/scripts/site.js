@@ -1,3 +1,4 @@
+import { demoKey, readLocal, rememberExample } from './demo-state';
 // One small script for the whole site. start() can run again if a page is swapped in without a reload.
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 let clean = [];
@@ -94,11 +95,29 @@ export function start() {
   $$('[data-jobs]').forEach((r) => {
     const rows = $$('[data-row]', r); let sum = 0;
     rows.forEach((b) => b.addEventListener('click', () => { const was = b.getAttribute('aria-expanded') === 'true'; rows.forEach((x) => x.setAttribute('aria-expanded', String(x === b && !was))); }, on));
-    $$('[data-bill]', r).forEach((b) => b.addEventListener('click', () => { const li = b.closest('li'), i = rows.indexOf($('[data-row]', li)); sum += +b.dataset.bill; $('[data-sum]', r).textContent = '£' + sum.toLocaleString('en-GB'); li.classList.replace('late', 'done'); $('.ov', li).textContent = 'Invoice ready'; b.replaceWith(Object.assign(document.createElement('p'), { textContent: 'Invoice ready to send.', className: 'ok' })); const n = rows.find((x) => x.closest('.late')); rows[i].setAttribute('aria-expanded', 'false'); (n || rows[i]).focus({ preventScroll: true }); if (n) n.setAttribute('aria-expanded', 'true'); }, on));
+    const previous=readLocal(demoKey)?.bills;
+    $$('[data-bill]',r).forEach((button,i)=>{
+      const prepare = (interactive) => {
+        const li=button.closest('li');
+        sum+=Number(button.dataset.bill);
+        $('[data-sum]',r).textContent='£'+sum.toLocaleString('en-GB');
+        li.classList.replace('late','done');
+        $('.ov',li).textContent='Draft ready';
+        button.replaceWith(Object.assign(document.createElement('p'),{textContent:'Draft saved in the sample workspace.',className:'ok'}));
+        if(!interactive) return;
+        rememberExample('bills',i);
+        const next=rows.find(x=>x.closest('.late'));
+        rows[i].setAttribute('aria-expanded','false');
+        (next||rows[i]).focus({preventScroll:true});
+        if(next) next.setAttribute('aria-expanded','true');
+      };
+      if(Array.isArray(previous)&&previous.includes(i)) prepare(false);
+      else button.addEventListener('click',()=>prepare(true),on);
+    });
   });
 
   // Answers: choose a question
-  $$('[data-answers]').forEach((r) => { const q = $$('[data-q]', r), a = $$('[data-a]', r); q.forEach((b, i) => b.addEventListener('click', () => { q.forEach((x, j) => x.setAttribute('aria-pressed', String(i === j))); a.forEach((x, j) => (x.hidden = i !== j)); }, on)); });
+  $$('[data-answers]').forEach((r) => { const q = $$('[data-q]', r), a = $$('[data-a]', r); q.forEach((b, i) => b.addEventListener('click', () => { rememberExample('questions',i); q.forEach((x, j) => x.setAttribute('aria-pressed', String(i === j))); a.forEach((x, j) => (x.hidden = i !== j)); }, on)); });
 
   // The Control record
   $$('[data-record]').forEach((r) => {

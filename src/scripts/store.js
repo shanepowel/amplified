@@ -20,6 +20,7 @@ export function startStore(on) {
     if (!page) return;
     $$('[data-col]', page).forEach((e) => (e.hidden = !has(e.dataset.col))); page.style.setProperty('--n', n || 1); $('table', page).style.minWidth = n > 2 ? `${184 + n * 210}px` : '';
     $$('[data-full]', page).forEach((e) => (e.hidden = !n)); $('[data-none]', page).hidden = !!n; $('[data-shared]', page).hidden = !shared; $('[data-more]', page).textContent = n ? 'Add another' : 'Choose your products';
+    $('[data-workspace]', page).href = '/workspace/?p=' + encodeURIComponent(list.join(','));
     $('[data-ask]', page).href = `/contact/?about=${encodeURIComponent('My shortlist')}&products=${list.join(',')}`;
   };
   const set = (next, words) => { list = tidy(next); save(); draw(); say(words); };

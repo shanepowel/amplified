@@ -14,7 +14,7 @@ const facts: [string, string][] = [...(d.price ? [['Price', d.price] as [string,
 <div data-store class={d.shelf}>
 <nav class:list={['rail', { dark }]} style={`background:${sh.bg}`} aria-label={sh.name}><a class="up" href={`/store/#${sh.id}`}>{sh.name}</a><ul>{kin.map((k) => <li><a href={`/store/${k.id}/`} aria-current={k.id === p.id ? 'page' : undefined}><Mark id={k.id} tone={dark ? 'white' : 'ink'} size={22} />{k.data.name}</a></li>)}</ul></nav>
 <section class:list={['top', { dark }]} style={`background:${sh.bg}`}>
-  <div class="tx"><p class="nm">Amplified {d.name}{!d.available && ' (coming soon)'}</p><h1 class="xl">{d.headline}</h1><p class="lead">{d.intro}</p><p class="go"><a class:list={['btn', { coral: dark }]} href={`/contact/?about=${encodeURIComponent('Amplified ' + d.name)}`}>{d.available ? 'Request a demo' : 'Tell me when it’s ready'}</a>{demo && <a class="btn line" href="#try">Try {d.name}</a>}<Plus id={p.id} name={d.name} words /></p></div>
+  <div class="tx"><p class="nm">Amplified {d.name}{!d.available && ' (coming soon)'}</p><h1 class="xl">{d.headline}</h1><p class="lead">{d.intro}</p><p class="go"><a class:list={['btn', { coral: dark }]} href={`/contact/?about=${encodeURIComponent('Amplified ' + d.name)}`}>{d.available ? 'Request a demo' : 'Tell me when it’s ready'}</a><a class="btn line" href={`/workspace/?product=${p.id}`}>{demo ? 'Try' : 'Preview'} {d.name}</a><Plus id={p.id} name={d.name} words /></p></div>
   <div class="product-preview">
     <Screen id={p.id} label={false} />
     <div class="caption"><span>Illustration with example data</span><button class="txt" type="button" data-expand>Enlarge screen</button></div>

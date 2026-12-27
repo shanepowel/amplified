@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro'; import Film from '../components/ui/Film.astro'; import Ask from '../components/Ask.astro'; import Facts from '../components/ui/Facts.astro'; import Hero from '../components/Hero.astro'; import Sectors from '../components/Sectors.astro'; import Record from '../components/Record.astro'; import DemoJobs from '../components/DemoJobs.astro'; import DemoAnswers from '../components/DemoAnswers.astro'; import World from '../components/World.astro'; import T from '../components/ui/T.astro'; import People from '../components/People.astro'; import Panes from '../components/Panes.astro';
-import { home, engagements, cases, articles, buying, nameOf, people, after } from '../data/site';
+import { home, cases, articles, buying, nameOf, people, after } from '../data/site';
 const [lead, ...rest] = cases.filter((c) => !c.data.product); const users = cases.filter((c) => c.data.product);
 // Three products to try, then all of them through the assistant someone already has
 const asks = [...home.products.items.map((x) => ({ question: x.question, text: x.text, href: `/store/${x.id}/`, link: `More about ${nameOf(x.id)}` })), { question: home.assistant.question, text: home.assistant.text, href: '/how-we-build/#mcp', link: 'How it works, and what MCP is' }];
@@ -17,7 +17,7 @@ const asks = [...home.products.items.map((x) => ({ question: x.question, text: x
   <div class="dh"><h2 id="pr-h" class="l">{home.products.title}</h2><p class="lead">{home.products.text}</p></div>
   <div role="tablist" class="l" aria-labelledby="pr-h">{asks.map((x, i) => <button role="tab" type="button" id={`d-t${i}`} aria-controls={`d-p${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{x.question}</button>)}</div>
   {asks.map((x, i) => <div class="pane" role="tabpanel" id={`d-p${i}`} aria-labelledby={`d-t${i}`} hidden={i > 0} tabindex="0">
-    <div class="say"><p class="lead">{x.text}</p><a class="txt" href={x.href}>{x.link}</a></div>
+    <div class="say"><p class="lead">{x.text}</p><a class="txt" href={x.href}>{x.link}</a>{i < 3 && <a class="txt" href={`/workspace/?product=${home.products.items[i].id}`}>Open in workspace</a>}</div>
     {[<Record />, <DemoJobs />, <DemoAnswers />, <Ask />][i]}</div>)}
 </section>
 

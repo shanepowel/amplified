@@ -13,10 +13,11 @@ const here = Astro.url.pathname; const at = (h: string) => here.startsWith(h);
         {nav.map(([n, h]) => <li><a href={h} aria-current={at(h) ? 'page' : undefined}>{n}</a></li>)}
         <li class="cn" aria-hidden="true" data-corners><i></i><i></i></li>
       </ul>
-      <button type="button" class="find" data-find aria-keyshortcuts="/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span class="w1">What are you trying to fix?</span><span class="w2">Search</span></button>
+      <button aria-label="Search" type="button" class="find" data-find aria-keyshortcuts="/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span class="w1">What are you trying to fix?</span><span class="w2">Search</span></button>
+      <a class="platform" href="/workspace/">Workspace</a>
       <a class="talk" href="/contact/">Book a call</a>
     </nav>
-    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-menu>Menu</button>
+    <a class="platform mobile" href="/workspace/">Workspace</a><button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-menu>Menu</button>
     <div class="tray" data-tray>
       <div class="panel" id="p-products" data-pane inert role="group" aria-label="Products"><Panes />
         <div class="foot"><a class="txt" href="/store/">Open the Amp Store</a><a class="txt" href="/store/#start">Not sure which one? Start from the problem</a></div></div>
@@ -76,4 +77,10 @@ const here = Astro.url.pathname; const at = (h: string) => here.startsWith(h);
 @media (max-width:1400px){.w1{display:none}.w2{display:block}}
 @media (max-width:1140px){.desk,.scrim,.tray{display:none}.burger{display:flex;align-items:center}.hd{padding:0}.slab{height:var(--h);padding-left:16px}.logo img{width:142px}}
 @media (max-width:760px){.fd :global(li a){grid-template-columns:44px 1fr}.fd :global(li img),.fd :global(li i){width:44px;height:44px;grid-row:1/3}.fd :global(li .k){display:none}.fd :global(li .d){grid-column:2;font-size:1rem;line-height:1.35}}
+.platform{display:flex;align-items:center;text-decoration:none;font-weight:600;padding:0 20px;box-shadow:inset 1px 0 var(--rule-dark)}
+.platform:hover{background:var(--purple)}.platform.mobile{display:none}
+@media(max-width:1550px){.w1{display:none}.w2{display:block}}
+@media(min-width:1141px) and (max-width:1320px){.w2{display:none}.l>li>:is(a,button){padding-inline:10px}.talk,.platform{padding-inline:16px}}
+@media(max-width:1140px){.platform.mobile{display:flex;margin-left:auto;font-size:.94rem;box-shadow:none;padding:0 8px}.burger{margin-left:0;padding-inline:14px}}
+@media(max-width:440px){.slab{gap:4px;padding-left:12px}.logo img{width:clamp(108px,33vw,140px)}.burger{padding-inline:10px}}
 </style>
