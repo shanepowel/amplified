@@ -37,7 +37,7 @@
 .tasks b:before{content:'';width:8px;height:8px;background:var(--coral)}
 .tasks .done b{color:var(--passed)}.tasks .done b:before{background:currentColor}
 .workspace footer{margin:44px 0 14px;border-top:1px solid var(--rule)}
-.title{margin:14px 0 32px}.title h1{display:flex;align-items:center;gap:16px}
+.title{margin:14px 0 8px}[data-product-talk]{display:inline-flex;margin-bottom:24px}.title h1{display:flex;align-items:center;gap:16px}
 .panel{background:white;border:1px solid #e4dce7}
 .change,.answers{display:grid;grid-template-columns:1.2fr 1fr}
 .detail,.reply,.job-head,.job-body{padding:clamp(22px,3vw,52px)}

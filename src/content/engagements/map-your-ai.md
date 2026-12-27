@@ -2,7 +2,7 @@
 name: "Map your AI"
 method: "Delivery Compass"
 phase: "Discovery, or whenever somebody asks what AI you are running"
-first: "In the first fortnight we find it: the tools you bought, the tools you built and the ones nobody mentioned."
+first: "In the first fortnight, we sit down with those colleagues and compare their examples with your software register."
 order: 1
 weeks: 8
 length: "Eight weeks"
@@ -16,7 +16,7 @@ checks:
   - "AI tools are in active use and nobody has a clean list of what is running where."
   - "Delivery, architecture, risk and compliance do not agree on how AI is overseen day to day."
   - "A regulator, auditor or board has started asking questions that a policy cannot answer."
-problem: "The acceptable-use policy gets written, signed and filed. Meanwhile ChatGPT is open in forty browser tabs, Copilot is writing code that ships, and somebody in finance has built an agent they are rather proud of. You can’t govern what you can’t see. So we go and look."
+problem: "The board wants to know where AI is making decisions. Your policy describes what should happen. The person reviewing a claim or checking a line of code can show us what actually happens."
 deliverables:
   - "A structured discovery of AI use, including the tools nobody declared"
   - "Each use rated for data sensitivity, decision impact and regulatory exposure"
@@ -63,5 +63,5 @@ case: "elsevier"
 leaves:
   - "control"
   - "standards"
-leavesText: "Your inventory and rules go into Amplified Control and Amplified Standards, so new uses of AI are caught as they appear and the list does not go stale."
+leavesText: "We use your inventory to agree which changes need human approval in Control and which rules your team can check with Standards."
 ---

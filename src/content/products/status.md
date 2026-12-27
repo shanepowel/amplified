@@ -6,7 +6,7 @@ line: "Show customers what is really working."
 tag: "Live status page"
 available: false
 headline: "A status page that updates itself"
-intro: "Most status pages are updated by hand. Status reads live measurements from your systems, so what your customers see matches what is happening."
+intro: "When a service slows down, customers want to know whether it affects them. Status uses live measurements to keep your public service page up to date."
 does:
   - title: "Live measurements"
     text: "Uptime, response times and errors come from your own monitoring."

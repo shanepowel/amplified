@@ -1,5 +1,7 @@
 ---
 import Panes from './Panes.astro'; import { nav, logo, products, shelves, engagements } from '../data/site';
+import { conversation } from '../data/conversation';
+const contact = conversation(Astro.url.pathname);
 const here = Astro.url.pathname; const at = (h: string) => here.startsWith(h);
 // One slab that floats over the page. The menus grow out of it, and the logo's two corners mark where you are.
 ---
@@ -13,9 +15,9 @@ const here = Astro.url.pathname; const at = (h: string) => here.startsWith(h);
         {nav.map(([n, h]) => <li><a href={h} aria-current={at(h) ? 'page' : undefined}>{n}</a></li>)}
         <li class="cn" aria-hidden="true" data-corners><i></i><i></i></li>
       </ul>
-      <button aria-label="Search" type="button" class="find" data-find aria-keyshortcuts="/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span class="w1">What are you trying to fix?</span><span class="w2">Search</span></button>
+      <button aria-label="Search" type="button" class="find" data-find aria-keyshortcuts="/"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span class="w1">Search Amplified</span><span class="w2">Search</span></button>
       <a class="platform" href="/workspace/">Workspace</a>
-      <a class="talk" href="/contact/">Book a call</a>
+      <a class="talk" href={contact}>Talk to us</a>
     </nav>
     <a class="platform mobile" href="/workspace/">Workspace</a><button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-menu>Menu</button>
     <div class="tray" data-tray>
@@ -30,15 +32,15 @@ const here = Astro.url.pathname; const at = (h: string) => here.startsWith(h);
 </header>
 <dialog id="menu" class="menu" aria-label="Menu">
   <div class="top"><img src={logo.dark} alt="Amplified" width="150" height="32"><button type="button" data-close>Close</button></div>
-  <button type="button" class="mf" data-close data-find><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>What are you trying to fix?</button>
+  <button type="button" class="mf" data-close data-find><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Search Amplified</button>
   <nav aria-label="Main, mobile">
     {shelves.map((s) => { const kin = products.filter((p) => p.data.shelf === s.id); return <details name="menu" class={s.id} style={`background-color:${s.bg}`}><summary><span>{s.name}</span><img src={`/media/s-${kin[0].id}-400.webp`} alt="" width="92" height="92" loading="lazy"></summary><ul>{kin.map((p) => <li><a href={`/store/${p.id}/`}>{p.data.name}<span>{p.data.tag}{!p.data.available && ', soon'}</span></a></li>)}</ul></details>; })}
     <ul class="pl"><li><a href="/store/">The Amp Store</a></li><li><a href="/how-we-work/">Consulting</a></li>{nav.map(([n, h]) => <li><a href={h}>{n}</a></li>)}<li><a href="/how-we-build/">How we build</a></li></ul>
   </nav>
-  <a class="btn coral" href="/contact/">Book a call</a>
+  <a class="btn coral" href={contact}>Talk to us</a>
 </dialog>
 <dialog id="find" class="fd" aria-label="Search the site">
-  <form method="dialog"><label for="fq" class="vh">Search</label><input id="fq" type="text" inputmode="search" enterkeyhint="go" placeholder="What are you trying to fix?" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="fr" aria-autocomplete="list"><button type="submit">Close</button></form>
+  <form method="dialog"><label for="fq" class="vh">Search</label><input id="fq" type="text" inputmode="search" enterkeyhint="go" placeholder="Search products, services and stories" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="fr" aria-autocomplete="list"><button type="submit">Close</button></form>
   <ul id="fr" role="listbox" aria-label="Results"></ul><p role="status" class="vh" data-count></p>
 </dialog>
 <style>

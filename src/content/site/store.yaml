@@ -1,6 +1,6 @@
-text: Sixteen products, each built for one job. People who have done it before set yours up and train your team.
+text: Explore the collection or start with a task your team finds difficult. We’ll help you decide whether a product fits.
 ask: Start from the problem
-next: Start with one. If you add the next, it picks up what the first already knows.
+next: Choose the situation closest to yours. You can compare a shortlist or explore it in a sample workspace.
 # What a visitor might say, and what we would point them to. The first product is the one to start with.
 needs:
   - id: jobs-money

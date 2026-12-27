@@ -14,7 +14,7 @@ const rows = [
   { t: 'Shared components', d: 'Buttons, forms, facts and the rest, with tokens to download.', h: '/brand/components/', k: 'About', w: 'design system tokens shadcn tailwind css library' },
   { t: 'Brand kit', d: 'Logos, product marks, colours and type.', h: '/brand/', k: 'About', w: 'logo download press svg png colour font' },
   { t: 'About Amplified', d: 'The people, and what we hold ourselves to.', h: '/about/', k: 'About', w: 'team founder london porto company' },
-  { t: 'Book a call', d: 'Thirty minutes, without slides.', h: '/contact/', k: 'Contact', w: 'contact email phone demo price cost talk' },
-  ...articles.map((a) => ({ t: a.data.title, d: a.data.standfirst, h: `/thinking/${a.id}/`, k: 'Article', w: a.data.takeaways.join(' ') })),
+  { t: 'Talk to us', d: 'Start a conversation with the people who do the work.', h: '/contact/', k: 'Contact', w: 'contact email phone demo price cost talk' },
+  ...articles.filter(a => !a.data.draft).map((a) => ({ t: a.data.title, d: a.data.standfirst, h: `/thinking/${a.id}/`, k: 'Article', w: a.data.takeaways.join(' ') })),
 ];
 export const GET = () => new Response(JSON.stringify(rows), { headers: { 'Content-Type': 'application/json' } });

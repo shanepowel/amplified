@@ -1,28 +1,39 @@
 ---
-import Base from '../layouts/Base.astro'; import T from '../components/ui/T.astro'; import Clip from '../components/ui/Clip.astro'; import Field from '../components/ui/Field.astro'; import Choices from '../components/ui/Choices.astro'; import { settings, home, products, engagements } from '../data/site';
+import Base from '../layouts/Base.astro'; import T from '../components/ui/T.astro'; import Field from '../components/ui/Field.astro'; import { opening, stories, procurement } from '../data/conversation'; import { settings, home, products, engagements } from '../data/site';
 ---
-<Base title="Book a call" description={home.close.text} close="none">
+<Base title="Talk to us" description={home.close.text} close="none">
 <section class="ct" data-contact={settings.email}>
-  <div class="bk"><h1 class="xl">Book a call</h1><p class="lead">{home.close.text}</p>
-    <div class="mt"><Clip name="meet" soft cuts={['strip']} /></div>
-    {settings.bookingUrl ? <a class="btn" href={settings.bookingUrl}>Choose a time</a> : <a class="btn" href={`mailto:${settings.email}?subject=Arrange%20a%20call`}>Request a time by email</a>}
+  <div class="bk"><h1 class="xl">Let’s talk.</h1>
+    <p class="lead">What’s been taking up your team’s time lately? A few lines are enough to get us started.</p>
+    <p>One of the people who would work with you will reply. If a call would help, we’ll set aside half an hour to listen and work out a useful next step together.</p>
+    {settings.bookingUrl && <a class="btn" href={settings.bookingUrl}>Choose a time</a>}
     <address><a href={`mailto:${settings.email}`}>{settings.email}</a>{settings.phone && !settings.phone.includes('[[') && <p><T t={settings.phone} /></p>}<button type="button" class="txt" data-copy>Copy the email address</button></address></div>
-  <form novalidate><h2 class="m">Or write to us</h2>
-    <div class="es" data-errors hidden role="alert" tabindex="-1"><p><b>There’s something missing</b></p><ul></ul></div>
-    <Field name="about" label="What is it about?" kind="select"><option value="">Choose one</option><optgroup label="Services">{engagements.map((e) => <option value={e.data.name}>{e.data.name}</option>)}</optgroup><optgroup label="Products">{products.map((p) => <option data-id={p.id} value={`Amplified ${p.data.name}`}>Amplified {p.data.name}</option>)}</optgroup><option value="My shortlist">My shortlist</option><option value="A tender or G-Cloud question">A tender or G-Cloud question</option><option value="Something else">Something else</option></Field>
-    <Field name="message" label="What are you trying to fix?" hint="The messy version is fine." kind="textarea" required error="Tell us what you’re trying to fix" />
-    <div class="r2"><Field name="name" label="Your name" autocomplete="name" required error="Enter your name" /><Field name="organisation" label="Organisation" autocomplete="organization" /></div>
-    <Choices name="route" legend="How would you buy?" options={['Directly', 'Through G-Cloud 15', 'Through a tender', 'Not sure yet']} />
-    <button class="btn" type="submit">Write the email</button><p class="nt">This opens your email with the message filled in, ready for you to send. Someone who does the work will reply.</p><p role="status" class="sent"><span data-sent hidden>Your email app should have opened. If it hasn’t, copy the address and paste your message.</span></p>
+  <form id="enquiry" method="post" novalidate><h2 class="m">Write to the team</h2>
+    <div class="es" data-errors hidden role="alert" tabindex="-1"><p><b>Before you continue</b></p><ul></ul></div>
+    <Field name="about" label="What’s on your mind?" kind="select">
+      <option value="">I’m still working it out</option>
+      <optgroup label="Consulting">{engagements.map(e => <option data-prompt={opening[e.id]} data-topics={JSON.stringify(e.data.checks)} value={e.data.name}>{e.data.name}</option>)}</optgroup>
+      <optgroup label="Products">{products.map(p => <option data-prompt={opening[p.id]} data-id={p.id} value={`Amplified ${p.data.name}`}>Amplified {p.data.name}</option>)}</optgroup>
+      <option value="My shortlist">My shortlist</option><option value={procurement}>{procurement}</option>
+      {stories.map(s => <option hidden data-story value={s.title}>{s.title}</option>)}
+    </Field>
+    <p class="prompt" data-prompt-text aria-live="polite" hidden></p>
+    <Field name="message" label="Your message" hint="Please leave out confidential details." kind="textarea" required error="Add a short message for the team" />
+    <div class="r2"><Field name="name" label="Your name" autocomplete="name" required error="Enter your name" /><Field name="organisation" label="Organisation (optional)" autocomplete="organization" /></div>
+    <p class="nt">You’ll review the draft in your email app and send it yourself. If you use webmail, you can copy the message instead.</p>
+    <div class="actions"><button class="btn" type="submit">Open email app</button><button class="txt" type="submit" value="copy">Copy message</button></div>
+    <p role="status" class="sent"><span data-sent hidden></span></p>
+    <textarea hidden readonly aria-label="Email draft" rows="8" data-fallback></textarea>
   </form>
 </section>
 </Base>
 <style>
 .ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:calc(100svh)}.bk{background:var(--plaster);padding:var(--top) clamp(28px,4vw,64px) var(--top) var(--pad);display:flex;flex-direction:column;align-items:flex-start;gap:26px}.bk .lead{max-width:22em}
-.mt{align-self:stretch;margin:0 calc(clamp(28px,4vw,64px)*-1) 0 calc(var(--pad)*-1)}.cal{width:100%;max-width:30em;min-height:230px;border:1.5px dashed #8A6A94;display:grid;place-items:center;padding:28px;text-align:center}.cal .ph{background:none;text-decoration:none}address{font-style:normal;margin-top:auto;display:grid;justify-items:start}address a{overflow-wrap:anywhere;font-size:var(--t-s);letter-spacing:-.035em;min-height:44px;display:flex;align-items:center}.txt{text-decoration:underline}
-form{padding:clamp(40px,5vw,80px) var(--pad) clamp(40px,5vw,80px) clamp(28px,4vw,72px);display:grid;gap:24px;align-content:start;max-width:52rem}
+.bk p{max-width:30em}.prompt{border-left:4px solid var(--coral);padding-left:16px}.actions{display:flex;gap:12px 24px;flex-wrap:wrap;align-items:center}form,form :global(.field){min-width:0}#enquiry{scroll-margin-top:110px}
+address{font-style:normal;margin-top:12px;display:grid;justify-items:start}address a{overflow-wrap:anywhere;font-size:var(--t-s);letter-spacing:-.035em;min-height:44px;display:flex;align-items:center}.txt{text-decoration:underline}
+form{padding:var(--top) var(--pad) clamp(40px,5vw,80px) clamp(28px,4vw,72px);display:grid;gap:24px;align-content:start;max-width:52rem}
 .es{border:4px solid #A9213A;padding:18px 20px}.es b{font-weight:600}.es a{color:#A9213A;font-weight:600;display:inline-flex;min-height:44px;align-items:center}
 .r2{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:end}
 form .btn{justify-self:start}.nt{color:var(--muted);max-width:34em}.sent{font-weight:600}
-@media (max-width:900px){.ct{grid-template-columns:minmax(0,1fr)}.bk,form{padding-inline:var(--pad)}.mt{margin-inline:calc(var(--pad)*-1)}}@media (max-width:520px){.r2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.ct{grid-template-columns:minmax(0,1fr)}.bk,form{padding-inline:var(--pad)}.bk{padding-bottom:32px;gap:16px}form{padding-top:32px}}@media (max-width:520px){.r2{grid-template-columns:minmax(0,1fr)}}
 </style>

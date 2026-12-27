@@ -32,7 +32,7 @@ const gbp = (n:number) => '£'+n.toLocaleString('en-GB');
    {desk.map(p => <a data-route={p.id} href={`?product=${p.id}`}><Mark id={p.id} tone="dark" size={24}/>{p.data.name}</a>)}
    {products.filter(p=>!active.includes(p.id)).map(p=><a data-route={p.id} hidden href={`?product=${p.id}`}><Mark id={p.id} tone="dark" size={24}/>{p.data.name}</a>)}
   </nav>
-  <div class="rail-end"><a href="/how-we-work/">Consulting</a><a href="/contact/">Book a call</a></div>
+  <div class="rail-end"><a href="/how-we-work/">Consulting</a><a href="/contact/" data-talk>Talk to us</a></div>
  </aside>
  <main id="desk" tabindex="-1">
   <div class="utility"><span>Harbour Water <span class="sep">/</span> <b id="current">Overview</b></span><button class="plain" id="reset">Reset demo</button></div>
@@ -61,6 +61,7 @@ const gbp = (n:number) => '£'+n.toLocaleString('en-GB');
   </section>
   {products.map(p=><section hidden data-page={p.id} data-name={p.data.name}>
    <div class="title"><h1><Mark id={p.id} size={48}/>{p.data.name}</h1><a class="plain" href={`/store/${p.id}/`}>Product details</a></div>
+   <a class="plain" data-product-talk href={`/contact/?about=${encodeURIComponent('Amplified '+p.data.name)}`}>Talk to us about {p.data.name}</a>
    {p.id==='control' ? <div class="change panel">
     <div class="detail"><div class="eyebrow">F-211 · Harbour Water</div><h2>Fix duplicate invoice rounding</h2>
     <p>Two services round the same invoice differently. The totals differ by a penny. Apply one rounding rule to both services.</p>
@@ -77,7 +78,7 @@ const gbp = (n:number) => '£'+n.toLocaleString('en-GB');
     <div class="reply" aria-live="polite"><p id="prompt">Choose a question to check the source.</p>
     {qa.map(q=><div data-answer hidden><h2>{q.q}</h2><p>{q.s?q.a:'No matching policy was found in the sample documents. Check with the hire desk.'}</p>{q.s&&<blockquote><b>{q.s}</b><p>{q.x}</p></blockquote>}</div>)}</div>
    </div> : <div class="example"><p>{p.data.line} {p.data.available?'Screen preview only.':'Coming soon. This is a concept screen.'}</p><Screen id={p.id}/>
-    <a class="txt" href={`/contact/?about=${encodeURIComponent('Amplified '+p.data.name)}`}>Ask about {p.data.name}</a></div>}
+    </div>}
   </section>)}
   <footer><span id="notice">Example data only. Changes stay in this browser.</span><a href="/">Amplified home</a></footer>
  </main>

@@ -6,7 +6,7 @@ line: "Find out when something has quietly stopped."
 tag: "Silent failures"
 available: true
 headline: "Hear about silent failures before your customers do"
-intro: "Some failures make no noise. An overnight feed stops, or a form sends nothing for a week, and nobody finds out until a customer calls. Alerts watches the connections between your systems and tells you when something that should have happened has not."
+intro: "An overnight feed goes quiet. Alerts flags the missing update so your team can investigate before the first customer calls."
 does:
   - title: "Notices what is missing"
     text: "Learns when something should have happened, and tells you when it has not."

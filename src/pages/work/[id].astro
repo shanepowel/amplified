@@ -11,7 +11,7 @@ const { c } = Astro.props; const d = c.data; const e = d.engagement && engagemen
 {d.quote && !isPlaceholder(d.quote) && !isPlaceholder(d.quoteBy ?? "") && <figure class="qt"><blockquote class="l"><T t={d.quote} /></blockquote><figcaption><T t={d.quoteBy ?? ''} />, {d.client}</figcaption></figure>}
 <section class="sec on-white res"><h2 class="l">What changed</h2><div><ul>{d.results.map((r) => <li class="s">{r}</li>)}</ul>{d.close && <p>{d.close}</p>}{d.stayed && !isPlaceholder(d.stayed) && <><h3>What stayed in place</h3><p><T t={d.stayed} /></p></>}</div></section>
 {d.product && <a class="again" href={`/store/${d.product.id}/`}><span class="m">What they use</span><span><b class="s">Amplified {nameOf(d.product.id)}</b><span>See what it does, and try it with example data.</span></span></a>}
-{e && <a class="again" href={`/how-we-work/${e.id}/`}><span class="m">How we would do it today</span><span><b class="s">{e.data.name}</b><span>{e.data.length}. {e.data.line}</span></span></a>}
+{e && <a class="again" href={`/how-we-work/${e.id}/`}><span class="m">Related consulting</span><span><b class="s">{e.data.name}</b><span>{e.data.length}. {e.data.line}</span></span></a>}
 <a class="nx" href={`/work/${next.id}/`}><span>Next customer</span><span class="s">{next.data.client}: {full(next.data)}</span></a>
 </Base>
 <style>

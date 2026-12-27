@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro'; import Screen from '../../components/Screen.astro'; import { cases, sectors, pic, after } from '../../data/site';
 ---
 <Base title="Customers" description="What changed for customers of Amplified, and what they still use.">
-<section class="top head on-white"><h1 class="xl">Customers</h1><p class="lead">What changed for the people we have worked with, and what they still use.</p></section>
+<section class="top head on-white"><h1 class="xl">Customers</h1><p class="lead">The decisions we worked through with clients, the changes they made and what their teams use today.</p></section>
 <ul class="cs">{cases.map((c, i) => <li><a href={`/work/${c.id}/`}><div class="tx"><p>{c.data.industry ?? sectors.find((s) => s.id === c.data.sector)!.name}</p><p class="fig" aria-hidden="true">{c.data.figure}</p><h2 class="m"><span class="vh">{c.data.figure} </span>{after(c.data)}</h2><p>{c.data.summary}</p><p class="cl">{c.data.client}</p></div>{c.data.product ? <div class="sh"><Screen id={c.data.product.id} view={c.id === 'tubz-brands' ? 'pipeline' : ''} /></div> : <img src={pic(c.data).src} srcset={pic(c.data).set} sizes="(max-width:860px) 100vw, 55vw" alt="" width="1800" height="1200" loading={i ? 'lazy' : 'eager'}>}</a></li>)}</ul>
 </Base>
 <style>

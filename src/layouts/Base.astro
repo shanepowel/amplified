@@ -8,7 +8,7 @@ const { title, description = settings.description, overlay = false, close = 'sho
 const whole = plain(description); // Search results show about 160 characters, so end on a whole word
 const desc = whole.length > 165 ? whole.slice(0, 156).replace(/[\s,;:]+\S*$/, '') + '…' : whole;
 // Long titles go out without our name, so search results don't cut them off
-const full = title ? (`${title} | ${settings.name}`.length > 60 ? title : `${title} | ${settings.name}`) : `${settings.name} | AI products and the people who make them work`;
+const full = title ? (`${title} | ${settings.name}`.length > 60 ? title : `${title} | ${settings.name}`) : `${settings.name} | AI products and consulting for regulated organisations`;
 const url = new URL(Astro.url.pathname, Astro.site); const org = new URL('/#organisation', Astro.site).href;
 const graph = [{ '@type': 'Organization', '@id': org, name: settings.name, url: Astro.site, logo: new URL('/brand/mark-coral.svg', Astro.site), email: settings.email, description: settings.description, address: { '@type': 'PostalAddress', streetAddress: '7 Bell Yard', addressLocality: 'London', postalCode: 'WC2A 2JR', addressCountry: 'GB' } },
   ...(crumbs.length ? [{ '@type': 'BreadcrumbList', itemListElement: [...crumbs, [title, Astro.url.pathname]].map(([name, path]: string[], i: number) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(path, Astro.site) })) }] : []),

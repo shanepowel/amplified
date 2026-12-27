@@ -6,7 +6,7 @@ line: "Bring all of it into your developers’ editor."
 tag: "Editor tools"
 available: true
 headline: "The whole suite, inside your editor"
-intro: "Workbench is an extension for VS Code that puts the map of your code, the work in progress and the rules it has to meet beside the file you are editing."
+intro: "An engineer picking up unfamiliar code can see how the files fit together, what’s changing and which rules apply, all inside VS Code."
 does:
   - title: "Any codebase"
     text: "Java, Go, TypeScript and more. It does not need to have been built with us."

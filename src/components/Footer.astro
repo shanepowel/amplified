@@ -1,13 +1,15 @@
 ---
 import { settings, home, nav, engagements, products, shelves, logo } from '../data/site';
+import { conversation } from '../data/conversation';
+const contact = conversation(Astro.url.pathname);
 const { close = 'short' } = Astro.props;
 ---
 <footer class="ft">
   {close === 'full' && <section class="close full" aria-labelledby="close-h">
-    <div class="in"><h2 id="close-h" class="xl">{home.close.title}</h2><p class="lead">{home.close.text}</p><p class="go"><a class="btn coral" href="/contact/">Book a call</a><a class="btn line" href="/public-sector/">Use us through G-Cloud 15</a></p></div>
+    <div class="in"><h2 id="close-h" class="xl">{home.close.title}</h2><p class="lead">{home.close.text}</p><p class="go"><a class="btn coral" href={contact}>Start a conversation</a><a class="btn line" href="/public-sector/">Buying through G-Cloud 15</a></p></div>
     <img src="/media/close.webp" alt="" loading="lazy" width="1800" height="1125">
   </section>}
-  {close === 'short' && <section class="close short" aria-labelledby="close-h"><h2 id="close-h" class="l">{home.close.title}</h2><div><p class="lead">{home.close.text}</p><p class="go"><a class="btn coral" href="/contact/">Book a call</a></p></div></section>}
+  {close === 'short' && <section class="close short" aria-labelledby="close-h"><h2 id="close-h" class="l">{home.close.title}</h2><div><p class="lead">{home.close.text}</p><p class="go"><a class="btn coral" href={contact}>Start a conversation</a></p></div></section>}
   <div class="map">
     <div class="who">
       <a class="logo" href="/" aria-label="Amplified home"><img src={logo.dark} alt="" width="1305" height="281" loading="lazy"></a>
@@ -16,7 +18,7 @@ const { close = 'short' } = Astro.props;
     <nav aria-label="Footer" class="cols">
       {shelves.map((s) => <div><h3>{s.name}</h3><ul>{products.filter((p) => p.data.shelf === s.id).map((p) => <li><a href={`/store/${p.id}/`}>{p.data.name}</a></li>)}</ul></div>)}
       <div><h3>Consulting</h3><ul>{engagements.map((e) => <li><a href={`/how-we-work/${e.id}/`}>{e.data.name}</a></li>)}<li><a href="/how-we-work/">How we work</a></li><li><a href="/how-we-build/">How we build</a></li></ul></div>
-      <div class="co"><h3>Company</h3><ul>{nav.map(([n, h]) => <li><a href={h}>{n}</a></li>)}<li><a href="/workspace/">Workspace</a></li><li><a href="/brand/">Brand kit</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+      <div class="co"><h3>Company</h3><ul>{nav.map(([n, h]) => <li><a href={h}>{n}</a></li>)}<li><a href="/workspace/">Workspace</a></li><li><a href="/brand/">Brand kit</a></li><li><a href={contact}>Contact</a></li></ul></div>
     </nav>
   </div>
   <div class="end">

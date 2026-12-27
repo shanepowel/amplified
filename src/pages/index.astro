@@ -13,7 +13,11 @@ const asks = [...home.products.items.map((x) => ({ question: x.question, text: x
   {cases.filter(c => ['elsevier','brownes-scaffolding','tubz-brands'].includes(c.id)).map(c => <a href={`/work/${c.id}/`}>{c.data.client}</a>)}
   <a class="txt" href="/public-sector/">G-Cloud 15 consulting</a>
 </nav>
-<section class="on-ink demo" aria-labelledby="pr-h" data-tabs>
+<section class="sec on-white" aria-labelledby="pe-h">
+  <People list={people.slice(0, 3)}><div class="ph1"><h2 id="pe-h" class="l">{home.people.title}</h2><div><p class="lead">{home.people.text}</p><a class="txt" href="/about/">Get to know us</a></div></div></People>
+</section>
+
+<section id="examples" class="on-ink demo" aria-labelledby="pr-h" data-tabs>
   <div class="dh"><h2 id="pr-h" class="l">{home.products.title}</h2><p class="lead">{home.products.text}</p></div>
   <div role="tablist" class="l" aria-labelledby="pr-h">{asks.map((x, i) => <button role="tab" type="button" id={`d-t${i}`} aria-controls={`d-p${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{x.question}</button>)}</div>
   {asks.map((x, i) => <div class="pane" role="tabpanel" id={`d-p${i}`} aria-labelledby={`d-t${i}`} hidden={i > 0} tabindex="0">
@@ -25,7 +29,7 @@ const asks = [...home.products.items.map((x) => ({ question: x.question, text: x
   <Panes size="page"><div class="sh"><h2 id="st-h" class="l">{home.store.title}</h2><p class="lead">{home.store.text}</p><a class="btn" href="/store/">Open the store</a></div></Panes>
 </section>
 
-<section class="shift"><Film name="viaduct" /><div class="sx"><h2 class="l">{home.shift.title}</h2><div>{home.shift.paragraphs.map((p) => <p class="lead">{p}</p>)}<p><a class="txt" href="/how-we-build/">See how we build</a></p></div></div></section>
+<section class="shift"><Film name="viaduct" /><div class="sx"><div><p class="scenario">An example from project delivery</p><h2 class="l">{home.shift.title}</h2></div><div>{home.shift.paragraphs.map((p) => <p class="lead">{p}</p>)}<p><a class="txt" href="/how-we-build/">Our approach to engineering</a></p></div></div></section>
 
 <World title={home.engagements.title} text={home.engagements.text} />
 
@@ -33,26 +37,27 @@ const asks = [...home.products.items.map((x) => ({ question: x.question, text: x
   <h2 id="work-h" class="vh">{home.work.title}</h2>
   <a class="big" href={`/work/${lead.id}/`}><span class="fig">{lead.data.figure}</span><span class="s">less time to delivery on a central government programme</span><span>{lead.data.summary}</span></a>
   <div class="rest">{rest.map((c) => <a href={`/work/${c.id}/`}><span class="f2">{c.data.figure}</span><span><b>{c.data.client}</b>{after(c.data)}</span></a>)}
-  <div class="lg"><p>Running on our products today</p><ul>{users.map((c) => <li><a href={`/work/${c.id}/`}><b class="s">{c.data.client}</b><span>{c.data.industry}, on Amplified {nameOf(c.data.product!.id)}</span></a></li>)}</ul></div></div>
+  <div class="lg"><p>Clients using our software</p><ul>{users.map((c) => <li><a href={`/work/${c.id}/`}><b class="s">{c.data.client}</b><span>{c.data.industry}, on Amplified {nameOf(c.data.product!.id)}</span></a></li>)}</ul></div></div>
 </section>
 
 <Sectors />
 
 <section class="gc" aria-labelledby="gc-h">
-  <div class="gt"><h2 id="gc-h" class="l">{home.gcloud.title}</h2><p class="lead"><T t={home.gcloud.text} /></p><a class="btn coral" href="/public-sector/">See the G-Cloud 15 page</a></div>
+  <div class="gt"><h2 id="gc-h" class="l">{home.gcloud.title}</h2><p class="lead"><T t={home.gcloud.text} /></p><a class="btn coral" href="/public-sector/">Buying through G-Cloud 15</a></div>
   <div class="gf"><Facts tone="dark" label="9em" items={buying.facts.slice(1).filter(f => !f.value.includes('[[')).map((f) => [f.label, f.value, f.href])} /></div>
 </section>
 
-<section class="sec on-white" aria-labelledby="pe-h">
-  <People list={people.slice(0, 3)}><div class="ph1"><h2 id="pe-h" class="l">{home.people.title}</h2><div><p class="lead">{home.people.text}</p><a class="txt" href="/about/">About us</a></div></div></People>
-</section>
-
 <section class="sec tight on-pale th" aria-labelledby="th-h">
-  <h2 id="th-h" class="m">{home.thinking.title}</h2>
+  <div class="read"><h2 id="th-h" class="l">{home.thinking.title}</h2><a class="txt" href="/thinking/">All articles</a></div>
   <ul>{articles.filter(a => !a.data.draft).slice(0, 3).map((a) => <li><a href={`/thinking/${a.id}/`}><span class="m">{a.data.title}</span><span class="d">{a.data.standfirst}</span><span class="muted">{a.data.minutes} minute read</span></a></li>)}</ul>
 </section>
 </Base>
 <style>
+.read{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+.scenario{margin-bottom:18px;font-weight:600}
+.proof{border-bottom:1px solid var(--rule)}
+.ph1 a{margin-top:14px}
+
 .res{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px clamp(40px,6vw,104px);align-items:end}.res a{text-decoration:none}
 .big{display:grid;gap:12px}.fig{font-size:clamp(min(5.5rem,30vw),12.5vw,12.5rem);line-height:.8;letter-spacing:-.08em;color:var(--purple);margin-left:-.05em;padding-bottom:.1em}.big>:nth-child(n+2){max-width:22em}.big .s{max-width:17em}
 .rest>a{display:grid;gap:10px;border-top:1.5px solid var(--ink);padding:20px 0 34px}.f2{font-size:var(--t-l);line-height:1.05;letter-spacing:-.05em;color:var(--purple)}.rest b{display:block;font-weight:600}

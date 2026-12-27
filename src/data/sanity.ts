@@ -34,6 +34,8 @@ export const withSanity = (base: Loader, type: 'cases' | 'engagements' | 'produc
   await base.load(c); const rows = (await ask())[type]; let extra = 0;
   for (const row of rows) {
     const { id, status, body, words, ...rest } = row; const old = c.store.get(id); const data = filled(rest);
+    // Preview the revised introduction without editing the published article.
+    if (type === 'articles' && old && id === 'ai-governance-gap-infrastructure' && process.env.VERCEL_GIT_COMMIT_REF === 'preview/amplified-studio') delete data.standfirst;
     if (type === 'products' && status) data.available = status === 'available';
     if (type !== 'articles' || old) { if (!old) { c.logger.warn(`Sanity has a ${type} record for "${id}", which has no page. Skipped.`); continue; } }
     // A new article goes to the top of the list, newest first

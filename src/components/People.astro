@@ -3,9 +3,9 @@ import { isPlaceholder } from '../data/site';
 type Person = {name:string; role:string; line:string; image?:string};
 const list = (Astro.props.list as Person[]).filter(p => !isPlaceholder(p.name));
 const roles = [
- ['Consulting','We map how decisions get made, where work stalls and who needs to be involved.'],
- ['Product and engineering','We configure the software around that work, then test it with the people who use it.'],
- ['Handover','We train the team who will run the product and agree how to get help after launch.']
+ ['Your consultant','Walk us through a recent decision. We’ll listen to everyone involved, especially the people waiting for an answer.'],
+ ['Your engineer','We’ll build a working example with you. Try it on a difficult case and tell us where it falls short.'],
+ ['Your team','You decide what changes. We work alongside your colleagues until they’re comfortable running it themselves.']
 ];
 ---
 <div class="studio">

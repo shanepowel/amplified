@@ -13,6 +13,8 @@ export function startWorkspace(amounts: number[]) {
   const url = new URL(location.href);
   const pages = all('[data-page]');
   const page = pages.find(p=>p.dataset.page===url.searchParams.get('product')) || pages[0];
+  const talk = document.querySelector<HTMLAnchorElement>('[data-talk]');
+  if (talk) talk.href = page.querySelector<HTMLAnchorElement>('[data-product-talk]')?.href || '/contact/';
   const id = page.dataset.page!;
   const label = page.dataset.name || 'Overview';
   const ids = pages.slice(1).map(p=>p.dataset.page!);

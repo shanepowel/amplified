@@ -6,7 +6,7 @@ const tryable = ['control', 'jobs', 'answers']; const on = (id: string) => produ
 ---
 <Base title="The Amp Store" description={store.text}>
 <div data-store>
-<section class="top on-white"><h1 class="xl">The Amp Store</h1><p class="lead">{store.text} <a href="#start">Find a product by problem</a></p></section>
+<section class="top on-white"><h1 class="xl">The Amp Store</h1><p class="lead">{store.text} <a href="#start">Find a starting point</a></p></section>
 <div class="stage" data-stage>
   <div class="shelves" role="tablist" aria-label="Shelves">
     {shelves.map((s, i) => <button type="button" role="tab" class={s.id} style={`--bg:${s.bg}`} id={`t-${s.id}`} data-shelf={s.id} aria-controls={s.id} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{s.name}</button>)}
