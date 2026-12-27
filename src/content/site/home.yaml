@@ -1,7 +1,7 @@
 hero:
-  - title: AI products, and the people who make them work.
-    text: We build AI products for regulated organisations, and our consultants set them up with your team. Public sector buyers can use our consulting through G-Cloud 15.
-    link: See the products
+  - title: AI products and the people who make them work.
+    text: We build software for regulated organisations. Our consultants work alongside your team until you can run it yourselves.
+    link: Explore products
     href: /store/
   - title: One platform, sixteen products.
     text: Each does a single job, and does it properly. We fit it around the way you already work.
@@ -20,8 +20,8 @@ shift:
     - It still can’t decide what matters to you, win over the people who have to use the thing, or answer for the result.
     - So that’s what we send people to do. We start with the relationship, because it’s what makes the rest go quickly.
 products:
-  title: Have a go
-  text: Three of the sixteen, with example data. You can’t break them.
+  title: Try the software
+  text: Choose a question to explore with example data.
   items:
     - id: control
       question: Who approved this change?

@@ -54,7 +54,7 @@ export function startStore(on) {
     const pick = {}; $$('.rail [role=tablist]', stage).forEach((r) => { const go = tabs(r, (b) => mark(b.dataset.prod)); $$('[data-prod]', r).forEach((b) => (pick[b.dataset.prod] = () => { shelf($(`[data-shelf="${b.closest('.shelf').id}"]`, stage)); go(b); })); });
     const open = () => { const id = location.hash.slice(1), b = $$('[data-shelf]', stage).find((x) => x.dataset.shelf === id); quiet = true; if (b) shelf(b); else if (pick[id]) { pick[id](); stage.scrollIntoView({ block: 'center' }); } quiet = false; };
     addEventListener('hashchange', open, on); open();
-    const look = $$('[data-look]', stage); look.forEach((b) => b.addEventListener('click', () => { const yes = stage.toggleAttribute('data-inside'); look.forEach((x) => { x.setAttribute('aria-pressed', String(yes)); }); if (yes && matchMedia('(max-width:860px)').matches) $('.in', b.closest('.one')).scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' }); }, on));
+    const look = $$('[data-look]', stage); look.forEach((b) => b.addEventListener('click', () => { const yes = stage.toggleAttribute('data-inside'); look.forEach((x) => { x.setAttribute('aria-pressed', String(yes)); x.textContent = yes ? 'View model' : 'View screen'; }); if (yes && matchMedia('(max-width:860px)').matches) $('.in', b.closest('.one')).scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' }); }, on));
     (window.requestIdleCallback || setTimeout)(() => warm($('.shelf:not([hidden])', stage)?.id || 'build'));
   }
   // Start from the problem. Old links such as /store/?for=on-site still open on the right answer.

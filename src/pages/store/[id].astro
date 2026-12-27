@@ -8,16 +8,25 @@ const eng = engagements.filter((e) => e.data.leaves.some((l) => l.id === p.id));
 const users = cases.filter((c) => c.data.product?.id === p.id);
 const demo = ['control', 'jobs', 'answers'].includes(p.id);
 const kin = products.filter((x) => x.data.shelf === d.shelf); const other = products.find((x) => x.id === d.instead.product.id)!;
-const facts: [string, string][] = [...(d.price ? [['Price', d.price] as [string, string]] : []), ['Comes with', 'Set-up and training from our people'], ['Hosting', 'In the UK on Microsoft Azure, in your own cloud or on your own machines'], ['Data', 'Encrypted, kept apart from other customers’ and yours to export'], ['Access', 'Set for each person, with an audit trail'], ['Public sector', 'Not on G-Cloud 15 yet. Our consulting is, under Lot 3'], ['Support', '[[Hours and response times]]']];
+const facts: [string, string][] = [...(d.price ? [['Price', d.price] as [string, string]] : []), ['Comes with', 'Set-up and training from our people'], ['Hosting', 'In the UK on Microsoft Azure, in your own cloud or on your own machines'], ['Data', 'Encrypted, kept apart from other customers’ and yours to export'], ['Access', 'Set for each person, with an audit trail'], ['Public sector', 'Not on G-Cloud 15 yet. Our consulting is, under Lot 3'], ['Support', 'Ask about cover and response times for your deployment.']];
 ---
 <Base title={`Amplified ${d.name}`} description={`${d.line} One of sixteen Amplified products, set up with your team by our people.`} crumbs={[['The Amp Store', '/store/']]} share={`/share/${p.id}.jpg`}>
 <div data-store class={d.shelf}>
 <nav class:list={['rail', { dark }]} style={`background:${sh.bg}`} aria-label={sh.name}><a class="up" href={`/store/#${sh.id}`}>{sh.name}</a><ul>{kin.map((k) => <li><a href={`/store/${k.id}/`} aria-current={k.id === p.id ? 'page' : undefined}><Mark id={k.id} tone={dark ? 'white' : 'ink'} size={22} />{k.data.name}</a></li>)}</ul></nav>
 <section class:list={['top', { dark }]} style={`background:${sh.bg}`}>
-  <div class="tx"><p class="nm">Amplified {d.name}{!d.available && ' (coming soon)'}</p><h1 class="xl">{d.headline}</h1><p class="lead">{d.intro}</p><p class="go"><a class:list={['btn', { coral: dark }]} href={`/contact/?about=${encodeURIComponent('Amplified ' + d.name)}`}>{d.available ? 'Arrange a demonstration' : 'Tell me when it’s ready'}</a><Plus id={p.id} name={d.name} words /></p></div>
-  <img class="ob" src={`/media/s-${p.id}.webp`} alt="" width="800" height="800" style={`view-transition-name:p-${p.id}`}>
+  <div class="tx"><p class="nm">Amplified {d.name}{!d.available && ' (coming soon)'}</p><h1 class="xl">{d.headline}</h1><p class="lead">{d.intro}</p><p class="go"><a class:list={['btn', { coral: dark }]} href={`/contact/?about=${encodeURIComponent('Amplified ' + d.name)}`}>{d.available ? 'Request a demo' : 'Tell me when it’s ready'}</a>{demo && <a class="btn line" href="#try">Try {d.name}</a>}<Plus id={p.id} name={d.name} words /></p></div>
+  <div class="product-preview">
+    <Screen id={p.id} label={false} />
+    <div class="caption"><span>Illustration with example data</span><button class="txt" type="button" data-expand>Enlarge screen</button></div>
+    <dialog aria-label={`Amplified ${d.name} example`}><form method="dialog"><strong>Amplified {d.name}</strong><button class="txt">Close</button></form>
+      <div class="inspect" tabindex="0" role="region" aria-label="Example screen"><div><Screen id={p.id} /></div></div>
+    </dialog>
+  </div>
 </section>
-<section class="sc" style={`--bg:${sh.bg}`}><div><Screen id={p.id} /></div></section>
+<script>
+  const expand = document.querySelector('[data-expand]');
+  expand?.addEventListener('click', () => document.querySelector<HTMLDialogElement>('.product-preview dialog')?.showModal());
+</script>
 <section class="sec on-white"><dl class="does">{d.does.map((x) => <div><dt class="m">{x.title}</dt><dd class="lead">{x.text}</dd></div>)}</dl></section>
 {demo && <section class="sec on-ink" id="try"><h2 class="l mb">{p.id === 'control' ? 'One change, start to finish' : p.id === 'jobs' ? 'Try it: find the money' : 'Try it: ask a question'}</h2>{p.id === 'control' ? <Record /> : p.id === 'jobs' ? <DemoJobs /> : <DemoAnswers />}</section>}
 {d.ask && <section class="aq"><div><h2 class="m">Or just ask your assistant</h2><p>{d.name} works through MCP, so Claude, ChatGPT, Copilot or Gemini can use it for you, within what you allow.</p><a class="txt" href="/how-we-build/#mcp">How that works</a></div><p class="bub l">{d.ask}</p></section>}
@@ -43,4 +52,21 @@ const facts: [string, string][] = [...(d.price ? [['Price', d.price] as [string,
 .us{background:var(--purple);color:#fff;padding:clamp(56px,6vw,104px) var(--pad)}.us ul{margin-top:clamp(28px,3.4vw,52px);display:grid;grid-template-columns:1fr 1fr;gap:4px}.us a{display:block;height:100%;background:#5E2369;padding:clamp(22px,2.8vw,44px);text-decoration:none}.us b{display:block;font-weight:400;font-size:var(--t-m);margin-bottom:16px}.us span{display:block;max-width:27em}@media (hover:hover){.rail a:hover{text-decoration:underline;text-underline-offset:.25em}.us a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em}}@media (max-width:760px){.us ul{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:899px){.ob{max-width:min(300px,70vw);justify-self:start;order:-1;margin:-8px 0 -28px -14px}.top,.buy,.fit,.aq{grid-template-columns:minmax(0,1fr)}.l1{padding-right:var(--pad);padding-bottom:36px}.fx{padding-left:var(--pad)}.buy{scroll-margin-top:72px}.set{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:620px){.does{grid-template-columns:minmax(0,1fr)}.g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.top{grid-template-columns:minmax(0, .86fr) minmax(0,1.14fr);padding-block:var(--sec);gap:4vw}
+.top h1{font-size:clamp(2.25rem,4vw,5rem);max-width:11em}
+.product-preview{min-width:0}
+.product-preview :global(.scr){box-shadow:0 24px 48px -26px rgb(42 16 48 / 55%)}
+.caption,dialog form{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;font-size:.94rem}
+.caption button,dialog button{min-height:44px;text-decoration:underline}
+dialog{padding:0;border:0;width:min(94vw,1380px);max-height:92dvh;background:var(--pale);color:var(--ink)}
+dialog::backdrop{background:rgba(32,10,36,.82)}
+dialog form{position:sticky;top:0;z-index:2;background:var(--ink);color:white;padding:10px 24px}
+.inspect{overflow:auto;max-height:calc(92dvh - 64px)}
+.inspect>div{min-width:880px;padding:24px}
+@media(max-width:899px){.top{grid-template-columns:minmax(0,1fr);gap:40px;padding-block:42px}}
+
+
+.go :global(.plus.words){box-shadow:none;padding-inline:0 12px}
+
 </style>

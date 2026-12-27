@@ -5,8 +5,8 @@ import Base from '../layouts/Base.astro'; import T from '../components/ui/T.astr
 <section class="ct" data-contact={settings.email}>
   <div class="bk"><h1 class="xl">Book a call</h1><p class="lead">{home.close.text}</p>
     <div class="mt"><Clip name="meet" soft cuts={['strip']} /></div>
-    {settings.bookingUrl ? <a class="btn" href={settings.bookingUrl}>Choose a time</a> : <div class="cal"><p><mark class="ph">Your booking calendar appears here once there is a link in the settings file.</mark></p></div>}
-    <address><a href={`mailto:${settings.email}`}>{settings.email}</a><p><T t={settings.phone} /></p><button type="button" class="txt" data-copy>Copy the email address</button></address></div>
+    {settings.bookingUrl ? <a class="btn" href={settings.bookingUrl}>Choose a time</a> : <a class="btn" href={`mailto:${settings.email}?subject=Arrange%20a%20call`}>Request a time by email</a>}
+    <address><a href={`mailto:${settings.email}`}>{settings.email}</a>{settings.phone && !settings.phone.includes('[[') && <p><T t={settings.phone} /></p>}<button type="button" class="txt" data-copy>Copy the email address</button></address></div>
   <form novalidate><h2 class="m">Or write to us</h2>
     <div class="es" data-errors hidden role="alert" tabindex="-1"><p><b>There’s something missing</b></p><ul></ul></div>
     <Field name="about" label="What is it about?" kind="select"><option value="">Choose one</option><optgroup label="Services">{engagements.map((e) => <option value={e.data.name}>{e.data.name}</option>)}</optgroup><optgroup label="Products">{products.map((p) => <option data-id={p.id} value={`Amplified ${p.data.name}`}>Amplified {p.data.name}</option>)}</optgroup><option value="My shortlist">My shortlist</option><option value="A tender or G-Cloud question">A tender or G-Cloud question</option><option value="Something else">Something else</option></Field>

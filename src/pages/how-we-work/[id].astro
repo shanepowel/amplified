@@ -8,11 +8,14 @@ const say = ['Tick the ones that sound familiar.', `One of three. A short call w
 const facts = [['For', d.who], ['Where it fits', d.phase], ['Length', d.length + (d.after ? `. ${d.after}.` : '')], ...(d.price ? [['Price', d.price]] : []), ['G-Cloud 15', `Lot ${d.lot}, cloud support services`], ['Leaves you with', `Amplified ${leaves.map((l) => l.data.name).join(' and ')}`], ['Our method', `We call it ${d.method}`]] as [string, string][];
 ---
 <Base title={d.name} description={`${d.line} ${d.length}, with a fixed end date. Available through G-Cloud 15.`} crumbs={[['Services', '/how-we-work/']]} schema={[{ '@type': 'Service', name: d.name, description: d.line, areaServed: 'GB' }]}>
-<section class="top on-plaster"><div><p class="q lead">“{d.question}.”</p><h1 class="xl">{d.name}</h1><p class="m">{d.headline}</p></div><div class="fx"><Facts items={facts} /></div></section>
+<section class="top on-plaster"><div><p class="q lead">“{d.question}.”</p><h1 class="xl">{d.name}</h1><p class="m">{d.headline}</p><a class="txt hand" href="#handover">See what your team keeps</a></div><div class="fx"><Facts items={facts} /></div></section>
 <section class="sec on-white why"><p class="m">{d.problem}</p><p class="lead">{d.first}</p></section>
 <Walk id={e.id} d={d} />
 <section class="sec on-white have"><div><h2 class="l">What you’ll have at the end</h2><p class="lead">{d.handover}</p></div><ul>{d.deliverables.map((x) => <li>{x}</li>)}</ul></section>
-<section class="stay on-plaster"><div class="st"><h2 class="l">What stays running</h2><p class="lead">{d.leavesText}</p><ul>{leaves.map((l) => <li><a class="txt" href={`/store/${l.id}/`}>Amplified {l.data.name}</a></li>)}</ul><p class="gc">Buying through G-Cloud 15? The work stands on its own, and any product is bought separately.</p></div><Screen id={leaves[0].id} /></section>
+<section class="stay on-plaster" id="handover"><div class="st"><h2 class="l">What stays running</h2><p class="lead">{d.leavesText}</p><ul>{leaves.map((l) => <li><a class="txt" href={`/store/${l.id}/`}>Amplified {l.data.name}</a></li>)}</ul><p class="gc">Buying through G-Cloud 15? The work stands on its own, and any product is bought separately.</p></div><div data-tabs class="handover">
+ <div role="tablist" aria-label="Products at handover">{leaves.map((l,i) => <button role="tab" id={`product-${i}`} aria-selected={i===0?'true':'false'} tabindex={i ? -1 : 0} aria-controls={`screen-${i}`}>{l.data.name}</button>)}</div>
+ {leaves.map((l,i) => <div role="tabpanel" aria-labelledby={`product-${i}`} id={`screen-${i}`} hidden={i>0}><Screen id={l.id} /><a class="txt" href={`/store/${l.id}/`}>Explore {l.data.name}</a></div>)}
+</div></section>
 <section class="yn"><form class="on-pale" data-checks={JSON.stringify(say)}><h2 class="m">Is this you?</h2><fieldset><legend class="vh">Tick what applies</legend>{d.checks.map((x, i) => <label><input type="checkbox" name={`c${i}`}><span>{x}</span></label>)}</fieldset><output>{say[0]}</output></form><div class="on-white"><h2 class="m">It isn’t for you if</h2><ul>{d.notFor.map((x) => <li>{x}</li>)}</ul></div></section>
 <a class="cs" href={`/work/${c.id}/`}><span>Where we have done this</span><span class="fg">{c.data.figure}</span><span class="s">{after(c.data)}. {c.data.client}</span></a>
 </Base>
@@ -26,4 +29,11 @@ fieldset{border:0;margin:0;padding:0}label{display:grid;grid-template-columns:30
 .cs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.2fr);align-items:center;gap:20px clamp(32px,5vw,88px);background:var(--purple);color:#fff;text-decoration:none;padding:clamp(40px,4.6vw,76px) var(--pad)}.fg{font-size:var(--t-giant);line-height:.95;letter-spacing:-.06em}
 @media (hover:hover){.cs:hover .s{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.18em}}
 @media (max-width:900px){.top,.why,.have,.stay,.yn,.cs{grid-template-columns:minmax(0,1fr)}.top{min-height:0}.stay{padding-right:var(--pad)}}
+
+.hand{display:inline-flex;margin-top:24px}
+.handover [role=tablist]{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.handover button{padding:12px 18px;color:var(--muted)}
+.handover [aria-selected=true]{background:var(--corners);font-weight:600;color:var(--ink)}
+.handover .txt{display:inline-flex;margin-top:16px}
+
 </style>
